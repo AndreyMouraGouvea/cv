@@ -2,6 +2,7 @@
   "site_url": "https://andreymouragouvea.github.io/cv",
   "github_username": "AndreyMouraGouvea",
   "cv_pdf": "assets/cv/Andrey_Moura_Gouvea_CV_PT-BR.pdf",
+  "cv_pdf_en": "assets/cv/Andrey_Moura_Gouvea_CV_EN.pdf",
   "recent_limit": 2,
   "featured": [
     "streamlit-dashboard-railway",
@@ -189,5 +190,169 @@
     "PyAutoGUI",
     "SAP GUI Scripting",
     "Power Apps"
-  ]
+  ],
+  "en": {
+    "project_overrides": {
+      "streamlit-dashboard-railway": {
+        "title": "Santos × Cajati railway dashboard",
+        "description": "Case study of the Santos–Cajati railway from road trip data, with an interactive Streamlit dashboard.",
+        "tags": [
+          "Python",
+          "Streamlit",
+          "Transport",
+          "Data"
+        ],
+        "category": "Transport & data"
+      },
+      "london-subway": {
+        "title": "London Digital Twin",
+        "description": "Operational digital twin of London's metro-rail system using open Transport for London data: map, alerts, and analysis in a CCO-inspired interface.",
+        "tags": [
+          "TypeScript",
+          "React",
+          "MapLibre",
+          "Transport",
+          "Open data"
+        ],
+        "category": "Transport & data"
+      },
+      "projeto_web": {
+        "title": "Data web project",
+        "description": "Spreadsheet data extraction with pandas and presentation in a Streamlit web application.",
+        "tags": [
+          "Python",
+          "pandas",
+          "Streamlit"
+        ],
+        "category": "Data & automation"
+      },
+      "streamlit-dashboard-church": {
+        "title": "Church work schedule",
+        "description": "Streamlit web app to build and organize the church work schedule.",
+        "tags": [
+          "Python",
+          "Streamlit",
+          "Web app"
+        ],
+        "category": "Web app"
+      },
+      "gerador_escala_exercito": {
+        "title": "Shift schedule generator",
+        "description": "Schedule generator in Python, as a Jupyter notebook.",
+        "tags": [
+          "Python",
+          "Jupyter Notebook",
+          "Automation"
+        ],
+        "category": "Automation"
+      },
+      "download_classroom_files": {
+        "title": "Google Classroom file downloader",
+        "description": "Python script to download Google Classroom files using the Classroom and Google Drive APIs.",
+        "tags": [
+          "Python",
+          "Google Classroom",
+          "Automation"
+        ],
+        "category": "Automation"
+      },
+      "python_data_analysis": {
+        "title": "Public data analysis",
+        "description": "Analysis of open data from Brazil's Federal Government Transparency Portal (2025) in a Jupyter notebook.",
+        "tags": [
+          "Python",
+          "Jupyter Notebook",
+          "Open data"
+        ],
+        "category": "Data"
+      },
+      "humidity_web": {
+        "title": "Humidity monitor",
+        "description": "Humidity monitoring project with a Wokwi board and Blynk Cloud integration.",
+        "tags": [
+          "C",
+          "IoT",
+          "Wokwi"
+        ],
+        "category": "IoT"
+      },
+      "library": {
+        "title": "CAART library system",
+        "description": "Library system for the student association, deployed on the web.",
+        "tags": [
+          "Web",
+          "System",
+          "CAART"
+        ],
+        "category": "Web system"
+      },
+      "dsrent": {
+        "title": "dsrent",
+        "description": "PHP web application (dsrent).",
+        "tags": [
+          "PHP",
+          "Web"
+        ],
+        "category": "Web system"
+      },
+      "dsmovie": {
+        "title": "dsmovie",
+        "description": "Movie web application with Spring Boot and TypeScript.",
+        "tags": [
+          "Java",
+          "TypeScript",
+          "Spring Boot"
+        ],
+        "category": "Web app"
+      },
+      "encurtador-link": {
+        "title": "URL shortener",
+        "description": "React URL shortener deployed on Netlify.",
+        "tags": [
+          "JavaScript",
+          "React",
+          "Web"
+        ],
+        "category": "Web app"
+      },
+      "amg-imc-calc": {
+        "title": "BMI calculator",
+        "description": "React BMI calculator for front-end practice.",
+        "tags": [
+          "JavaScript",
+          "React"
+        ],
+        "category": "Web app"
+      },
+      "NLW-PortFolio": {
+        "title": "NLW Portfolio",
+        "description": "Personal portfolio developed during Rocketseat's Next Level Week.",
+        "tags": [
+          "HTML",
+          "Front-end"
+        ],
+        "category": "Front-end"
+      }
+    },
+    "hero_metrics": [
+      {
+        "value": "5h → 3min",
+        "label": "Process automation",
+        "detail": "Reduced execution time",
+        "tone": "python"
+      },
+      {
+        "value": "1 month → 3h",
+        "label": "Process automated",
+        "detail": "Before: a full month of work for two people",
+        "tone": "excel"
+      },
+      {
+        "value": "10h/day → 1h",
+        "label": "Daily solar power generation analysis",
+        "detail": "Early flagging of potential issues",
+        "tone": "powerbi"
+      }
+    ]
+  }
 }

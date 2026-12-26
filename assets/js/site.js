@@ -10,11 +10,13 @@
   var toggle = document.querySelector("[data-nav-toggle]");
   var nav = document.querySelector("[data-nav]");
   if (toggle && nav) {
+    var toggleLabelOpen = toggle.getAttribute("data-label-open") || "Abrir menu de navegação";
+    var toggleLabelClose = toggle.getAttribute("data-label-close") || "Fechar menu de navegação";
     var setMenu = function (open) {
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute(
         "aria-label",
-        open ? "Fechar menu de navegação" : "Abrir menu de navegação"
+        open ? toggleLabelClose : toggleLabelOpen
       );
       nav.classList.toggle("is-open", open);
     };
@@ -59,6 +61,40 @@
       ) {
         setMenu(false);
       }
+    });
+  }
+
+  // Menu suspenso do CV (details/summary): fecha ao clicar fora ou Escape
+  var cvMenus = Array.prototype.slice.call(
+    document.querySelectorAll("[data-cv-menu]")
+  );
+  cvMenus.forEach(function (menu) {
+    menu.addEventListener("toggle", function () {
+      if (!menu.open) return;
+      cvMenus.forEach(function (other) {
+        if (other !== menu && other.open) {
+          other.open = false;
+        }
+      });
+    });
+  });
+  if (cvMenus.length) {
+    document.addEventListener("click", function (event) {
+      cvMenus.forEach(function (menu) {
+        if (menu.open && !menu.contains(event.target)) {
+          menu.open = false;
+        }
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      cvMenus.forEach(function (menu) {
+        if (menu.open) {
+          menu.open = false;
+          var summary = menu.querySelector("summary");
+          if (summary) summary.focus();
+        }
+      });
     });
   }
 
@@ -158,8 +194,12 @@
       });
 
       if (status) {
-        status.textContent =
-          "Mostrando " + visible + " de " + total + " projetos";
+        var statusTemplate =
+          status.getAttribute("data-status-template") ||
+          "Mostrando {visible} de {total} projetos";
+        status.textContent = statusTemplate
+          .replace("{visible}", String(visible))
+          .replace("{total}", String(total));
       }
       if (empty) {
         empty.hidden = visible !== 0;

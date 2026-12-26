@@ -1,0 +1,23 @@
+{% from "_icons.html" import icon %}
+{% macro cv_menu(variant, downloads, label, aria_label, options_aria_label, badge_label, hint_label, size="sm") -%}
+<details class="cv-menu cv-menu--{{ variant }}" data-cv-menu>
+  <summary class="btn btn--primary{% if size == 'lg' %} btn--lg{% elif size == 'sm' %} btn--sm{% endif %} cv-menu__toggle" aria-label="{{ aria_label }}">
+    {{ icon("download", 18 if size == "lg" else 16) }}
+    <span>{{ label }}</span>
+    {{ icon("chevron-down", 14, "cv-menu__chevron") }}
+  </summary>
+  <ul class="cv-menu__list" aria-label="{{ options_aria_label }}">
+    {% for item in downloads %}
+    <li>
+      <a class="cv-menu__item{% if item.primary %} is-primary{% endif %}" href="{{ item.url }}" download="{{ item.filename }}" hreflang="{{ item.hreflang }}" lang="{{ item.hreflang }}">
+        <span class="cv-menu__item-main">
+          <span class="cv-menu__item-label">{{ item.label }}</span>
+          {% if item.primary %}<span class="cv-menu__badge">{{ badge_label }}</span>{% endif %}
+        </span>
+        <span class="cv-menu__item-hint mono">{{ hint_label }} · {{ item.filename }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</details>
+{%- endmacro %}

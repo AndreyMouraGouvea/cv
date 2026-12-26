@@ -9,8 +9,12 @@
   <meta name="author" content="Andrey Moura Gouvêa">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://andreymouragouvea.github.io/cv/projetos.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://andreymouragouvea.github.io/cv/projetos.html">
+  <link rel="alternate" hreflang="en" href="https://andreymouragouvea.github.io/cv/en/projetos.html">
+  <link rel="alternate" hreflang="x-default" href="https://andreymouragouvea.github.io/cv/projetos.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Andrey Moura Gouvêa — Portfólio &amp; CV">
   <meta property="og:title" content="Projetos — Andrey Moura Gouvêa">
   <meta property="og:description" content="Lista completa dos 97 projetos públicos de Andrey Moura Gouvêa no GitHub, com busca e filtro por linguagem e tags.">
@@ -46,7 +50,7 @@
           <span class="brand__tag mono">portfólio &amp; cv</span>
         </span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Abrir menu de navegação" data-nav-toggle>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Abrir menu de navegação" data-nav-toggle data-label-open="Abrir menu de navegação" data-label-close="Fechar menu de navegação">
         <span class="nav-toggle__icon nav-toggle__icon--open"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
         <span class="nav-toggle__icon nav-toggle__icon--close"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5.5 5.5 13 13m0-13-13 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
       </button>
@@ -65,10 +69,35 @@
             <a class="site-nav__link" href="index.html#contato">Contato</a>
           </li>
         </ul>
-        <a class="btn btn--sm btn--primary site-nav__cta" href="assets/cv/Andrey_Moura_Gouvea_CV_PT-BR.pdf" download="Andrey_Moura_Gouvea_CV_PT-BR.pdf">
-          <svg class="icon " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M4.5 16.5v2.2A2.3 2.3 0 0 0 6.8 21h10.4a2.3 2.3 0 0 0 2.3-2.3v-2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Baixar CV</span>
-        </a>
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <a class="lang-switch__link is-active" href="projetos.html" hreflang="pt-BR" lang="pt-BR" aria-label="Português (PT-BR)" title="Português (PT-BR)" aria-current="true">PT</a>
+          <a class="lang-switch__link" href="en/projetos.html" hreflang="en" lang="en" aria-label="English (EN)" title="English (EN)">EN</a>
+        </div>
+        <details class="cv-menu cv-menu--header" data-cv-menu>
+  <summary class="btn btn--primary btn--sm cv-menu__toggle" aria-label="Baixar CV em PDF">
+    <svg class="icon " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M4.5 16.5v2.2A2.3 2.3 0 0 0 6.8 21h10.4a2.3 2.3 0 0 0 2.3-2.3v-2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Baixar CV</span>
+    <svg class="icon cv-menu__chevron" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </summary>
+  <ul class="cv-menu__list" aria-label="Escolha o idioma do CV">
+    <li>
+      <a class="cv-menu__item is-primary" href="assets/cv/Andrey_Moura_Gouvea_CV_PT-BR.pdf" download="Andrey_Moura_Gouvea_CV_PT-BR.pdf" hreflang="pt-BR" lang="pt-BR">
+        <span class="cv-menu__item-main">
+          <span class="cv-menu__item-label">Português (PT-BR)</span>
+<span class="cv-menu__badge">Principal</span>        </span>
+        <span class="cv-menu__item-hint mono">PDF · Andrey_Moura_Gouvea_CV_PT-BR.pdf</span>
+      </a>
+    </li>
+    <li>
+      <a class="cv-menu__item" href="assets/cv/Andrey_Moura_Gouvea_CV_EN.pdf" download="Andrey_Moura_Gouvea_CV_EN.pdf" hreflang="en" lang="en">
+        <span class="cv-menu__item-main">
+          <span class="cv-menu__item-label">English (EN)</span>
+        </span>
+        <span class="cv-menu__item-hint mono">PDF · Andrey_Moura_Gouvea_CV_EN.pdf</span>
+      </a>
+    </li>
+  </ul>
+</details>
       </nav>
     </div>
   </header>
@@ -85,8 +114,7 @@
     <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>github · AndreyMouraGouvea</p>
     <h1 id="projects-page-title">Todos os projetos</h1>
     <p class="page-hero__lede">
-      97 projetos públicos sincronizados automaticamente do GitHub (de 100 repositórios públicos no perfil).
-      Busque por nome, descrição, linguagem ou tag.
+      97 projetos públicos sincronizados automaticamente do GitHub (de 100 repositórios públicos no perfil). Busque por nome, descrição, linguagem ou tag.
     </p>
     <ul class="page-stats">
       <li><strong>97</strong><span>projetos listados</span></li>
@@ -176,7 +204,7 @@
           <span>Limpar filtros</span>
         </button>
       </form>
-      <p class="filter-status" data-filter-status aria-live="polite">Mostrando 97 de 97 projetos</p>
+      <p class="filter-status" data-filter-status data-status-template="Mostrando {visible} de {total} projetos" aria-live="polite">Mostrando 97 de 97 projetos</p>
     </div>
 
     <noscript>

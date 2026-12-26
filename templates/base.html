@@ -1,6 +1,7 @@
 {% from "_icons.html" import icon %}
+{% from "_ui.html" import cv_menu %}
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="{{ html_lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,13 +13,25 @@
   {% if canonical %}
   <link rel="canonical" href="{{ canonical }}">
   {% endif %}
+  {% for alt in alternates %}
+  {% if alt.href %}
+  <link rel="alternate" hreflang="{{ alt.hreflang }}" href="{{ alt.href }}">
+  {% endif %}
+  {% endfor %}
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="{{ name }} — Portfólio &amp; CV">
+  <meta property="og:locale" content="{{ og_locale }}">
+  {% for alt in alternates %}
+  {% if alt.hreflang == "en" and alt.href and og_locale != "en_US" %}
+  <meta property="og:locale:alternate" content="en_US">
+  {% elif alt.hreflang == "pt-BR" and alt.href and og_locale != "pt_BR" %}
+  <meta property="og:locale:alternate" content="pt_BR">
+  {% endif %}
+  {% endfor %}
+  <meta property="og:site_name" content="{{ name }} — {{ t.site_name_suffix }}">
   <meta property="og:title" content="{{ page_title }}">
   <meta property="og:description" content="{{ meta_description }}">
   <meta property="og:image" content="{{ og_image }}">
-  <meta property="og:image:alt" content="Retrato de {{ name }}">
+  <meta property="og:image:alt" content="{{ t.portrait_alt }} {{ name }}">
   {% if og_url %}
   <meta property="og:url" content="{{ og_url }}">
   {% endif %}
@@ -26,7 +39,7 @@
   <meta name="twitter:title" content="{{ page_title }}">
   <meta name="twitter:description" content="{{ meta_description }}">
   <meta name="twitter:image" content="{{ og_image }}">
-  <meta name="twitter:image:alt" content="Retrato de {{ name }}">
+  <meta name="twitter:image:alt" content="{{ t.portrait_alt }} {{ name }}">
   <link rel="icon" href="{{ favicon_url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,23 +52,23 @@
   <script type="application/ld+json">{{ person_jsonld|safe }}</script>
 </head>
 <body class="page-{{ page }}">
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="skip-link" href="#conteudo">{{ t.skip_link }}</a>
   <header class="site-header" data-header>
     <div class="container site-header__inner">
-      <a class="brand" href="{{ '#inicio' if page == 'home' else 'index.html#inicio' }}" aria-label="{{ name }} — início">
+      <a class="brand" href="{{ '#inicio' if page == 'home' else 'index.html#inicio' }}" aria-label="{{ name }} — {{ t.home_word }}">
         <span class="brand__mark" aria-hidden="true">
           <span>{{ monogram }}</span>
         </span>
         <span class="brand__text">
           <span class="brand__name">{{ name }}</span>
-          <span class="brand__tag mono">portfólio &amp; cv</span>
+          <span class="brand__tag mono">{{ t.brand_tag }}</span>
         </span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Abrir menu de navegação" data-nav-toggle>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="{{ t.nav_toggle_open }}" data-nav-toggle data-label-open="{{ t.nav_toggle_open }}" data-label-close="{{ t.nav_toggle_close }}">
         <span class="nav-toggle__icon nav-toggle__icon--open">{{ icon("menu", 22) }}</span>
         <span class="nav-toggle__icon nav-toggle__icon--close">{{ icon("close", 22) }}</span>
       </button>
-      <nav class="site-nav" id="site-menu" aria-label="Navegação principal" data-nav>
+      <nav class="site-nav" id="site-menu" aria-label="{{ t.nav_aria }}" data-nav>
         <ul class="site-nav__list">
           {% for item in nav %}
           <li>
@@ -63,10 +76,16 @@
           </li>
           {% endfor %}
         </ul>
-        <a class="btn btn--sm btn--primary site-nav__cta" href="{{ cv_pdf_url }}" download="{{ cv_pdf_filename }}">
-          {{ icon("download", 16) }}
-          <span>Baixar CV</span>
-        </a>
+        <div class="lang-switch" role="group" aria-label="{{ lang_switch.aria_label }}">
+          {% for item in lang_switch.links %}
+          {% if item.current %}
+          <a class="lang-switch__link is-active" href="{{ item.href }}" hreflang="{{ item.lang_attr }}" lang="{{ item.lang_attr }}" aria-label="{{ item.name }}" title="{{ item.name }}" aria-current="true">{{ item.label }}</a>
+          {% else %}
+          <a class="lang-switch__link" href="{{ item.href }}" hreflang="{{ item.lang_attr }}" lang="{{ item.lang_attr }}" aria-label="{{ item.name }}" title="{{ item.name }}">{{ item.label }}</a>
+          {% endif %}
+          {% endfor %}
+        </div>
+        {{ cv_menu("header", cv_downloads, t.download_cv, t.download_cv_aria, t.cv_options_aria, t.cv_primary_badge, t.cv_pdf_hint, "sm") }}
       </nav>
     </div>
   </header>
@@ -81,17 +100,17 @@
         <span class="brand__mark brand__mark--sm" aria-hidden="true"><span>{{ monogram }}</span></span>
         <div>
           <p class="site-footer__name">{{ name }}</p>
-          <p class="site-footer__note">Portfólio e currículo gerados a partir do CV em PDF e dos projetos públicos do GitHub.</p>
+          <p class="site-footer__note">{{ t.footer_note }}</p>
         </div>
       </div>
-      <ul class="site-footer__links" aria-label="Links de contato">
+      <ul class="site-footer__links" aria-label="{{ t.footer_links_aria }}">
         <li><a href="{{ contact.github }}" target="_blank" rel="noopener noreferrer">GitHub {{ icon("external", 13) }}</a></li>
         <li><a href="{{ contact.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn {{ icon("external", 13) }}</a></li>
-        <li><a href="{{ contact.email_href }}">E-mail</a></li>
+        <li><a href="{{ contact.email_href }}">{{ t.email_label }}</a></li>
       </ul>
       <div class="site-footer__meta">
         <p>© <span data-current-year>{{ year }}</span> {{ name }}.</p>
-        <p>Dados sincronizados em <time datetime="{{ updated_iso }}">{{ updated_label }}</time>.</p>
+        <p>{{ t.footer_synced }} <time datetime="{{ updated_iso }}">{{ updated_label }}</time>.</p>
       </div>
     </div>
   </footer>

@@ -16,6 +16,7 @@ except ImportError:  # pragma: no cover
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PDF_PATH = REPO_ROOT / "assets" / "cv" / "Andrey_Moura_Gouvea_CV_PT-BR.pdf"
+PDF_PATH_EN = REPO_ROOT / "assets" / "cv" / "Andrey_Moura_Gouvea_CV_EN.pdf"
 
 ALT_CV_TEXT = """Joana Exemplo
 Operações | Dados e Automação
@@ -227,6 +228,219 @@ class TestCvParserFromPdf(unittest.TestCase):
         for metric in metrics:
             self.assertTrue(metric["label"])
             self.assertIn("Arteris Intervias", metric["detail"])
+
+
+class TestCvParserFromPdfEn(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.raw_text, cls.pages = sync_cv.extract_pdf_text(PDF_PATH_EN)
+        cls.cv = sync_cv.parse_cv_text(cls.raw_text)
+
+    def test_pdf_extraction_and_language_detection(self) -> None:
+        self.assertEqual(self.pages, 1)
+        self.assertEqual(sync_cv.detect_cv_lang(self.raw_text), "en")
+        self.assertIn("Andrey Moura Gouvêa", self.raw_text)
+        self.assertIn("Professional Experience", self.raw_text)
+        self.assertIn("Transportation Operations", self.raw_text)
+
+    def test_identity_contact_and_summary(self) -> None:
+        cv = self.cv
+        self.assertEqual(cv["name"], "Andrey Moura Gouvêa")
+        self.assertEqual(
+            cv["headline"],
+            "Transportation Operations | Data Analysis and Automation",
+        )
+        self.assertEqual(
+            cv["headline_parts"],
+            ["Transportation Operations", "Data Analysis and Automation"],
+        )
+        self.assertEqual(cv["location"]["full"], "Limeira, São Paulo, Brazil")
+        self.assertEqual(cv["location"]["short"], "Limeira, São Paulo")
+        contact = cv["contact"]
+        self.assertEqual(contact["email"], "a270072@dac.unicamp.br")
+        self.assertEqual(contact["phone"], "+55 14 9818-34795")
+        self.assertEqual(
+            contact["linkedin"],
+            "https://www.linkedin.com/in/andrey-gouv%C3%AAa-192b65336/",
+        )
+        self.assertEqual(contact["github"], "https://github.com/AndreyMouraGouvea")
+        summary = cv["summary"]
+        self.assertTrue(
+            summary.startswith("Transportation Engineering undergraduate at Unicamp")
+        )
+        self.assertIn("Operations Control Center (OCC)", summary)
+        self.assertIn("Excel VBA", summary)
+        self.assertNotIn("\n", summary)
+
+    def test_experience_and_bullets(self) -> None:
+        experience = self.cv["experience"]
+        self.assertEqual(len(experience), 2)
+        first = experience[0]
+        self.assertEqual(first["role"], "Operations Analyst")
+        self.assertEqual(first["company"], "Arteris Intervias")
+        self.assertEqual(first["period"], "08/2026–10/2026")
+        self.assertFalse(first["current"])
+        self.assertEqual(len(first["bullets"]), 6)
+        joined = "\n".join(first["bullets"])
+        self.assertIn("5 hours", joined)
+        self.assertIn("3 minutes", joined)
+        self.assertIn("full month of work for two people", joined)
+        self.assertIn("10 hours of daily analyst work", joined)
+        self.assertIn("Playwright, PyAutoGUI, SAP GUI Scripting", joined)
+        self.assertIn("Power Apps", joined)
+        self.assertIn("regulatory agency", joined)
+
+        second = experience[1]
+        self.assertEqual(second["role"], "Operations Control Center (OCC) Intern")
+        self.assertEqual(second["company"], "Arteris Intervias")
+        self.assertEqual(second["period"], "02/2026–08/2026")
+        self.assertEqual(len(second["bullets"]), 1)
+
+    def test_projects_education_skills_and_courses(self) -> None:
+        projects = self.cv["projects"]
+        self.assertEqual(
+            [p["title"] for p in projects],
+            [
+                "Spreadsheet data web app (GitHub)",
+                "Undergraduate research (PIBIC/CNPq)",
+                "Tecnologia em Foco (Unicamp, 2025)",
+            ],
+        )
+        self.assertEqual(projects[0]["link"], "https://github.com/AndreyMouraGouvea/projeto_web")
+        self.assertEqual(projects[0]["kind"], "github")
+        self.assertEqual(projects[1]["kind"], "research")
+        self.assertIn("complex networks", projects[1]["description"])
+        self.assertEqual(projects[2]["kind"], "leadership")
+        self.assertIn("CAART", projects[2]["description"])
+
+        education = self.cv["education"]
+        self.assertEqual(len(education), 3)
+        self.assertEqual(
+            education[0]["degree"], "Bachelor’s degree in Transportation Engineering"
+        )
+        self.assertEqual(
+            education[0]["institution"],
+            "University of Campinas (Unicamp), School of Technology",
+        )
+        self.assertEqual(education[0]["period"], "2023–2029 (expected)")
+        self.assertTrue(education[0]["current"])
+        self.assertEqual(
+            education[1]["degree"], "Technical Diploma in Systems Development"
+        )
+        self.assertEqual(education[1]["institution"], "Etec de Peruíbe")
+        self.assertEqual(education[1]["period"], "2020–2022")
+        self.assertEqual(
+            education[2]["degree"],
+            "Academic exchange in Finance and Accounting and Business English",
+        )
+        self.assertEqual(
+            education[2]["institution"],
+            "University of La Verne, California, United States",
+        )
+        self.assertEqual(education[2]["period"], "July 2025")
+
+        skills = {group["group"]: group["items"] for group in self.cv["skills"]}
+        self.assertIn("Operations and data", skills)
+        self.assertIn("Tools", skills)
+        self.assertIn(
+            "operational and regulatory reporting", skills["Operations and data"]
+        )
+        self.assertEqual(
+            skills["Tools"],
+            [
+                "Python",
+                "pandas",
+                "NumPy",
+                "DuckDB",
+                "Streamlit",
+                "Playwright",
+                "PyAutoGUI",
+                "SAP GUI Scripting",
+                "Microsoft Excel",
+                "VBA",
+                "Power BI",
+                "Power Apps",
+            ],
+        )
+        courses = self.cv["courses"]
+        self.assertEqual(courses[0]["institution"], "Hashtag Treinamentos")
+        self.assertEqual(
+            courses[0]["topics"],
+            ["Python", "Excel", "Power BI", "Python dashboards (Streamlit and Dash)"],
+        )
+        self.assertEqual(courses[1]["topics"], ["Data Modeling"])
+        self.assertEqual(
+            self.cv["languages"],
+            [
+                {"language": "Portuguese", "level": "native"},
+                {"language": "English", "level": "B2 (TOEFL, 2024)"},
+                {"language": "Spanish", "level": "intermediate"},
+            ],
+        )
+
+    def test_english_fallback_metrics(self) -> None:
+        metrics = sync_cv.derive_metrics_from_cv(self.cv, lang="en")
+        self.assertEqual(
+            [metric["value"] for metric in metrics],
+            ["5h → 3min", "1 month → 3h", "10h/day → 1h"],
+        )
+        self.assertEqual(metrics[0]["label"], "Process automation")
+        self.assertTrue(all("Arteris Intervias" in m["detail"] for m in metrics))
+
+
+class TestCvBilingualSync(unittest.TestCase):
+    def test_sync_all_cvs_generates_pt_and_en_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            pt_out = tmp_path / "cv.json"
+            en_out = tmp_path / "cv_en.json"
+            with redirect_stdout(io.StringIO()):
+                rc = sync_cv.sync_all_cvs(
+                    pt_output=pt_out,
+                    en_output=en_out,
+                    now=sync_cv.datetime(
+                        2026, 1, 2, 3, 4, 5, tzinfo=sync_cv.timezone.utc
+                    ),
+                )
+            self.assertEqual(rc, 0)
+            pt_data = json.loads(pt_out.read_text(encoding="utf-8"))
+            en_data = json.loads(en_out.read_text(encoding="utf-8"))
+            self.assertEqual(pt_data["headline_parts"][0], "Operações de Transportes")
+            self.assertEqual(en_data["headline_parts"][0], "Transportation Operations")
+            self.assertEqual(
+                en_data["source"]["pdf"], "assets/cv/Andrey_Moura_Gouvea_CV_EN.pdf"
+            )
+
+    def test_en_failure_is_clear_and_preserves_existing_json(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            pt_out = tmp_path / "cv.json"
+            en_out = tmp_path / "cv_en.json"
+            original = '{"name": "EN antigo preservado"}\n'
+            en_out.write_text(original, encoding="utf-8")
+            stderr = io.StringIO()
+            with redirect_stderr(stderr), redirect_stdout(io.StringIO()):
+                rc = sync_cv.sync_all_cvs(
+                    en_pdf=tmp_path / "nao-existe-en.pdf",
+                    pt_output=pt_out,
+                    en_output=en_out,
+                )
+            self.assertEqual(rc, 1)
+            self.assertEqual(en_out.read_text(encoding="utf-8"), original)
+            self.assertTrue(pt_out.is_file())
+            self.assertIn("ERRO ao sincronizar CV (EN)", stderr.getvalue())
+            self.assertIn("não encontrado", stderr.getvalue())
+
+    def test_cli_single_en_pdf_autodetects_language(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "cv_en.json"
+            with redirect_stdout(io.StringIO()):
+                rc = sync_cv.main(
+                    ["--pdf", str(PDF_PATH_EN), "--output", str(output)]
+                )
+            self.assertEqual(rc, 0)
+            data = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(data["headline_parts"][0], "Transportation Operations")
 
 
 class TestCvAlternativeInputAndSafety(unittest.TestCase):

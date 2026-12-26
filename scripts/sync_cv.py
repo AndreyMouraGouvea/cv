@@ -20,7 +20,9 @@ try:  # execução como `python scripts/sync_cv.py`
     from common import (
         BASE_DIR,
         DEFAULT_CV_JSON,
+        DEFAULT_CV_JSON_EN,
         DEFAULT_CV_PDF,
+        DEFAULT_CV_PDF_EN,
         DataError,
         collapse_ws,
         display_path,
@@ -33,7 +35,9 @@ except ImportError:  # pragma: no cover - import como pacote em testes externos
     from scripts.common import (  # type: ignore[no-redef]
         BASE_DIR,
         DEFAULT_CV_JSON,
+        DEFAULT_CV_JSON_EN,
         DEFAULT_CV_PDF,
+        DEFAULT_CV_PDF_EN,
         DataError,
         collapse_ws,
         display_path,
@@ -57,12 +61,33 @@ SECTION_HEADERS: list[tuple[str, str]] = [
     ("courses_languages", "Cursos e idiomas"),
 ]
 
+SECTION_HEADERS_EN: list[tuple[str, str]] = [
+    ("summary", "Professional Summary"),
+    ("experience", "Professional Experience"),
+    ("projects", "Projects and Leadership"),
+    ("education", "Education"),
+    ("skills", "Technical Skills"),
+    ("courses_languages", "Training and Languages"),
+]
+
+SECTION_HEADERS_BY_LANG: dict[str, list[tuple[str, str]]] = {
+    "pt": SECTION_HEADERS,
+    "en": SECTION_HEADERS_EN,
+}
+SECTION_TITLES_BY_LANG: dict[str, dict[str, str]] = {
+    lang: dict(headers) for lang, headers in SECTION_HEADERS_BY_LANG.items()
+}
+
 BULLET_RE = re.compile(r"^\s*(?:[·•●▪◦‣*]|[-–—](?=\s))\s*(?P<text>.*)$")
 EXPERIENCE_HEADER_RE = re.compile(
     r"^(?P<role>.+?)\s+[—–-]\s+(?P<company>.+?)\s*\|\s*(?P<period>.+?)\s*$"
 )
 EDUCATION_HEADER_RE = re.compile(
     r"^(?P<degree>.+?)\s+[—–-]\s+(?P<institution>.+?)\s*\|\s*(?P<period>.+?)\s*$"
+)
+# Cabeçalho de formação cujo período quebrou para a linha seguinte ("... |").
+EDUCATION_HEADER_OPEN_RE = re.compile(
+    r"^.+?\s+[—–-]\s+.+\|\s*$"
 )
 PROJECT_TITLE_RE = re.compile(r"^(?P<title>[^:]{2,110}):\s*(?P<description>.+)$")
 PROJECT_YEAR_LINE_RE = re.compile(
@@ -75,6 +100,12 @@ URL_RE = re.compile(
 TIME_EXPR_RE = re.compile(
     r"\b(?P<qty>um|uma|\d+)\s*(?P<unit>horas?|h|minutos?|min|m[êe]s(?:es)?|dias?)"
     r"(?P<daily>\s+di[áa]ri[ao]s?)?\b",
+    re.IGNORECASE,
+)
+TIME_EXPR_RE_EN = re.compile(
+    r"\b(?P<qty>one|a|an|\d+)(?:\s+full)?[\s-]+"
+    r"(?P<unit>hours?|h|minutes?|min|months?|days?)"
+    r"(?P<daily>\s+(?:of\s+)?(?:daily|per\s+day))?\b",
     re.IGNORECASE,
 )
 
@@ -124,9 +155,40 @@ def extract_pdf_text(pdf_path: Path) -> tuple[str, int]:
     return raw, len(reader.pages)
 
 
-def _split_sections(text: str) -> tuple[list[str], dict[str, list[str]]]:
+def detect_cv_lang(text: str) -> str:
+    """Detecta o idioma do CV pelos títulos de seção (PT-BR ou EN)."""
     lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
-    header_lookup = {_norm_key(title): key for key, title in SECTION_HEADERS}
+    scores = {"pt": 0, "en": 0}
+    for raw_line in lines:
+        if not collapse_ws(raw_line):
+            continue
+        key = _norm_key(raw_line)
+        for lang, headers in SECTION_HEADERS_BY_LANG.items():
+            if key in {_norm_key(title) for _, title in headers}:
+                scores[lang] += 1
+    if scores["en"] > scores["pt"]:
+        return "en"
+    if scores["pt"] > 0:
+        return "pt"
+    # Sem cabeçalhos reconhecidos: mantém PT como padrão para a mensagem de erro.
+    return "pt"
+
+
+def _resolve_lang(text: str, lang: str | None) -> str:
+    if lang is None or lang == "auto":
+        return detect_cv_lang(text)
+    if lang not in SECTION_HEADERS_BY_LANG:
+        raise CvParseError(f"Idioma de CV não suportado: {lang}.")
+    return lang
+
+
+def _split_sections(
+    text: str, lang: str = "pt"
+) -> tuple[list[str], dict[str, list[str]]]:
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    headers = SECTION_HEADERS_BY_LANG.get(lang, SECTION_HEADERS)
+    header_lookup = {_norm_key(title): key for key, title in headers}
+    titles = dict(headers)
     sections: dict[str, list[str]] = {}
     header_lines: list[str] = []
     current: str | None = None
@@ -136,7 +198,7 @@ def _split_sections(text: str) -> tuple[list[str], dict[str, list[str]]]:
         key = header_lookup.get(_norm_key(line)) if collapse_ws(line) else None
         if key is not None:
             if key in sections:
-                raise CvParseError(f"Seção duplicada no CV: '{dict(SECTION_HEADERS)[key]}'.")
+                raise CvParseError(f"Seção duplicada no CV: '{titles[key]}'.")
             current = key
             sections[key] = []
             continue
@@ -145,10 +207,11 @@ def _split_sections(text: str) -> tuple[list[str], dict[str, list[str]]]:
         else:
             sections[current].append(line)
 
-    missing = [title for key, title in SECTION_HEADERS if key not in sections]
+    missing = [title for key, title in headers if key not in sections]
     if missing:
+        label = "EN" if lang == "en" else "PT-BR"
         raise CvParseError(
-            "Seções obrigatórias não encontradas no CV: " + ", ".join(missing) + "."
+            f"Seções obrigatórias não encontradas no CV ({label}): " + ", ".join(missing) + "."
         )
     return header_lines, sections
 
@@ -162,10 +225,13 @@ def _join_lines(lines: list[str]) -> str:
 
 
 def _split_list(text: str) -> list[str]:
-    """Divide uma lista por vírgulas e pelo ' e ' de nível superior.
+    """Divide uma lista por vírgulas e por " e "/" and " de nível superior.
 
     Parênteses são respeitados para não quebrar itens como
-    "Dashboards com Python (Streamlit e Dash)".
+    "Dashboards com Python (Streamlit e Dash)". As conjunções só separam
+    quando o próximo item começa com maiúscula (ex.: "Power BI e Power Apps",
+    "Power BI, and Power Apps"); assim expressões como "operational and
+    regulatory reporting" permanecem inteiras.
     """
     text = collapse_ws(text)
     items: list[str] = []
@@ -186,19 +252,26 @@ def _split_list(text: str) -> list[str]:
             items.append("".join(buf))
             buf = []
             i += 1
+            # Ignora a conjunção que pode seguir a vírgula ("... , and X").
+            rest = text[i:]
+            conj = re.match(r"\s+(?:and|e)\s+", rest, re.IGNORECASE)
+            if conj:
+                i += conj.end()
         elif (
             ch == " "
             and depth == 0
-            and text[i + 1 : i + 3] == "e "
-            and i + 3 < len(text)
-            and text[i + 3].isupper()
+            and (
+                text[i + 1 : i + 3] == "e "
+                and i + 3 < len(text)
+                and text[i + 3].isupper()
+                or text[i + 1 : i + 5].lower() == "and "
+                and i + 5 < len(text)
+                and text[i + 5].isupper()
+            )
         ):
-            # Só trata " e " como separador quando o próximo item começa com
-            # maiúscula (ex.: "Power BI e Power Apps"); assim frases como
-            # "relatórios operacionais e regulatórios" permanecem inteiras.
             items.append("".join(buf))
             buf = []
-            i += 3
+            i += 4 if text[i + 1 : i + 4].lower() == "and" else 3
         else:
             buf.append(ch)
             i += 1
@@ -206,7 +279,9 @@ def _split_list(text: str) -> list[str]:
 
     cleaned: list[str] = []
     for item in items:
-        item = collapse_ws(item).strip(" ;.")
+        item = collapse_ws(item)
+        item = re.sub(r"^(?:and|e)\s+", "", item, flags=re.IGNORECASE)
+        item = item.strip(" ;.")
         if item:
             cleaned.append(item)
     return cleaned
@@ -329,7 +404,9 @@ def _parse_period(period: str) -> dict[str, Any]:
         end = collapse_ws(match.group("end"))
     elif raw:
         start = raw
-    current = bool(re.search(r"\b(atual|presente|hoje)\b", end, re.IGNORECASE))
+    current = bool(
+        re.search(r"\b(atual|presente|hoje|present|current|now|ongoing)\b", end, re.IGNORECASE)
+    )
     note_match = re.search(r"\(([^)]+)\)", end)
     note = collapse_ws(note_match.group(1)) if note_match else ""
     return {"period": raw, "start": start, "end": end, "current": current, "note": note}
@@ -448,11 +525,26 @@ def _parse_projects(lines: list[str]) -> list[dict[str, Any]]:
         lowered = (title + " " + description).lower()
         if "github" in lowered or any("github.com" in link for link in links):
             kind = "github"
-        elif "pibic" in lowered or "iniciação científica" in lowered or "iniciacao cientifica" in lowered:
+        elif (
+            "pibic" in lowered
+            or "iniciação científica" in lowered
+            or "iniciacao cientifica" in lowered
+            or "undergraduate research" in lowered
+            or "scientific initiation" in lowered
+            or "research" in lowered
+        ):
             kind = "research"
-        elif "caart" in lowered or "presidente" in lowered or "liderança" in lowered:
+        elif (
+            "caart" in lowered
+            or "presidente" in lowered
+            or "president" in lowered
+            or "liderança" in lowered
+            or "leadership" in lowered
+            or "student association" in lowered
+            or "student union" in lowered
+        ):
             kind = "leadership"
-        elif "evento" in lowered or "credenciamento" in lowered:
+        elif "evento" in lowered or "credenciamento" in lowered or "event" in lowered:
             kind = "event"
         else:
             kind = "project"
@@ -476,7 +568,10 @@ def _parse_education(lines: list[str]) -> list[dict[str, Any]]:
         line = raw_line.strip()
         if not line:
             continue
-        if EDUCATION_HEADER_RE.match(line) or not logical_lines:
+        starts_entry = bool(
+            EDUCATION_HEADER_RE.match(line) or EDUCATION_HEADER_OPEN_RE.match(line)
+        )
+        if starts_entry or not logical_lines:
             logical_lines.append(line)
         else:
             logical_lines[-1] = collapse_ws(logical_lines[-1] + " " + line)
@@ -503,7 +598,13 @@ def _parse_education(lines: list[str]) -> list[dict[str, Any]]:
                 "start": period_info["start"],
                 "end": period_info["end"],
                 "note": note,
-                "current": bool(re.search(r"previs|andamento|cursando", note, re.IGNORECASE)),
+                "current": bool(
+                    re.search(
+                        r"previs|andamento|cursando|expected|expected graduation|ongoing|in progress",
+                        note,
+                        re.IGNORECASE,
+                    )
+                ),
             }
         )
     if not entries:
@@ -622,11 +723,16 @@ def _parse_courses_languages(lines: list[str]) -> tuple[list[dict[str, Any]], li
     return courses, languages
 
 
-def parse_cv_text(text: str) -> dict[str, Any]:
-    """Converte o texto extraído do CV em um dicionário estruturado."""
+def parse_cv_text(text: str, *, lang: str | None = None) -> dict[str, Any]:
+    """Converte o texto extraído do CV em um dicionário estruturado.
+
+    O idioma é detectado automaticamente pelos títulos de seção quando
+    ``lang`` não é informado (PT-BR ou EN).
+    """
     if not isinstance(text, str) or not text.strip():
         raise CvParseError("Texto do CV vazio.")
-    header_lines, sections = _split_sections(text)
+    resolved_lang = _resolve_lang(text, lang)
+    header_lines, sections = _split_sections(text, resolved_lang)
     name, headline, headline_parts, parsed_extra = _parse_contact(header_lines)
     summary = _join_lines(sections["summary"])
     if not summary:
@@ -653,21 +759,38 @@ def parse_cv_text(text: str) -> dict[str, Any]:
     }
 
 
-def derive_metrics_from_cv(cv: dict[str, Any], *, limit: int = 4) -> list[dict[str, str]]:
+def derive_metrics_from_cv(
+    cv: dict[str, Any], *, limit: int = 4, lang: str = "pt"
+) -> list[dict[str, str]]:
     """Fallback de métricas do hero derivado dos bullets do CV.
 
     Usado quando ``data/curated.json`` não define ``hero_metrics``. Procura
     bullets com duas grandezas de tempo (antes/depois) e monta valores como
-    "5h → 3min". O rótulo é inferido do contexto do bullet.
+    "5h → 3min" (PT) ou "5h → 3min" (EN). O rótulo é inferido do contexto.
     """
     metrics: list[dict[str, str]] = []
     seen: set[str] = set()
+    time_re = TIME_EXPR_RE_EN if lang == "en" else TIME_EXPR_RE
 
     def fmt(match: re.Match[str]) -> str:
         qty = match.group("qty").lower()
-        if qty in {"um", "uma"}:
+        if qty in {"um", "uma", "one", "a", "an"}:
             qty = "1"
         unit = strip_accents(match.group("unit")).lower()
+        if lang == "en":
+            if unit.startswith("hour") or unit == "h":
+                value = f"{qty}h"
+            elif unit.startswith("min"):
+                value = f"{qty}min"
+            elif unit.startswith("month"):
+                value = f"{qty} month" if qty == "1" else f"{qty} months"
+            elif unit.startswith("day"):
+                value = f"{qty}d"
+            else:
+                value = f"{qty}{unit}"
+            if match.group("daily"):
+                value += "/day"
+            return value
         if unit.startswith("hora") or unit == "h":
             value = f"{qty}h"
         elif unit.startswith("min"):
@@ -684,42 +807,70 @@ def derive_metrics_from_cv(cv: dict[str, Any], *, limit: int = 4) -> list[dict[s
 
     for exp in cv.get("experience", []):
         for bullet in exp.get("bullets", []):
-            matches = list(TIME_EXPR_RE.finditer(bullet))
+            matches = list(time_re.finditer(bullet))
             if len(matches) < 2:
                 continue
             lower = strip_accents(bullet).lower()
 
-            before_after = re.search(
-                r"passou a executar em\s+(.+?)\s+o trabalho que exigia\s+(.+?)(?:\s+de\s+um|\s+de\s+uma|\.|$)",
-                bullet,
-                re.IGNORECASE,
-            )
-            if before_after:
-                before_matches = list(TIME_EXPR_RE.finditer(before_after.group(2)))
-                after_matches = list(TIME_EXPR_RE.finditer(before_after.group(1)))
-                if before_matches and after_matches:
-                    before_val = fmt(before_matches[0])
-                    after_val = fmt(after_matches[0])
-                else:
+            before_val = after_val = ""
+            if lang == "en":
+                # "The workflow ran in 1 hour, replacing 10 hours of daily analyst work."
+                en_before_after = re.search(
+                    r"(?:ran|runs|run|executes?)\s+in\s+(.+?),\s*"
+                    r"(?:replacing|instead\s+of)\s+(.+?)(?:\.|$)",
+                    bullet,
+                    re.IGNORECASE,
+                )
+                if en_before_after:
+                    after_matches = list(time_re.finditer(en_before_after.group(1)))
+                    before_matches = list(time_re.finditer(en_before_after.group(2)))
+                    if before_matches and after_matches:
+                        before_val = fmt(before_matches[0])
+                        after_val = fmt(after_matches[0])
+                if not before_val:
                     before_val, after_val = fmt(matches[0]), fmt(matches[1])
             else:
-                before_val, after_val = fmt(matches[0]), fmt(matches[1])
+                before_after = re.search(
+                    r"passou a executar em\s+(.+?)\s+o trabalho que exigia\s+(.+?)(?:\s+de\s+um|\s+de\s+uma|\.|$)",
+                    bullet,
+                    re.IGNORECASE,
+                )
+                if before_after:
+                    before_matches = list(time_re.finditer(before_after.group(2)))
+                    after_matches = list(time_re.finditer(before_after.group(1)))
+                    if before_matches and after_matches:
+                        before_val = fmt(before_matches[0])
+                        after_val = fmt(after_matches[0])
+                if not before_val:
+                    before_val, after_val = fmt(matches[0]), fmt(matches[1])
 
             value = f"{before_val} → {after_val}"
             if value in seen:
                 continue
             seen.add(value)
 
-            if "geracao solar" in lower or "solar" in lower:
-                label = "Análise diária de geração solar"
-            elif "processo" in lower and ("mes" in lower or "mês" in lower):
-                label = "Processo interno automatizado"
-            elif "processo" in lower:
-                label = "Automação de processo"
-            elif "relatorio" in lower or "relatórios" in lower:
-                label = "Geração de relatórios"
+            if lang == "en":
+                if "solar" in lower:
+                    label = "Daily solar power generation analysis"
+                elif ("process" in lower or "workflow" in lower) and "month" in lower:
+                    label = "Internal process automated"
+                elif "process" in lower or "workflow" in lower:
+                    label = "Process automation"
+                elif "report" in lower:
+                    label = "Report generation"
+                else:
+                    label = "Reduced execution time"
             else:
-                label = "Tempo de execução reduzido"
+                if "geracao solar" in lower or "solar" in lower:
+                    label = "Análise diária de geração solar"
+                elif "processo" in lower and ("mes" in lower or "mês" in lower):
+                    label = "Processo interno automatizado"
+                elif "processo" in lower:
+                    label = "Automação de processo"
+                elif "relatorio" in lower or "relatórios" in lower:
+                    label = "Geração de relatórios"
+                else:
+                    label = "Tempo de execução reduzido"
 
             metrics.append(
                 {
@@ -734,8 +885,10 @@ def derive_metrics_from_cv(cv: dict[str, Any], *, limit: int = 4) -> list[dict[s
     return metrics
 
 
-def build_cv_data(text: str, *, source: dict[str, Any] | None = None) -> dict[str, Any]:
-    parsed = parse_cv_text(text)
+def build_cv_data(
+    text: str, *, source: dict[str, Any] | None = None, lang: str | None = None
+) -> dict[str, Any]:
+    parsed = parse_cv_text(text, lang=lang)
     parsed["source"] = {
         "kind": "pdf",
         "pages": 1,
@@ -759,9 +912,12 @@ def sync_cv(
     text_source: str = "texto alternativo",
     output_path: Path = DEFAULT_CV_JSON,
     now: datetime | None = None,
+    lang: str | None = None,
+    label: str = "",
 ) -> int:
     """Executa a sincronização. Retorna 0 em sucesso e 1 em erro (sem sobrescrever)."""
     now = now or datetime.now(timezone.utc)
+    prefix = f"ERRO ao sincronizar CV{f' ({label})' if label else ''}"
     try:
         if text is None:
             raw_text, pages = extract_pdf_text(pdf_path)
@@ -780,7 +936,7 @@ def sync_cv(
                 "extracted_at": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
             }
 
-        data = parse_cv_text(raw_text)
+        data = parse_cv_text(raw_text, lang=lang)
         data["source"] = source
 
         existing = None
@@ -795,7 +951,7 @@ def sync_cv(
                 data["source"]["extracted_at"] = existing_ts
         write_json_atomic(output_path, data)
     except Exception as exc:  # mensagem clara, sem sobrescrever o JSON existente
-        print(f"ERRO ao sincronizar CV: {exc}", file=sys.stderr)
+        print(f"{prefix}: {exc}", file=sys.stderr)
         return 1
 
     exp_count = len(data["experience"])
@@ -807,22 +963,64 @@ def sync_cv(
     return 0
 
 
+def sync_all_cvs(
+    *,
+    pt_pdf: Path = DEFAULT_CV_PDF,
+    en_pdf: Path = DEFAULT_CV_PDF_EN,
+    pt_output: Path = DEFAULT_CV_JSON,
+    en_output: Path = DEFAULT_CV_JSON_EN,
+    now: datetime | None = None,
+) -> int:
+    """Sincroniza os dois CVs (PT-BR e EN). Falha com erro claro se algum falhar."""
+    now = now or datetime.now(timezone.utc)
+    rc_pt = sync_cv(
+        pdf_path=pt_pdf,
+        output_path=pt_output,
+        now=now,
+        lang="pt",
+        label="PT-BR",
+    )
+    rc_en = sync_cv(
+        pdf_path=en_pdf,
+        output_path=en_output,
+        now=now,
+        lang="en",
+        label="EN",
+    )
+    return 0 if rc_pt == 0 and rc_en == 0 else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Extrai o CV em PDF e gera data/cv.json estruturado."
+        description=(
+            "Extrai os CVs em PDF (PT-BR e EN) e gera data/cv.json e "
+            "data/cv_en.json estruturados."
+        )
     )
     parser.add_argument(
         "--pdf",
-        default=str(DEFAULT_CV_PDF),
-        help="Caminho do PDF do CV (padrão: assets/cv/Andrey_Moura_Gouvea_CV_PT-BR.pdf).",
+        default=None,
+        help=(
+            "Caminho de um PDF específico (padrão sem argumentos: sincroniza os "
+            "dois PDFs oficiais PT-BR e EN)."
+        ),
     )
     alt = parser.add_mutually_exclusive_group()
     alt.add_argument("--text", help="Texto alternativo do CV (para testes).")
     alt.add_argument("--text-file", help="Arquivo com texto alternativo do CV (para testes).")
     parser.add_argument(
         "--output",
-        default=str(DEFAULT_CV_JSON),
-        help="Arquivo JSON de saída (padrão: data/cv.json).",
+        default=None,
+        help=(
+            "Arquivo JSON de saída no modo de arquivo único "
+            "(padrão PT: data/cv.json)."
+        ),
+    )
+    parser.add_argument(
+        "--lang",
+        choices=("pt", "en"),
+        default=None,
+        help="Idioma do CV no modo de arquivo único (padrão: detecta automaticamente).",
     )
     args = parser.parse_args(argv)
 
@@ -830,7 +1028,8 @@ def main(argv: list[str] | None = None) -> int:
         return sync_cv(
             text=args.text,
             text_source="--text",
-            output_path=Path(args.output),
+            output_path=Path(args.output or DEFAULT_CV_JSON),
+            lang=args.lang,
         )
     if args.text_file:
         try:
@@ -841,9 +1040,18 @@ def main(argv: list[str] | None = None) -> int:
         return sync_cv(
             text=text,
             text_source=display_path(Path(args.text_file)),
-            output_path=Path(args.output),
+            output_path=Path(args.output or DEFAULT_CV_JSON),
+            lang=args.lang,
         )
-    return sync_cv(pdf_path=Path(args.pdf), output_path=Path(args.output))
+    single_mode = args.pdf is not None or args.output is not None
+    if single_mode:
+        pdf = Path(args.pdf) if args.pdf is not None else DEFAULT_CV_PDF
+        return sync_cv(
+            pdf_path=pdf,
+            output_path=Path(args.output or DEFAULT_CV_JSON),
+            lang=args.lang,
+        )
+    return sync_all_cvs()
 
 
 if __name__ == "__main__":

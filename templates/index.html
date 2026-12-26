@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
+{% from "_ui.html" import cv_menu %}
 
 {% block content %}
 <section class="hero" id="inicio" aria-labelledby="hero-title">
@@ -18,16 +19,13 @@
       <h1 class="hero__title" id="hero-title">{% for part in headline_parts %}{% if not loop.first %}<span class="hero__title-sep">, </span>{% endif %}<span class="hero__title-part{% if loop.last %} hero__title-part--accent{% endif %}">{{ part }}</span>{% endfor %}</h1>
       <p class="hero__lede">{{ hero_lede }}</p>
       <div class="hero__actions">
-        <a class="btn btn--primary btn--lg" href="{{ cv_pdf_url }}" download="{{ cv_pdf_filename }}">
-          {{ icon("download", 18) }}
-          <span>Baixar CV</span>
-        </a>
+        {{ cv_menu("hero", cv_downloads, t.download_cv, t.download_cv_aria, t.cv_options_aria, t.cv_primary_badge, t.cv_pdf_hint, "lg") }}
         <a class="btn btn--ghost btn--lg" href="#projetos">
-          <span>Ver projetos</span>
+          <span>{{ t.see_projects }}</span>
           {{ icon("arrow-down", 18) }}
         </a>
       </div>
-      <div class="hero__socials" aria-label="Redes e contato">
+      <div class="hero__socials" aria-label="{{ t.social_aria }}">
         <a class="social-link" href="{{ contact.github }}" target="_blank" rel="noopener noreferrer">
           {{ icon("github", 18) }}<span>GitHub</span>
         </a>
@@ -35,7 +33,7 @@
           {{ icon("linkedin", 18) }}<span>LinkedIn</span>
         </a>
         <a class="social-link" href="{{ contact.email_href }}">
-          {{ icon("mail", 18) }}<span>E-mail</span>
+          {{ icon("mail", 18) }}<span>{{ t.email_label }}</span>
         </a>
       </div>
       <p class="hero__location">{{ icon("pin", 16) }}<span>{{ location_full }}</span></p>
@@ -45,11 +43,11 @@
       <div class="portrait">
         <div class="portrait__chrome">
           <span class="portrait__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="portrait__label mono">painel do portfólio</span>
-          <span class="portrait__status"><span class="status-dot" aria-hidden="true"></span>online</span>
+          <span class="portrait__label mono">{{ t.portfolio_panel }}</span>
+          <span class="portrait__status"><span class="status-dot" aria-hidden="true"></span>{{ t.online }}</span>
         </div>
         <div class="portrait__media">
-          <img src="{{ avatar_url }}" alt="Retrato de {{ name }}" width="460" height="460" fetchpriority="high">
+          <img src="{{ avatar_url }}" alt="{{ t.portrait_alt }} {{ name }}" width="460" height="460" fetchpriority="high">
           <div class="portrait__scan" aria-hidden="true"></div>
         </div>
         <div class="portrait__footer">
@@ -67,21 +65,21 @@
         {% endfor %}
       </ul>
       <div class="hero__float" aria-hidden="true">
-        <span class="mono-label">rotina</span>
+        <span class="mono-label">{{ t.routine }}</span>
         <div class="hero__float-bars">
           <span style="--w: 88%"></span>
           <span style="--w: 62%"></span>
           <span style="--w: 41%"></span>
         </div>
-        <span class="hero__float-caption">dados → decisão</span>
+        <span class="hero__float-caption">{{ t.data_to_decision }}</span>
       </div>
     </div>
   </div>
 </section>
 
-<section class="stack-strip" aria-label="Stacks e ferramentas">
+<section class="stack-strip" aria-label="{{ t.stack_aria }}">
   <div class="container stack-strip__inner">
-    <p class="stack-strip__label mono">stack &amp; ferramentas</p>
+    <p class="stack-strip__label mono">{{ t.stack_label }}</p>
     <div class="marquee">
       <ul class="marquee__group">
         {% for item in stack %}
@@ -100,8 +98,8 @@
 <section class="section metrics-section" aria-labelledby="metrics-title">
   <div class="container">
     <div class="section-head section-head--compact" data-reveal>
-      <p class="eyebrow"><span class="eyebrow__num">00</span>números</p>
-      <h2 id="metrics-title">Resultados em números</h2>
+      <p class="eyebrow"><span class="eyebrow__num">00</span>{{ t.metrics_eyebrow }}</p>
+      <h2 id="metrics-title">{{ t.metrics_title }}</h2>
     </div>
     <ul class="metrics-grid">
       {% for metric in metrics %}
@@ -121,24 +119,24 @@
 <section class="section projects-section" id="projetos" aria-labelledby="projects-title">
   <div class="container">
     <div class="section-head" data-reveal>
-      <p class="eyebrow"><span class="eyebrow__num">01</span>projetos</p>
-      <h2 id="projects-title">Projetos em destaque</h2>
-      <p class="section-head__lede">Projetos públicos do GitHub e iniciativas do currículo organizados em destaque.</p>
+      <p class="eyebrow"><span class="eyebrow__num">01</span>{{ t.projects_eyebrow }}</p>
+      <h2 id="projects-title">{{ t.projects_title }}</h2>
+      <p class="section-head__lede">{{ t.projects_lede }}</p>
       <a class="link-arrow" href="projetos.html">
-        <span>Ver todos os projetos</span>
+        <span>{{ t.all_projects_link }}</span>
         {{ icon("arrow-right", 16) }}
       </a>
     </div>
 
-    <div class="projects-grid" aria-label="Projetos do GitHub em destaque">
+    <div class="projects-grid" aria-label="{{ t.github_featured_aria }}">
       {% for project in github_featured %}
       <article class="project-card project-card--{{ project.tone }}" data-reveal>
         <div class="project-card__top">
           <span class="project-card__lang"><span class="lang-dot" aria-hidden="true"></span>{{ project.language_label }}</span>
           {% if project.featured_kind == "curado" %}
-          <span class="badge badge--featured">Destaque</span>
+          <span class="badge badge--featured">{{ t.badge_featured }}</span>
           {% elif project.featured_kind == "recente" %}
-          <span class="badge badge--recent">Recente</span>
+          <span class="badge badge--recent">{{ t.badge_recent }}</span>
           {% endif %}
         </div>
         <h3 class="project-card__title">
@@ -149,7 +147,7 @@
         {% endif %}
         <p class="project-card__desc">{{ project.description }}</p>
         {% if project.tags %}
-        <ul class="tag-list" aria-label="Tags do projeto">
+        <ul class="tag-list" aria-label="{{ t.project_tags_aria }}">
           {% for tag in project.tags %}
           <li class="tag">{{ tag }}</li>
           {% endfor %}
@@ -162,16 +160,16 @@
             </a>
             {% if project.deploy %}
             <a class="card-link card-link--deploy" href="{{ project.deploy }}" target="_blank" rel="noopener noreferrer">
-              {{ icon("external", 15) }}<span>Ver deploy</span>
+              {{ icon("external", 15) }}<span>{{ t.view_deploy }}</span>
             </a>
             {% endif %}
           </div>
           <span class="project-card__meta">
             {% if project.stars > 0 %}
-            <span class="stars" title="{{ project.stars }} estrelas">{{ icon("star", 14) }} {{ project.stars }}</span>
+            <span class="stars" title="{{ project.stars }} {{ t.stars_word }}">{{ icon("star", 14) }} {{ project.stars }}</span>
             {% endif %}
             {% if project.pushed_label %}
-            <span class="updated">atualizado {{ project.pushed_label }}</span>
+            <span class="updated">{{ t.updated_prefix }} {{ project.pushed_label }}</span>
             {% endif %}
           </span>
         </div>
@@ -181,12 +179,12 @@
 
     <div class="subsection-head" data-reveal>
       <div>
-        <p class="eyebrow"><span class="eyebrow__num">CV</span>projetos e liderança</p>
-        <h3>Do currículo</h3>
+        <p class="eyebrow"><span class="eyebrow__num">CV</span>{{ t.cv_projects_eyebrow }}</p>
+        <h3>{{ t.cv_projects_title }}</h3>
       </div>
-      <p>Pesquisa aplicada, iniciativa acadêmica e liderança estudantil.</p>
+      <p>{{ t.cv_projects_lede }}</p>
     </div>
-    <div class="projects-grid projects-grid--cv" aria-label="Projetos e liderança do currículo">
+    <div class="projects-grid projects-grid--cv" aria-label="{{ t.cv_projects_aria }}">
       {% for project in cv_projects %}
       <article class="project-card project-card--{{ project.tone }} project-card--cv" data-reveal>
         <div class="project-card__top">
@@ -212,7 +210,7 @@
         <div class="project-card__footer">
           <div class="project-card__links">
             <a class="card-link" href="{{ project.link }}" target="_blank" rel="noopener noreferrer">
-              {{ icon("github", 15) }}<span>Ver no GitHub</span>{{ icon("external", 12) }}
+              {{ icon("github", 15) }}<span>{{ t.view_github }}</span>{{ icon("external", 12) }}
             </a>
           </div>
         </div>
@@ -226,16 +224,16 @@
 <section class="section about-section" id="sobre" aria-labelledby="about-title">
   <div class="container">
     <div class="section-head" data-reveal>
-      <p class="eyebrow"><span class="eyebrow__num">02</span>sobre</p>
-      <h2 id="about-title">Sobre</h2>
-      <p class="section-head__lede">Experiência, formação e ferramentas reunidas a partir do currículo.</p>
+      <p class="eyebrow"><span class="eyebrow__num">02</span>{{ t.about_eyebrow }}</p>
+      <h2 id="about-title">{{ t.about_title }}</h2>
+      <p class="section-head__lede">{{ t.about_lede }}</p>
     </div>
     <div class="about-layout">
       <div class="about-main">
         <article class="panel timeline-panel" data-reveal>
           <header class="panel__head">
             <span class="panel__icon">{{ icon("briefcase", 18) }}</span>
-            <h3>Experiência profissional</h3>
+            <h3>{{ t.experience_title }}</h3>
           </header>
           <ol class="timeline">
             {% for job in timeline %}
@@ -243,7 +241,7 @@
               <span class="timeline__marker" aria-hidden="true"></span>
               <div class="timeline__body">
                 <div class="timeline__head">
-                  <h4>{{ job.role }}{% if job.source == "LinkedIn" %} <span class="source-badge">também no LinkedIn</span>{% endif %}</h4>
+                  <h4>{{ job.role }}{% if job.source == "LinkedIn" %} <span class="source-badge">{{ t.also_on_linkedin }}</span>{% endif %}</h4>
                   <p class="timeline__meta">
                     <span class="timeline__company">{{ job.company }}</span>
                     <span class="timeline__period mono">{{ job.period }}</span>
@@ -266,13 +264,13 @@
         <article class="panel education-panel" data-reveal>
           <header class="panel__head">
             <span class="panel__icon">{{ icon("graduation", 18) }}</span>
-            <h3>Formação acadêmica</h3>
+            <h3>{{ t.education_title }}</h3>
           </header>
           <ul class="education-list">
             {% for edu in education_view %}
             <li class="education-item{% if edu.source == 'LinkedIn' %} education-item--extra{% endif %}">
               <div>
-                <h4>{{ edu.degree }}{% if edu.source == "LinkedIn" %} <span class="source-badge">também no LinkedIn</span>{% endif %}</h4>
+                <h4>{{ edu.degree }}{% if edu.source == "LinkedIn" %} <span class="source-badge">{{ t.also_on_linkedin }}</span>{% endif %}</h4>
                 <p class="education-item__institution">{{ edu.institution }}</p>
               </div>
               <span class="education-item__period mono">{{ edu.period }}</span>
@@ -284,8 +282,8 @@
         <article class="panel certifications-panel" data-reveal>
           <header class="panel__head">
             <span class="panel__icon">{{ icon("award", 18) }}</span>
-            <h3>Certificações</h3>
-            <span class="source-badge">também no LinkedIn</span>
+            <h3>{{ t.certifications_title }}</h3>
+            <span class="source-badge">{{ t.also_on_linkedin }}</span>
           </header>
           <ul class="cert-list">
             {% for cert in linkedin_certifications %}
@@ -304,23 +302,23 @@
         </article>
       </div>
 
-      <aside class="about-side" aria-label="Informações complementares">
+      <aside class="about-side" aria-label="{{ t.aside_aria }}">
         <article class="panel" data-reveal>
           <header class="panel__head">
             <span class="panel__icon">{{ icon("route", 18) }}</span>
-            <h3>Resumo</h3>
+            <h3>{{ t.summary_title }}</h3>
           </header>
           <p class="about-summary">{{ about_text }}</p>
           <p class="panel__source">
-            <span class="source-badge">também no LinkedIn</span>
-            <a href="{{ linkedin.profile_url }}" target="_blank" rel="noopener noreferrer">Ver perfil {{ icon("external", 12) }}</a>
+            <span class="source-badge">{{ t.also_on_linkedin }}</span>
+            <a href="{{ linkedin.profile_url }}" target="_blank" rel="noopener noreferrer">{{ t.view_profile }} {{ icon("external", 12) }}</a>
           </p>
         </article>
 
         <article class="panel" data-reveal>
           <header class="panel__head">
             <span class="panel__icon">{{ icon("layers", 18) }}</span>
-            <h3>Competências técnicas</h3>
+            <h3>{{ t.skills_title }}</h3>
           </header>
           {% for group in cv.skills %}
           <div class="skill-group">
@@ -337,7 +335,7 @@
         <article class="panel" data-reveal>
           <header class="panel__head">
             <span class="panel__icon">{{ icon("book", 18) }}</span>
-            <h3>Cursos e idiomas</h3>
+            <h3>{{ t.courses_title }}</h3>
           </header>
           <ul class="course-list">
             {% for course in cv.courses %}
@@ -347,7 +345,7 @@
             </li>
             {% endfor %}
           </ul>
-          <div class="language-list" aria-label="Idiomas">
+          <div class="language-list" aria-label="{{ t.languages_aria }}">
             {% for lang in cv.languages %}
             <div class="language-item">
               <span>{{ lang.language }}</span>
@@ -357,8 +355,8 @@
           </div>
           {% if linkedin_languages %}
           <div class="linkedin-languages">
-            <h4>Também no LinkedIn</h4>
-            <ul class="language-list language-list--linkedin" aria-label="Idiomas no LinkedIn">
+            <h4>{{ t.also_on_linkedin_title }}</h4>
+            <ul class="language-list language-list--linkedin" aria-label="{{ t.linkedin_languages_aria }}">
               {% for lang in linkedin_languages %}
               <li class="language-item">
                 <span>{{ lang.language }}</span>
@@ -377,17 +375,17 @@
 <section class="section linkedin-section" id="linkedin" aria-labelledby="linkedin-title">
   <div class="container">
     <div class="section-head" data-reveal>
-      <p class="eyebrow"><span class="eyebrow__num">03</span>no linkedin</p>
-      <h2 id="linkedin-title">Publicações e insights</h2>
-      <p class="section-head__lede">Posts originais e temas acompanhados no LinkedIn{% if linkedin.followers %} — perfil com {{ linkedin.followers }} seguidores.{% endif %}</p>
+      <p class="eyebrow"><span class="eyebrow__num">03</span>{{ t.linkedin_eyebrow }}</p>
+      <h2 id="linkedin-title">{{ t.linkedin_title }}</h2>
+      <p class="section-head__lede">{{ linkedin_lede }}</p>
       <a class="link-arrow" href="{{ linkedin.profile_url }}" target="_blank" rel="noopener noreferrer">
-        <span>Ver perfil no LinkedIn</span>
+        <span>{{ t.linkedin_profile_link }}</span>
         {{ icon("external", 16) }}
       </a>
     </div>
 
     <div class="linkedin-layout">
-      <div class="posts-grid" aria-label="Últimos posts no LinkedIn">
+      <div class="posts-grid" aria-label="{{ t.posts_aria }}">
         {% for post in linkedin_posts %}
         <article class="post-card" data-reveal>
           <div class="post-card__top">
@@ -398,14 +396,14 @@
           {% if post.has_more %}
           <p class="post-card__text">{{ post.excerpt }}</p>
           <details class="post-card__details">
-            <summary>Ler texto completo</summary>
+            <summary>{{ t.read_full }}</summary>
             <div class="post-card__full">{{ post.text }}</div>
           </details>
           {% else %}
           <p class="post-card__text post-card__text--full">{{ post.text }}</p>
           {% endif %}
           {% if post.tags %}
-          <ul class="tag-list" aria-label="Tags do post">
+          <ul class="tag-list" aria-label="{{ t.post_tags_aria }}">
             {% for tag in post.tags %}
             <li class="tag">{{ tag }}</li>
             {% endfor %}
@@ -413,33 +411,33 @@
           {% endif %}
           <div class="post-card__footer">
             <a class="card-link" href="{{ linkedin.profile_url }}" target="_blank" rel="noopener noreferrer">
-              {{ icon("linkedin", 14) }}<span>Ver no LinkedIn</span>{{ icon("external", 12) }}
+              {{ icon("linkedin", 14) }}<span>{{ t.view_linkedin }}</span>{{ icon("external", 12) }}
             </a>
           </div>
         </article>
         {% endfor %}
       </div>
 
-      <aside class="linkedin-aside" aria-label="Informações do LinkedIn">
+      <aside class="linkedin-aside" aria-label="{{ t.linkedin_aside_aria }}">
         <article class="panel" data-reveal>
           <header class="panel__head">
             <span class="panel__icon">{{ icon("linkedin", 18) }}</span>
-            <h3>No LinkedIn</h3>
+            <h3>{{ t.linkedin_panel_title }}</h3>
           </header>
           <p class="linkedin-aside__headline">{{ linkedin.headline }}</p>
           <ul class="linkedin-facts">
             <li>
-              <span class="mono-label">perfil</span>
+              <span class="mono-label">{{ t.fact_profile }}</span>
               <a href="{{ linkedin.profile_url }}" target="_blank" rel="noopener noreferrer">{{ linkedin.name }} {{ icon("external", 12) }}</a>
             </li>
             {% if linkedin_location_label %}
-            <li><span class="mono-label">localização</span><span>{{ linkedin_location_label }}</span></li>
+            <li><span class="mono-label">{{ t.fact_location }}</span><span>{{ linkedin_location_label }}</span></li>
             {% endif %}
             {% if linkedin.followers %}
-            <li><span class="mono-label">seguidores</span><span>{{ linkedin.followers }}</span></li>
+            <li><span class="mono-label">{{ t.fact_followers }}</span><span>{{ linkedin.followers }}</span></li>
             {% endif %}
             {% if linkedin_captured_label %}
-            <li><span class="mono-label">captura</span><time datetime="{{ linkedin.captured_at }}">{{ linkedin_captured_label }}</time></li>
+            <li><span class="mono-label">{{ t.fact_captured }}</span><time datetime="{{ linkedin.captured_at }}">{{ linkedin_captured_label }}</time></li>
             {% endif %}
           </ul>
         </article>
@@ -448,7 +446,7 @@
         <article class="panel" data-reveal>
           <header class="panel__head">
             <span class="panel__icon">{{ icon("layers", 18) }}</span>
-            <h3>Top skills no LinkedIn</h3>
+            <h3>{{ t.top_skills_title }}</h3>
           </header>
           <ul class="chip-list">
             {% for skill in linkedin_top_skills %}
@@ -462,7 +460,7 @@
         <article class="panel" data-reveal>
           <header class="panel__head">
             <span class="panel__icon">{{ icon("route", 18) }}</span>
-            <h3>Temas acompanhados</h3>
+            <h3>{{ t.themes_title }}</h3>
           </header>
           <ul class="chip-list">
             {% for theme in linkedin_repost_themes %}
@@ -481,19 +479,16 @@
     <div class="contact-panel" data-reveal>
       <div class="contact-panel__grid" aria-hidden="true"></div>
       <div class="contact-panel__intro">
-        <p class="eyebrow"><span class="eyebrow__num">04</span>contato</p>
-        <h2 id="contact-title">Vamos conversar?</h2>
-        <p>Entre em contato por e-mail ou pelas redes profissionais.</p>
-        <a class="btn btn--primary btn--lg" href="{{ cv_pdf_url }}" download="{{ cv_pdf_filename }}">
-          {{ icon("download", 18) }}
-          <span>Baixar CV em PDF</span>
-        </a>
+        <p class="eyebrow"><span class="eyebrow__num">04</span>{{ t.contact_eyebrow }}</p>
+        <h2 id="contact-title">{{ t.contact_title }}</h2>
+        <p>{{ t.contact_lede }}</p>
+        {{ cv_menu("contact", cv_downloads, t.download_cv_pdf, t.download_cv_pdf, t.cv_options_aria, t.cv_primary_badge, t.cv_pdf_hint, "lg") }}
       </div>
       <ul class="contact-list">
         <li class="contact-card">
           <span class="contact-card__icon">{{ icon("mail", 20) }}</span>
           <div>
-            <span class="contact-card__label mono">e-mail</span>
+            <span class="contact-card__label mono">{{ t.contact_email }}</span>
             <a href="{{ contact.email_href }}">{{ contact.email }}</a>
           </div>
         </li>
@@ -515,7 +510,7 @@
         <li class="contact-card">
           <span class="contact-card__icon">{{ icon("phone", 20) }}</span>
           <div>
-            <span class="contact-card__label mono">telefone</span>
+            <span class="contact-card__label mono">{{ t.contact_phone }}</span>
             <a href="{{ contact.phone_href }}">{{ contact.phone }}</a>
           </div>
         </li>
@@ -523,7 +518,7 @@
         <li class="contact-card">
           <span class="contact-card__icon">{{ icon("pin", 20) }}</span>
           <div>
-            <span class="contact-card__label mono">localização</span>
+            <span class="contact-card__label mono">{{ t.contact_location }}</span>
             <span>{{ location_full }}</span>
           </div>
         </li>

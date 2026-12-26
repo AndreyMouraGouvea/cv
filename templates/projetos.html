@@ -5,23 +5,22 @@
 <section class="page-hero" id="projetos" aria-labelledby="projects-page-title">
   <div class="page-hero__bg" aria-hidden="true"></div>
   <div class="container">
-    <nav class="breadcrumb" aria-label="Trilha de navegação">
-      <a href="index.html">Início</a>
+    <nav class="breadcrumb" aria-label="{{ t.projects_breadcrumb_aria }}">
+      <a href="index.html">{{ t.breadcrumb_home }}</a>
       <span aria-hidden="true">/</span>
-      <span aria-current="page">Projetos</span>
+      <span aria-current="page">{{ t.breadcrumb_projects }}</span>
     </nav>
     <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>github · {{ stats.username }}</p>
-    <h1 id="projects-page-title">Todos os projetos</h1>
+    <h1 id="projects-page-title">{{ t.projects_page_title }}</h1>
     <p class="page-hero__lede">
-      {{ projects_summary.count }} projetos públicos sincronizados automaticamente do GitHub{% if projects_summary.total_public > projects_summary.count %} (de {{ projects_summary.total_public }} repositórios públicos no perfil){% endif %}.
-      Busque por nome, descrição, linguagem ou tag.
+      {{ projects_summary.lede }}
     </p>
     <ul class="page-stats">
-      <li><strong>{{ projects_summary.count }}</strong><span>projetos listados</span></li>
-      <li><strong>{{ projects_summary.languages }}</strong><span>linguagens</span></li>
-      <li><strong>{{ projects_summary.stars }}</strong><span>estrelas</span></li>
+      <li><strong>{{ projects_summary.count }}</strong><span>{{ t.stat_projects }}</span></li>
+      <li><strong>{{ projects_summary.languages }}</strong><span>{{ t.stat_languages }}</span></li>
+      <li><strong>{{ projects_summary.stars }}</strong><span>{{ t.stat_stars }}</span></li>
       {% if projects_summary.latest_push_label %}
-      <li><strong>{{ projects_summary.latest_push_label }}</strong><span>último push</span></li>
+      <li><strong>{{ projects_summary.latest_push_label }}</strong><span>{{ t.stat_last_push }}</span></li>
       {% endif %}
     </ul>
   </div>
@@ -31,25 +30,25 @@
   <div class="container">
     <div class="projects-toolbar">
       <div class="projects-toolbar__title">
-        <h2 id="projects-list-title">Repositórios públicos</h2>
+        <h2 id="projects-list-title">{{ t.projects_list_title }}</h2>
         <a class="link-arrow" href="index.html#projetos">
-          <span>Voltar aos destaques</span>
+          <span>{{ t.back_highlights }}</span>
           {{ icon("arrow-right", 16) }}
         </a>
       </div>
-      <form class="filter-bar" data-filter-form role="search" aria-label="Filtrar projetos">
+      <form class="filter-bar" data-filter-form role="search" aria-label="{{ t.filter_aria }}">
         <div class="field field--search">
-          <label for="project-search">Buscar</label>
+          <label for="project-search">{{ t.filter_search_label }}</label>
           <div class="field__control">
             {{ icon("search", 16) }}
-            <input id="project-search" name="q" type="search" placeholder="Nome, descrição ou tag..." autocomplete="off" data-filter-search>
+            <input id="project-search" name="q" type="search" placeholder="{{ t.filter_search_placeholder }}" autocomplete="off" data-filter-search>
           </div>
         </div>
         <div class="field">
-          <label for="filter-language">Linguagem</label>
+          <label for="filter-language">{{ t.filter_language_label }}</label>
           <div class="field__control">
             <select id="filter-language" name="language" data-filter-language>
-              <option value="">Todas</option>
+              <option value="">{{ t.filter_all }}</option>
               {% for lang in languages_filter %}
               <option value="{{ lang.key }}">{{ lang.label }} ({{ lang.count }})</option>
               {% endfor %}
@@ -57,10 +56,10 @@
           </div>
         </div>
         <div class="field">
-          <label for="filter-tag">Tag</label>
+          <label for="filter-tag">{{ t.filter_tag_label }}</label>
           <div class="field__control">
             <select id="filter-tag" name="tag" data-filter-tag>
-              <option value="">Todas</option>
+              <option value="">{{ t.filter_all }}</option>
               {% for tag in tags_filter %}
               <option value="{{ tag.key }}">{{ tag.label }} ({{ tag.count }})</option>
               {% endfor %}
@@ -69,14 +68,14 @@
         </div>
         <button class="btn btn--ghost btn--sm filter-bar__clear" type="button" data-filter-clear>
           {{ icon("close", 14) }}
-          <span>Limpar filtros</span>
+          <span>{{ t.filter_clear }}</span>
         </button>
       </form>
-      <p class="filter-status" data-filter-status aria-live="polite">Mostrando {{ all_projects|length }} de {{ all_projects|length }} projetos</p>
+      <p class="filter-status" data-filter-status data-status-template="{{ t.filter_status_template }}" aria-live="polite">{{ filter_status_initial }}</p>
     </div>
 
     <noscript>
-      <p class="noscript-note">A busca e os filtros precisam de JavaScript; a lista completa continua disponível abaixo.</p>
+      <p class="noscript-note">{{ t.noscript_note }}</p>
     </noscript>
 
     <div class="projects-grid projects-grid--all" data-projects-list>
@@ -104,7 +103,7 @@
         {% endif %}
         <p class="project-card__desc" title="{{ project.description }}">{{ project.description }}</p>
         {% if project.tags %}
-        <ul class="tag-list" aria-label="Tags do projeto">
+        <ul class="tag-list" aria-label="{{ t.project_tags_aria }}">
           {% for tag in project.tags %}
           <li class="tag">{{ tag }}</li>
           {% endfor %}
@@ -117,16 +116,16 @@
             </a>
             {% if project.deploy %}
             <a class="card-link card-link--deploy" href="{{ project.deploy }}" target="_blank" rel="noopener noreferrer">
-              {{ icon("external", 15) }}<span>Ver deploy</span>
+              {{ icon("external", 15) }}<span>{{ t.view_deploy }}</span>
             </a>
             {% endif %}
           </div>
           <span class="project-card__meta">
             {% if project.stars > 0 %}
-            <span class="stars" title="{{ project.stars }} estrelas">{{ icon("star", 14) }} {{ project.stars }}</span>
+            <span class="stars" title="{{ project.stars }} {{ t.stars_word }}">{{ icon("star", 14) }} {{ project.stars }}</span>
             {% endif %}
             {% if project.pushed_label %}
-            <span class="updated">atualizado {{ project.pushed_label }}</span>
+            <span class="updated">{{ t.updated_prefix }} {{ project.pushed_label }}</span>
             {% endif %}
           </span>
         </div>
@@ -135,9 +134,9 @@
     </div>
 
     <div class="empty-state" data-empty hidden>
-      <h3>Nenhum projeto encontrado</h3>
-      <p>Tente outra busca ou limpe os filtros para ver todos os repositórios.</p>
-      <button class="btn btn--primary btn--sm" type="button" data-filter-clear>Todos os projetos</button>
+      <h3>{{ t.empty_title }}</h3>
+      <p>{{ t.empty_text }}</p>
+      <button class="btn btn--primary btn--sm" type="button" data-filter-clear>{{ t.empty_button }}</button>
     </div>
   </div>
 </section>

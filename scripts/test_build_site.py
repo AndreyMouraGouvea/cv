@@ -77,6 +77,10 @@ def load_real_data():
     return cv, projects, curated, linkedin
 
 
+def load_real_cv_en():
+    return json.loads((DATA_DIR / "cv_en.json").read_text(encoding="utf-8"))
+
+
 def make_project(name: str, pushed_at: str, **overrides):
     data = {
         "name": name,
@@ -124,12 +128,20 @@ class TestRealBuild(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.cv, cls.projects_data, cls.curated, cls.linkedin = load_real_data()
+        cls.cv_en = load_real_cv_en()
         cls.model = build_site.build_view_model(
             cls.cv, cls.projects_data, cls.curated, cls.linkedin
         )
-        cls.rendered = build_site.render_html(cls.model)
-        cls.index = cls.rendered["index.html"]
-        cls.projetos = cls.rendered["projetos.html"]
+        cls.model_en = build_site.build_view_model(
+            cls.cv_en, cls.projects_data, cls.curated, cls.linkedin, lang="en"
+        )
+        cls.rendered_pt = build_site.render_html(cls.model)
+        cls.rendered_en = build_site.render_html(cls.model_en)
+        cls.rendered = {**cls.rendered_pt, **cls.rendered_en}
+        cls.index = cls.rendered_pt["index.html"]
+        cls.projetos = cls.rendered_pt["projetos.html"]
+        cls.index_en = cls.rendered_en["en/index.html"]
+        cls.projetos_en = cls.rendered_en["en/projetos.html"]
 
     def test_required_sections_and_metadata_index(self) -> None:
         html_text = self.index
@@ -201,9 +213,203 @@ class TestRealBuild(unittest.TestCase):
         self.assertIn(
             'download="Andrey_Moura_Gouvea_CV_PT-BR.pdf"', self.index
         )
+        self.assertIn(
+            'href="assets/cv/Andrey_Moura_Gouvea_CV_EN.pdf"', self.index
+        )
+        self.assertIn(
+            'download="Andrey_Moura_Gouvea_CV_EN.pdf"', self.index
+        )
+        self.assertIn("Português (PT-BR)", self.index)
+        self.assertIn("English (EN)", self.index)
         self.assertTrue(
             (REPO_ROOT / "assets/cv/Andrey_Moura_Gouvea_CV_PT-BR.pdf").is_file()
         )
+        self.assertTrue(
+            (REPO_ROOT / "assets/cv/Andrey_Moura_Gouvea_CV_EN.pdf").is_file()
+        )
+
+    def test_language_selector_and_hreflang_pt(self) -> None:
+        self.assertIn('<html lang="pt-BR">', self.index)
+        self.assertIn(
+            '<link rel="alternate" hreflang="pt-BR" href="https://andreymouragouvea.github.io/cv/">',
+            self.index,
+        )
+        self.assertIn(
+            '<link rel="alternate" hreflang="en" href="https://andreymouragouvea.github.io/cv/en/">',
+            self.index,
+        )
+        self.assertIn(
+            'href="en/index.html" hreflang="en" lang="en"', self.index
+        )
+        self.assertIn('aria-current="true">PT</a>', self.index)
+        self.assertIn(
+            '<link rel="alternate" hreflang="en" href="https://andreymouragouvea.github.io/cv/en/projetos.html">',
+            self.projetos,
+        )
+        self.assertIn(
+            'href="en/projetos.html" hreflang="en" lang="en"', self.projetos
+        )
+        self.assertIn('aria-current="true">PT</a>', self.projetos)
+
+    def test_english_pages_are_translated_and_prefixed(self) -> None:
+        self.assertTrue(self.index_en.startswith("<!DOCTYPE html>"))
+        self.assertIn('<html lang="en">', self.index_en)
+        self.assertIn('<html lang="en">', self.projetos_en)
+        self.assertNotIn("{{", self.index_en)
+        self.assertNotIn("{%", self.index_en)
+        self.assertNotIn("{{", self.projetos_en)
+        self.assertNotIn("{%", self.projetos_en)
+
+        # Meta/SEO/JSON-LD em inglês.
+        self.assertIn(
+            "<title>Andrey Moura Gouvêa — Transportation Operations, Data Analysis and Automation</title>",
+            self.index_en,
+        )
+        self.assertIn('property="og:locale" content="en_US"', self.index_en)
+        self.assertIn('"jobTitle": "Transportation Operations, Data Analysis and Automation"', self.index_en)
+        self.assertIn(
+            '<link rel="canonical" href="https://andreymouragouvea.github.io/cv/en/">',
+            self.index_en,
+        )
+        self.assertIn(
+            '<link rel="canonical" href="https://andreymouragouvea.github.io/cv/en/projetos.html">',
+            self.projetos_en,
+        )
+        self.assertIn(
+            '<link rel="alternate" hreflang="pt-BR" href="https://andreymouragouvea.github.io/cv/">',
+            self.index_en,
+        )
+        self.assertIn(
+            '<link rel="alternate" hreflang="en" href="https://andreymouragouvea.github.io/cv/en/">',
+            self.index_en,
+        )
+
+        # Textos de UI traduzidos.
+        for expected in (
+            "Skip to content",
+            "Main navigation",
+            "Download CV",
+            "See projects",
+            "Featured projects",
+            "From the résumé",
+            "About",
+            "Professional experience",
+            "Education",
+            "Certifications",
+            "Technical skills",
+            "Courses &amp; languages",
+            "Posts &amp; insights",
+            "Read full text",
+            "Let&#39;s talk",
+            "Portfolio and résumé generated",
+            "also on LinkedIn",
+        ):
+            self.assertIn(expected, self.index_en)
+
+        for unexpected in (
+            "Pular para o conteúdo",
+            "Navegação principal",
+            "Baixar CV",
+            "Projetos em destaque",
+            "Todos os projetos",
+            "Fale conosco",
+            "Vamos conversar?",
+            "Dados sincronizados em",
+            "Também no LinkedIn",
+            "Temas acompanhados",
+        ):
+            self.assertNotIn(unexpected, self.index_en)
+
+        # Conteúdo do CV EN.
+        self.assertIn("Transportation Engineering undergraduate at Unicamp", self.index_en)
+        self.assertIn("Operations Analyst", self.index_en)
+        self.assertIn("Operations Control Center (OCC) Intern", self.index_en)
+        self.assertIn("Automated a process that previously took 5 hours", self.index_en)
+        self.assertIn("Bachelor’s degree in Transportation Engineering", self.index_en)
+        self.assertIn("Technical Diploma in Systems Development", self.index_en)
+        self.assertIn("Operations and data", self.index_en)
+        self.assertIn("Spreadsheet data web app (GitHub)", self.index_en)
+
+        # Curadoria e LinkedIn traduzidos.
+        self.assertIn("Santos × Cajati railway dashboard", self.index_en)
+        self.assertIn("Case study of the Santos–Cajati railway", self.index_en)
+        self.assertIn("Logistics, Freight, and Corn Storage Workshop", self.index_en)
+        self.assertIn("Digital twins and real-time traffic data", self.index_en)
+        self.assertIn("Python for Machine Learning", self.index_en)
+        self.assertIn("about 2 months ago", self.index_en)
+        self.assertIn("Student Association /", self.index_en)
+        self.assertIn("CNPq scholar", self.index_en)
+        self.assertIn("Original posts and topics followed on LinkedIn — profile with 191 followers.", self.index_en)
+
+        # Links e assets relativos corretos para /cv/en/.
+        self.assertIn('href="../assets/css/site.css"', self.index_en)
+        self.assertIn('src="../assets/js/site.js"', self.index_en)
+        self.assertIn('src="../assets/img/andrey-linkedin.jpg"', self.index_en)
+        self.assertIn('href="../assets/cv/Andrey_Moura_Gouvea_CV_EN.pdf"', self.index_en)
+        self.assertIn('download="Andrey_Moura_Gouvea_CV_EN.pdf"', self.index_en)
+        self.assertIn('href="../assets/cv/Andrey_Moura_Gouvea_CV_PT-BR.pdf"', self.index_en)
+        self.assertIn('download="Andrey_Moura_Gouvea_CV_PT-BR.pdf"', self.index_en)
+        self.assertIn('href="../index.html" hreflang="pt-BR" lang="pt-BR"', self.index_en)
+        self.assertIn('aria-current="true">EN</a>', self.index_en)
+        self.assertIn('href="projetos.html"', self.index_en)
+
+        # Página de projetos EN.
+        for expected in (
+            "All projects",
+            "Public repositories",
+            "Search",
+            "Clear filters",
+            "Showing 97 of 97 projects",
+            "Back to highlights",
+            "View deploy",
+            "Search and filters require JavaScript",
+            "No projects found",
+            "Santos × Cajati railway dashboard",
+            "Transport &amp; data",
+        ):
+            self.assertIn(expected, self.projetos_en)
+        for unexpected in (
+            "Todos os projetos",
+            "Repositórios públicos",
+            "Limpar filtros",
+            "Mostrando 97 de 97 projetos",
+            "Voltar aos destaques",
+            "Nenhum projeto encontrado",
+        ):
+            self.assertNotIn(unexpected, self.projetos_en)
+        self.assertIn('href="../projetos.html" hreflang="pt-BR" lang="pt-BR"', self.projetos_en)
+        self.assertIn('href="index.html#projetos"', self.projetos_en)
+        self.assertIn('aria-current="true">EN</a>', self.projetos_en)
+        self.assertIn('data-status-template="Showing {visible} of {total} projects"', self.projetos_en)
+        self.assertIn('href="../assets/css/site.css"', self.projetos_en)
+        self.assertIn('src="../assets/js/site.js"', self.projetos_en)
+        self.assertIn('href="../assets/cv/Andrey_Moura_Gouvea_CV_EN.pdf"', self.projetos_en)
+
+    def test_english_model_uses_translated_data(self) -> None:
+        model = self.model_en
+        self.assertEqual(model["lang"], "en")
+        self.assertEqual(model["headline_parts"][0], "Transportation Operations")
+        self.assertEqual(model["metrics"][0]["label"], "Process automation")
+        self.assertEqual(model["metrics"][2]["value"], "10h/day → 1h")
+        self.assertEqual(model["metrics"][-2]["label"], "Public repositories")
+        self.assertEqual(model["github_featured"][0]["title"], "Santos × Cajati railway dashboard")
+        self.assertEqual(model["github_featured"][0]["tags"], ["Python", "Streamlit", "Transport", "Data"])
+        self.assertEqual(model["github_featured"][0]["pushed_label"], "Jul 2026")
+        self.assertEqual(model["github_featured"][1]["pushed_label"], "Dec 2026")
+        self.assertEqual(model["linkedin_posts"][0]["title"], "Logistics, Freight, and Corn Storage Workshop")
+        self.assertEqual(model["linkedin_certifications"][1]["name"], "Python for Machine Learning")
+        self.assertEqual(model["cv_projects"][2]["kind_label"], "Leadership")
+        self.assertEqual(model["cv_downloads"][0]["code"], "en")
+        self.assertTrue(model["cv_downloads"][0]["primary"])
+        self.assertEqual(model["cv_downloads"][0]["url"], "../assets/cv/Andrey_Moura_Gouvea_CV_EN.pdf")
+        self.assertEqual(model["cv_downloads"][1]["url"], "../assets/cv/Andrey_Moura_Gouvea_CV_PT-BR.pdf")
+        self.assertEqual(len(model["timeline"]), 3)
+        self.assertEqual(sum(1 for job in model["timeline"] if job["source"] == "LinkedIn"), 1)
+        self.assertIn("Portuguese", [lang["language"] for lang in model["linkedin_languages"]])
+        self.assertEqual(model["linkedin_location_label"], "Limeira, SP")
+        monitor = [job for job in model["timeline"] if job["source"] == "LinkedIn"][0]
+        self.assertEqual(monitor["location"], "Florianópolis, SC")
+        self.assertEqual(model["linkedin_lede"], "Original posts and topics followed on LinkedIn — profile with 191 followers.")
 
     def test_linkedin_section_posts_and_cv_enrichment(self) -> None:
         html_text = self.index
@@ -328,7 +534,12 @@ class TestRealBuild(unittest.TestCase):
         self.assertIn("data-empty hidden", html_text)
 
     def test_html_tags_balanced_and_no_placeholders(self) -> None:
-        for name, html_text in (("index.html", self.index), ("projetos.html", self.projetos)):
+        for name, html_text in (
+            ("index.html", self.index),
+            ("projetos.html", self.projetos),
+            ("en/index.html", self.index_en),
+            ("en/projetos.html", self.projetos_en),
+        ):
             parser = TagBalanceParser()
             parser.feed(html_text)
             parser.close()
@@ -340,9 +551,15 @@ class TestRealBuild(unittest.TestCase):
             self.assertNotIn(">None<", html_text)
 
     def test_local_asset_references_exist(self) -> None:
-        for name, html_text in (("index.html", self.index), ("projetos.html", self.projetos)):
+        for name, html_text in (
+            ("index.html", self.index),
+            ("projetos.html", self.projetos),
+            ("en/index.html", self.index_en),
+            ("en/projetos.html", self.projetos_en),
+        ):
             parser = RefParser()
             parser.feed(html_text)
+            page_dir = REPO_ROOT / "en" if name.startswith("en/") else REPO_ROOT
             local_refs = [
                 ref.split("#", 1)[0]
                 for ref in parser.refs
@@ -352,7 +569,7 @@ class TestRealBuild(unittest.TestCase):
             self.assertTrue(local_refs, f"sem referências locais em {name}")
             for ref in local_refs:
                 self.assertFalse(ref.startswith("/"), f"link local absoluto em {name}: {ref}")
-                target = (REPO_ROOT / ref).resolve()
+                target = (page_dir / ref).resolve()
                 self.assertTrue(
                     target.is_file(),
                     f"referência local inexistente em {name}: {ref}",
@@ -362,14 +579,27 @@ class TestRealBuild(unittest.TestCase):
                     f"referência local saiu do repositório em {name}: {ref}",
                 )
 
-    def test_build_writes_both_pages_to_output_dir(self) -> None:
+    def test_build_writes_all_four_pages_to_output_dir(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             with redirect_stdout(io.StringIO()):
                 rendered = build_site.build_site(
                     output_dir=Path(tmp), quiet=True
                 )
-            self.assertEqual(set(rendered), {"index.html", "projetos.html"})
-            for name in ("index.html", "projetos.html"):
+            self.assertEqual(
+                set(rendered),
+                {
+                    "index.html",
+                    "projetos.html",
+                    "en/index.html",
+                    "en/projetos.html",
+                },
+            )
+            for name in (
+                "index.html",
+                "projetos.html",
+                "en/index.html",
+                "en/projetos.html",
+            ):
                 self.assertTrue((Path(tmp) / name).is_file())
                 self.assertGreater((Path(tmp) / name).stat().st_size, 10_000)
 
@@ -488,10 +718,15 @@ class TestCuratedAndAutomaticCombination(unittest.TestCase):
 
 
 class TestBuildValidationAndFailures(unittest.TestCase):
-    def _write_data(self, tmp_path: Path, cv, projects, curated, linkedin) -> Path:
+    def _write_data(
+        self, tmp_path: Path, cv, projects, curated, linkedin, cv_en=None
+    ) -> Path:
         data_dir = tmp_path / "data"
         data_dir.mkdir()
+        if cv_en is None:
+            cv_en = cv
         (data_dir / "cv.json").write_text(json.dumps(cv), encoding="utf-8")
+        (data_dir / "cv_en.json").write_text(json.dumps(cv_en), encoding="utf-8")
         (data_dir / "projects.json").write_text(json.dumps(projects), encoding="utf-8")
         (data_dir / "curated.json").write_text(json.dumps(curated), encoding="utf-8")
         (data_dir / "linkedin.json").write_text(json.dumps(linkedin), encoding="utf-8")
@@ -499,11 +734,12 @@ class TestBuildValidationAndFailures(unittest.TestCase):
 
     def test_invalid_cv_fails_build_and_preserves_existing_html(self) -> None:
         cv, projects, curated, linkedin = load_real_data()
+        cv_en = load_real_cv_en()
         broken_cv = copy.deepcopy(cv)
         broken_cv["name"] = ""
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            data_dir = self._write_data(tmp_path, broken_cv, projects, curated, linkedin)
+            data_dir = self._write_data(tmp_path, broken_cv, projects, curated, linkedin, cv_en)
             output_dir = tmp_path / "out"
             output_dir.mkdir()
             (output_dir / "index.html").write_text("HTML ANTIGO", encoding="utf-8")
@@ -550,9 +786,10 @@ class TestBuildValidationAndFailures(unittest.TestCase):
 
     def test_missing_linkedin_file_fails_and_preserves_html(self) -> None:
         cv, projects, curated, linkedin = load_real_data()
+        cv_en = load_real_cv_en()
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            data_dir = self._write_data(tmp_path, cv, projects, curated, linkedin)
+            data_dir = self._write_data(tmp_path, cv, projects, curated, linkedin, cv_en)
             (data_dir / "linkedin.json").unlink()
             output_dir = tmp_path / "out"
             output_dir.mkdir()
@@ -581,6 +818,44 @@ class TestBuildValidationAndFailures(unittest.TestCase):
         with self.assertRaises(build_site.BuildError) as ctx:
             build_site.build_view_model(cv, projects, broken, linkedin)
         self.assertIn("PDF do CV não encontrado", str(ctx.exception))
+
+    def test_missing_en_cv_pdf_fails_clearly(self) -> None:
+        cv, projects, curated, linkedin = load_real_data()
+        cv_en = load_real_cv_en()
+        broken = copy.deepcopy(curated)
+        broken["cv_pdf_en"] = "assets/cv/nao-existe-en.pdf"
+        with self.assertRaises(build_site.BuildError) as ctx:
+            build_site.build_view_model(
+                cv_en, projects, broken, linkedin, lang="en"
+            )
+        self.assertIn("PDF do CV EN não encontrado", str(ctx.exception))
+
+    def test_missing_cv_en_for_build_fails_and_preserves_html(self) -> None:
+        cv, projects, curated, linkedin = load_real_data()
+        cv_en = load_real_cv_en()
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            data_dir = self._write_data(tmp_path, cv, projects, curated, linkedin, cv_en)
+            (data_dir / "cv_en.json").unlink()
+            output_dir = tmp_path / "out"
+            output_dir.mkdir()
+            (output_dir / "index.html").write_text("HTML ANTIGO", encoding="utf-8")
+            stderr = io.StringIO()
+            with redirect_stderr(stderr):
+                rc = build_site.main(
+                    [
+                        "--data-dir",
+                        str(data_dir),
+                        "--output-dir",
+                        str(output_dir),
+                    ]
+                )
+            self.assertEqual(rc, 1)
+            self.assertEqual(
+                (output_dir / "index.html").read_text(encoding="utf-8"),
+                "HTML ANTIGO",
+            )
+            self.assertIn("cv_en.json", stderr.getvalue())
 
     def test_missing_data_file_fails_clearly(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

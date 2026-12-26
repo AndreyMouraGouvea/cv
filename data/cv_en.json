@@ -1,0 +1,183 @@
+{
+  "name": "Andrey Moura Gouvêa",
+  "headline": "Transportation Operations | Data Analysis and Automation",
+  "headline_parts": [
+    "Transportation Operations",
+    "Data Analysis and Automation"
+  ],
+  "location": {
+    "full": "Limeira, São Paulo, Brazil",
+    "city": "Limeira",
+    "state": "São Paulo",
+    "country": "Brazil",
+    "short": "Limeira, São Paulo"
+  },
+  "contact": {
+    "email": "a270072@dac.unicamp.br",
+    "phone": "+55 14 9818-34795",
+    "phone_href": "tel:+5514981834795",
+    "linkedin": "https://www.linkedin.com/in/andrey-gouv%C3%AAa-192b65336/",
+    "linkedin_display": "linkedin.com/in/andrey-gouvêa-192b65336",
+    "github": "https://github.com/AndreyMouraGouvea",
+    "github_display": "github.com/AndreyMouraGouvea"
+  },
+  "summary": "Transportation Engineering undergraduate at Unicamp with experience in a highway concessionaire’s Operations Control Center (OCC). Experienced in operational incident analysis, operational and regulatory reporting, Power BI, and process automation with Python and Excel VBA. Interested in highway, airport, and logistics operations, as well as freelance projects in automation, data extraction, and internal tool development.",
+  "experience": [
+    {
+      "role": "Operations Analyst",
+      "company": "Arteris Intervias",
+      "bullets": [
+        "Automated a process that previously took 5 hours, reducing its runtime to 3 minutes.",
+        "Reduced another workflow from a full month of work for two people to a 3-hour automated run.",
+        "Automated daily analysis of solar power generation data to flag potential generation issues early. The workflow ran in 1 hour, replacing 10 hours of daily analyst work.",
+        "Automated spreadsheet workflows, report extraction, and system tasks using Python, Playwright, PyAutoGUI, SAP GUI Scripting, and Excel VBA.",
+        "Built Microsoft Power Apps forms for the operations team and automation tools for Toll Collection, Maintenance, and Facilities. Used pandas, NumPy, DuckDB, and Streamlit for data processing and analysis.",
+        "Prepared recurring reports on concession operations for the regulatory agency."
+      ],
+      "period": "08/2026–10/2026",
+      "start": "08/2026",
+      "end": "10/2026",
+      "current": false,
+      "note": "",
+      "id": "operations-analyst-arteris-intervias-08-2026"
+    },
+    {
+      "role": "Operations Control Center (OCC) Intern",
+      "company": "Arteris Intervias",
+      "bullets": [
+        "Analyzed highway incident and operations data, prepared daily, weekly, and monthly reports, and supported process improvements with Power BI and Excel VBA."
+      ],
+      "period": "02/2026–08/2026",
+      "start": "02/2026",
+      "end": "08/2026",
+      "current": false,
+      "note": "",
+      "id": "operations-control-center-occ-intern-arteris-intervias-02-2026"
+    }
+  ],
+  "projects": [
+    {
+      "id": "1-spreadsheet-data-web-app-github",
+      "title": "Spreadsheet data web app (GitHub)",
+      "description": "extracts spreadsheet data using pandas and displays it in a Streamlit web app.",
+      "link": "https://github.com/AndreyMouraGouvea/projeto_web",
+      "links": [
+        "https://github.com/AndreyMouraGouvea/projeto_web"
+      ],
+      "kind": "github"
+    },
+    {
+      "id": "2-undergraduate-research-pibic-cnpq",
+      "title": "Undergraduate research (PIBIC/CNPq)",
+      "description": "application of complex networks to transportation infrastructure, focusing on network resilience and traffic redistribution after the collapse of the Juscelino Kubitschek de Oliveira Bridge.",
+      "link": null,
+      "links": [],
+      "kind": "research"
+    },
+    {
+      "id": "3-tecnologia-em-foco-unicamp-2025",
+      "title": "Tecnologia em Foco (Unicamp, 2025)",
+      "description": "led event registration and data management. CAART (2024–2025): president of the Transportation Engineering Student Association.",
+      "link": null,
+      "links": [],
+      "kind": "leadership"
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor’s degree in Transportation Engineering",
+      "institution": "University of Campinas (Unicamp), School of Technology",
+      "period": "2023–2029 (expected)",
+      "start": "2023",
+      "end": "2029",
+      "note": "expected",
+      "current": true
+    },
+    {
+      "degree": "Technical Diploma in Systems Development",
+      "institution": "Etec de Peruíbe",
+      "period": "2020–2022",
+      "start": "2020",
+      "end": "2022",
+      "note": "",
+      "current": false
+    },
+    {
+      "degree": "Academic exchange in Finance and Accounting and Business English",
+      "institution": "University of La Verne, California, United States",
+      "period": "July 2025",
+      "start": "July 2025",
+      "end": "",
+      "note": "",
+      "current": false
+    }
+  ],
+  "skills": [
+    {
+      "group": "Operations and data",
+      "items": [
+        "incident analysis",
+        "operational and regulatory reporting",
+        "data analysis",
+        "dashboards",
+        "process improvement"
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "Python",
+        "pandas",
+        "NumPy",
+        "DuckDB",
+        "Streamlit",
+        "Playwright",
+        "PyAutoGUI",
+        "SAP GUI Scripting",
+        "Microsoft Excel",
+        "VBA",
+        "Power BI",
+        "Power Apps"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "institution": "Hashtag Treinamentos",
+      "year": "2026",
+      "topics": [
+        "Python",
+        "Excel",
+        "Power BI",
+        "Python dashboards (Streamlit and Dash)"
+      ]
+    },
+    {
+      "institution": "Sapiência",
+      "year": "2026",
+      "topics": [
+        "Data Modeling"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Portuguese",
+      "level": "native"
+    },
+    {
+      "language": "English",
+      "level": "B2 (TOEFL, 2024)"
+    },
+    {
+      "language": "Spanish",
+      "level": "intermediate"
+    }
+  ],
+  "source": {
+    "kind": "pdf",
+    "pdf": "assets/cv/Andrey_Moura_Gouvea_CV_EN.pdf",
+    "pages": 1,
+    "extracted_at": "2026-12-26T18:25:05Z"
+  }
+}

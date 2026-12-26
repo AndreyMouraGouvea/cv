@@ -3,13 +3,6 @@ name: Sincronizar CV e projetos
 on:
   push:
     branches: [main]
-    paths:
-      - "assets/cv/**"
-      - "data/curated.json"
-      - "templates/**"
-      - "scripts/**"
-      - "requirements.txt"
-      - ".github/workflows/sync.yml"
   schedule:
     # Diariamente às 09:17 UTC (06:17 em Brasília)
     - cron: "17 9 * * *"
@@ -17,18 +10,18 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
+# Serializa execuções e nunca cancela um deploy em andamento.
 concurrency:
-  group: sync-portfolio-${{ github.ref }}
+  group: github-pages
   cancel-in-progress: false
 
 jobs:
   sync:
     name: Sincronizar, validar e publicar dados
     runs-on: ubuntu-latest
-    # Pushes feitos com GITHUB_TOKEN não disparam novos workflows; ainda assim,
-    # ignoramos explicitamente commits do próprio bot em eventos de push.
-    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -70,3 +63,33 @@ jobs:
           git add -A
           git commit -m "chore: sincroniza CV e projetos do GitHub"
           git push
+
+  deploy:
+    name: Publicar no GitHub Pages
+    needs: sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Preparar artefato estático
+        run: |
+          rm -rf .venv .git
+          touch .nojekyll
+
+      - name: Enviar artefato do GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

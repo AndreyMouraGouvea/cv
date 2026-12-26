@@ -1,0 +1,100 @@
+{% from "_icons.html" import icon %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07101d">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ meta_description }}">
+  <meta name="author" content="{{ name }}">
+  <meta name="robots" content="index, follow">
+  {% if canonical %}
+  <link rel="canonical" href="{{ canonical }}">
+  {% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="{{ name }} — Portfólio &amp; CV">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:alt" content="Retrato de {{ name }}">
+  {% if og_url %}
+  <meta property="og:url" content="{{ og_url }}">
+  {% endif %}
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ meta_description }}">
+  <meta name="twitter:image" content="{{ og_image }}">
+  <meta name="twitter:image:alt" content="Retrato de {{ name }}">
+  <link rel="icon" href="{{ favicon_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ css_url }}">
+  <script>
+    document.documentElement.classList.remove("no-js");
+    document.documentElement.classList.add("js");
+  </script>
+  <script type="application/ld+json">{{ person_jsonld|safe }}</script>
+</head>
+<body class="page-{{ page }}">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="{{ '#inicio' if page == 'home' else 'index.html#inicio' }}" aria-label="{{ name }} — início">
+        <span class="brand__mark" aria-hidden="true">
+          <span>{{ monogram }}</span>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">{{ name }}</span>
+          <span class="brand__tag mono">portfólio &amp; cv</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Abrir menu de navegação" data-nav-toggle>
+        <span class="nav-toggle__icon nav-toggle__icon--open">{{ icon("menu", 22) }}</span>
+        <span class="nav-toggle__icon nav-toggle__icon--close">{{ icon("close", 22) }}</span>
+      </button>
+      <nav class="site-nav" id="site-menu" aria-label="Navegação principal" data-nav>
+        <ul class="site-nav__list">
+          {% for item in nav %}
+          <li>
+            <a class="site-nav__link{% if item.active %} is-active{% endif %}" href="{{ item.href }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+        <a class="btn btn--sm btn--primary site-nav__cta" href="{{ cv_pdf_url }}" download="{{ cv_pdf_filename }}">
+          {{ icon("download", 16) }}
+          <span>Baixar CV</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand__mark brand__mark--sm" aria-hidden="true"><span>{{ monogram }}</span></span>
+        <div>
+          <p class="site-footer__name">{{ name }}</p>
+          <p class="site-footer__note">Portfólio e currículo gerados a partir do CV em PDF e dos projetos públicos do GitHub.</p>
+        </div>
+      </div>
+      <ul class="site-footer__links" aria-label="Links de contato">
+        <li><a href="{{ contact.github }}" target="_blank" rel="noopener noreferrer">GitHub {{ icon("external", 13) }}</a></li>
+        <li><a href="{{ contact.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn {{ icon("external", 13) }}</a></li>
+        <li><a href="{{ contact.email_href }}">E-mail</a></li>
+      </ul>
+      <div class="site-footer__meta">
+        <p>© <span data-current-year>{{ year }}</span> {{ name }}.</p>
+        <p>Dados sincronizados em <time datetime="{{ updated_iso }}">{{ updated_label }}</time>.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="{{ js_url }}" defer></script>
+</body>
+</html>

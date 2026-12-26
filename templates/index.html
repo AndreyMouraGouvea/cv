@@ -1,0 +1,387 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block content %}
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__grid"></div>
+    <svg class="hero__route" viewBox="0 0 1200 640" preserveAspectRatio="none" focusable="false">
+      <path d="M-40 460 C 220 420, 330 540, 560 430 S 940 250, 1240 300" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="7 9"/>
+      <circle cx="190" cy="446" r="5" fill="currentColor"/>
+      <circle cx="560" cy="430" r="5" fill="currentColor"/>
+      <circle cx="910" cy="310" r="5" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__copy" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>{{ name }}</p>
+      <h1 class="hero__title" id="hero-title">{% for part in headline_parts %}{% if not loop.first %}<span class="hero__title-sep">, </span>{% endif %}<span class="hero__title-part{% if loop.last %} hero__title-part--accent{% endif %}">{{ part }}</span>{% endfor %}</h1>
+      <p class="hero__lede">{{ summary }}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="{{ cv_pdf_url }}" download="{{ cv_pdf_filename }}">
+          {{ icon("download", 18) }}
+          <span>Baixar CV</span>
+        </a>
+        <a class="btn btn--ghost btn--lg" href="#projetos">
+          <span>Ver projetos</span>
+          {{ icon("arrow-down", 18) }}
+        </a>
+      </div>
+      <div class="hero__socials" aria-label="Redes e contato">
+        <a class="social-link" href="{{ contact.github }}" target="_blank" rel="noopener noreferrer">
+          {{ icon("github", 18) }}<span>GitHub</span>
+        </a>
+        <a class="social-link" href="{{ contact.linkedin }}" target="_blank" rel="noopener noreferrer">
+          {{ icon("linkedin", 18) }}<span>LinkedIn</span>
+        </a>
+        <a class="social-link" href="{{ contact.email_href }}">
+          {{ icon("mail", 18) }}<span>E-mail</span>
+        </a>
+      </div>
+      <p class="hero__location">{{ icon("pin", 16) }}<span>{{ location_full }}</span></p>
+    </div>
+
+    <div class="hero__visual" data-reveal>
+      <div class="portrait">
+        <div class="portrait__chrome">
+          <span class="portrait__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="portrait__label mono">painel do portfólio</span>
+          <span class="portrait__status"><span class="status-dot" aria-hidden="true"></span>online</span>
+        </div>
+        <div class="portrait__media">
+          <img src="{{ avatar_url }}" alt="Retrato de {{ name }}" width="460" height="460" fetchpriority="high">
+          <div class="portrait__scan" aria-hidden="true"></div>
+        </div>
+        <div class="portrait__footer">
+          <div class="portrait__loc">{{ icon("pin", 14) }}<span>{{ location_short }}</span></div>
+          <div class="portrait__bars" aria-hidden="true">
+            <span style="--h: 34%"></span><span style="--h: 58%"></span><span style="--h: 46%"></span><span style="--h: 82%"></span><span style="--h: 66%"></span><span style="--h: 94%"></span>
+          </div>
+        </div>
+        <span class="portrait__corner portrait__corner--tl" aria-hidden="true"></span>
+        <span class="portrait__corner portrait__corner--br" aria-hidden="true"></span>
+      </div>
+      <ul class="hero__chips" aria-hidden="true">
+        {% for item in stack[:3] %}
+        <li class="chip chip--{{ item.tone }}">{{ item.label }}</li>
+        {% endfor %}
+      </ul>
+      <div class="hero__float" aria-hidden="true">
+        <span class="mono-label">rotina</span>
+        <div class="hero__float-bars">
+          <span style="--w: 88%"></span>
+          <span style="--w: 62%"></span>
+          <span style="--w: 41%"></span>
+        </div>
+        <span class="hero__float-caption">dados → decisão</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stack-strip" aria-label="Stacks e ferramentas">
+  <div class="container stack-strip__inner">
+    <p class="stack-strip__label mono">stack &amp; ferramentas</p>
+    <div class="marquee">
+      <ul class="marquee__group">
+        {% for item in stack %}
+        <li class="chip chip--{{ item.tone }}">{{ item.label }}</li>
+        {% endfor %}
+      </ul>
+      <ul class="marquee__group" aria-hidden="true">
+        {% for item in stack %}
+        <li class="chip chip--{{ item.tone }}">{{ item.label }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section metrics-section" aria-labelledby="metrics-title">
+  <div class="container">
+    <div class="section-head section-head--compact" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__num">00</span>números</p>
+      <h2 id="metrics-title">Resultados em números</h2>
+    </div>
+    <ul class="metrics-grid">
+      {% for metric in metrics %}
+      <li class="metric metric--{{ metric.tone }}" data-reveal>
+        <span class="metric__index mono">{{ "%02d"|format(loop.index) }}</span>
+        <strong class="metric__value">{{ metric.value }}</strong>
+        <span class="metric__label">{{ metric.label }}</span>
+        {% if metric.detail %}
+        <span class="metric__detail">{{ metric.detail }}</span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section projects-section" id="projetos" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__num">01</span>projetos</p>
+      <h2 id="projects-title">Projetos em destaque</h2>
+      <p class="section-head__lede">Projetos públicos do GitHub e iniciativas do currículo organizados em destaque.</p>
+      <a class="link-arrow" href="projetos.html">
+        <span>Ver todos os projetos</span>
+        {{ icon("arrow-right", 16) }}
+      </a>
+    </div>
+
+    <div class="projects-grid" aria-label="Projetos do GitHub em destaque">
+      {% for project in github_featured %}
+      <article class="project-card project-card--{{ project.tone }}" data-reveal>
+        <div class="project-card__top">
+          <span class="project-card__lang"><span class="lang-dot" aria-hidden="true"></span>{{ project.language_label }}</span>
+          {% if project.featured_kind == "curado" %}
+          <span class="badge badge--featured">Destaque</span>
+          {% elif project.featured_kind == "recente" %}
+          <span class="badge badge--recent">Recente</span>
+          {% endif %}
+        </div>
+        <h3 class="project-card__title">
+          <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.title }}</a>
+        </h3>
+        {% if project.title != project.name %}
+        <p class="project-card__repo mono">{{ project.name }}</p>
+        {% endif %}
+        <p class="project-card__desc">{{ project.description }}</p>
+        {% if project.tags %}
+        <ul class="tag-list" aria-label="Tags do projeto">
+          {% for tag in project.tags %}
+          <li class="tag">{{ tag }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        <div class="project-card__footer">
+          <div class="project-card__links">
+            <a class="card-link" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">
+              {{ icon("github", 15) }}<span>GitHub</span>{{ icon("external", 12) }}
+            </a>
+            {% if project.deploy %}
+            <a class="card-link card-link--deploy" href="{{ project.deploy }}" target="_blank" rel="noopener noreferrer">
+              {{ icon("external", 15) }}<span>Ver deploy</span>
+            </a>
+            {% endif %}
+          </div>
+          <span class="project-card__meta">
+            {% if project.stars > 0 %}
+            <span class="stars" title="{{ project.stars }} estrelas">{{ icon("star", 14) }} {{ project.stars }}</span>
+            {% endif %}
+            {% if project.pushed_label %}
+            <span class="updated">atualizado {{ project.pushed_label }}</span>
+            {% endif %}
+          </span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="subsection-head" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="eyebrow__num">CV</span>projetos e liderança</p>
+        <h3>Do currículo</h3>
+      </div>
+      <p>Pesquisa aplicada, iniciativa acadêmica e liderança estudantil.</p>
+    </div>
+    <div class="projects-grid projects-grid--cv" aria-label="Projetos e liderança do currículo">
+      {% for project in cv_projects %}
+      <article class="project-card project-card--{{ project.tone }} project-card--cv" data-reveal>
+        <div class="project-card__top">
+          <span class="project-card__kind">
+            {% if project.kind == "research" %}
+            {{ icon("book", 16) }}
+            {% elif project.kind == "event" %}
+            {{ icon("calendar", 16) }}
+            {% elif project.kind == "leadership" %}
+            {{ icon("users", 16) }}
+            {% else %}
+            {{ icon("code", 16) }}
+            {% endif %}
+            {{ project.kind_label }}
+          </span>
+        </div>
+        <h3 class="project-card__title">{{ project.title }}</h3>
+        <p class="project-card__desc">{{ project.description }}</p>
+        {% if project.link %}
+        <div class="project-card__footer">
+          <div class="project-card__links">
+            <a class="card-link" href="{{ project.link }}" target="_blank" rel="noopener noreferrer">
+              {{ icon("github", 15) }}<span>Ver no GitHub</span>{{ icon("external", 12) }}
+            </a>
+          </div>
+        </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section about-section" id="sobre" aria-labelledby="about-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__num">02</span>sobre</p>
+      <h2 id="about-title">Sobre</h2>
+      <p class="section-head__lede">Experiência, formação e ferramentas reunidas a partir do currículo.</p>
+    </div>
+    <div class="about-layout">
+      <div class="about-main">
+        <article class="panel timeline-panel" data-reveal>
+          <header class="panel__head">
+            <span class="panel__icon">{{ icon("briefcase", 18) }}</span>
+            <h3>Experiência profissional</h3>
+          </header>
+          <ol class="timeline">
+            {% for job in cv.experience %}
+            <li class="timeline__item">
+              <span class="timeline__marker" aria-hidden="true"></span>
+              <div class="timeline__body">
+                <div class="timeline__head">
+                  <h4>{{ job.role }}</h4>
+                  <p class="timeline__meta">
+                    <span class="timeline__company">{{ job.company }}</span>
+                    <span class="timeline__period mono">{{ job.period }}</span>
+                  </p>
+                </div>
+                <ul class="bullets">
+                  {% for bullet in job.bullets %}
+                  <li>{{ bullet }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </li>
+            {% endfor %}
+          </ol>
+        </article>
+
+        <article class="panel education-panel" data-reveal>
+          <header class="panel__head">
+            <span class="panel__icon">{{ icon("graduation", 18) }}</span>
+            <h3>Formação acadêmica</h3>
+          </header>
+          <ul class="education-list">
+            {% for edu in cv.education %}
+            <li class="education-item">
+              <div>
+                <h4>{{ edu.degree }}</h4>
+                <p class="education-item__institution">{{ edu.institution }}</p>
+              </div>
+              <span class="education-item__period mono">{{ edu.period }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </article>
+      </div>
+
+      <aside class="about-side" aria-label="Informações complementares">
+        <article class="panel" data-reveal>
+          <header class="panel__head">
+            <span class="panel__icon">{{ icon("route", 18) }}</span>
+            <h3>Resumo</h3>
+          </header>
+          <p class="about-summary">{{ summary }}</p>
+        </article>
+
+        <article class="panel" data-reveal>
+          <header class="panel__head">
+            <span class="panel__icon">{{ icon("layers", 18) }}</span>
+            <h3>Competências técnicas</h3>
+          </header>
+          {% for group in cv.skills %}
+          <div class="skill-group">
+            <h4>{{ group.group }}</h4>
+            <ul class="chip-list">
+              {% for item in group["items"] %}
+              <li class="chip chip--{{ item|chip_tone }}">{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </article>
+
+        <article class="panel" data-reveal>
+          <header class="panel__head">
+            <span class="panel__icon">{{ icon("book", 18) }}</span>
+            <h3>Cursos e idiomas</h3>
+          </header>
+          <ul class="course-list">
+            {% for course in cv.courses %}
+            <li class="course-item">
+              <p class="course-item__head"><strong>{{ course.institution }}</strong> <span class="mono">{{ course.year }}</span></p>
+              <p class="course-item__topics">{{ course.topics|join(" · ") }}</p>
+            </li>
+            {% endfor %}
+          </ul>
+          <div class="language-list" aria-label="Idiomas">
+            {% for lang in cv.languages %}
+            <div class="language-item">
+              <span>{{ lang.language }}</span>
+              <span class="language-item__level mono">{{ lang.level }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-section" id="contato" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact-panel" data-reveal>
+      <div class="contact-panel__grid" aria-hidden="true"></div>
+      <div class="contact-panel__intro">
+        <p class="eyebrow"><span class="eyebrow__num">03</span>contato</p>
+        <h2 id="contact-title">Vamos conversar?</h2>
+        <p>Entre em contato por e-mail ou pelas redes profissionais.</p>
+        <a class="btn btn--primary btn--lg" href="{{ cv_pdf_url }}" download="{{ cv_pdf_filename }}">
+          {{ icon("download", 18) }}
+          <span>Baixar CV em PDF</span>
+        </a>
+      </div>
+      <ul class="contact-list">
+        <li class="contact-card">
+          <span class="contact-card__icon">{{ icon("mail", 20) }}</span>
+          <div>
+            <span class="contact-card__label mono">e-mail</span>
+            <a href="{{ contact.email_href }}">{{ contact.email }}</a>
+          </div>
+        </li>
+        <li class="contact-card">
+          <span class="contact-card__icon">{{ icon("linkedin", 20) }}</span>
+          <div>
+            <span class="contact-card__label mono">linkedin</span>
+            <a href="{{ contact.linkedin }}" target="_blank" rel="noopener noreferrer">{{ contact.linkedin_display }}</a>
+          </div>
+        </li>
+        <li class="contact-card">
+          <span class="contact-card__icon">{{ icon("github", 20) }}</span>
+          <div>
+            <span class="contact-card__label mono">github</span>
+            <a href="{{ contact.github }}" target="_blank" rel="noopener noreferrer">{{ contact.github_display }}</a>
+          </div>
+        </li>
+        {% if contact.phone %}
+        <li class="contact-card">
+          <span class="contact-card__icon">{{ icon("phone", 20) }}</span>
+          <div>
+            <span class="contact-card__label mono">telefone</span>
+            <a href="{{ contact.phone_href }}">{{ contact.phone }}</a>
+          </div>
+        </li>
+        {% endif %}
+        <li class="contact-card">
+          <span class="contact-card__icon">{{ icon("pin", 20) }}</span>
+          <div>
+            <span class="contact-card__label mono">localização</span>
+            <span>{{ location_full }}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

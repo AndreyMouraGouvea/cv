@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block content %}
+<section class="page-hero" id="projetos" aria-labelledby="projects-page-title">
+  <div class="page-hero__bg" aria-hidden="true"></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Trilha de navegação">
+      <a href="index.html">Início</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Projetos</span>
+    </nav>
+    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>github · {{ stats.username }}</p>
+    <h1 id="projects-page-title">Todos os projetos</h1>
+    <p class="page-hero__lede">
+      {{ projects_summary.count }} projetos públicos sincronizados automaticamente do GitHub{% if projects_summary.total_public > projects_summary.count %} (de {{ projects_summary.total_public }} repositórios públicos no perfil){% endif %}.
+      Busque por nome, descrição, linguagem ou tag.
+    </p>
+    <ul class="page-stats">
+      <li><strong>{{ projects_summary.count }}</strong><span>projetos listados</span></li>
+      <li><strong>{{ projects_summary.languages }}</strong><span>linguagens</span></li>
+      <li><strong>{{ projects_summary.stars }}</strong><span>estrelas</span></li>
+      {% if projects_summary.latest_push_label %}
+      <li><strong>{{ projects_summary.latest_push_label }}</strong><span>último push</span></li>
+      {% endif %}
+    </ul>
+  </div>
+</section>
+
+<section class="section projects-page-section" aria-labelledby="projects-list-title">
+  <div class="container">
+    <div class="projects-toolbar">
+      <div class="projects-toolbar__title">
+        <h2 id="projects-list-title">Repositórios públicos</h2>
+        <a class="link-arrow" href="index.html#projetos">
+          <span>Voltar aos destaques</span>
+          {{ icon("arrow-right", 16) }}
+        </a>
+      </div>
+      <form class="filter-bar" data-filter-form role="search" aria-label="Filtrar projetos">
+        <div class="field field--search">
+          <label for="project-search">Buscar</label>
+          <div class="field__control">
+            {{ icon("search", 16) }}
+            <input id="project-search" name="q" type="search" placeholder="Nome, descrição ou tag..." autocomplete="off" data-filter-search>
+          </div>
+        </div>
+        <div class="field">
+          <label for="filter-language">Linguagem</label>
+          <div class="field__control">
+            <select id="filter-language" name="language" data-filter-language>
+              <option value="">Todas</option>
+              {% for lang in languages_filter %}
+              <option value="{{ lang.key }}">{{ lang.label }} ({{ lang.count }})</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="filter-tag">Tag</label>
+          <div class="field__control">
+            <select id="filter-tag" name="tag" data-filter-tag>
+              <option value="">Todas</option>
+              {% for tag in tags_filter %}
+              <option value="{{ tag.key }}">{{ tag.label }} ({{ tag.count }})</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        <button class="btn btn--ghost btn--sm filter-bar__clear" type="button" data-filter-clear>
+          {{ icon("close", 14) }}
+          <span>Limpar filtros</span>
+        </button>
+      </form>
+      <p class="filter-status" data-filter-status aria-live="polite">Mostrando {{ all_projects|length }} de {{ all_projects|length }} projetos</p>
+    </div>
+
+    <noscript>
+      <p class="noscript-note">A busca e os filtros precisam de JavaScript; a lista completa continua disponível abaixo.</p>
+    </noscript>
+
+    <div class="projects-grid projects-grid--all" data-projects-list>
+      {% for project in all_projects %}
+      <article
+        class="project-card project-card--{{ project.tone }}"
+        data-project
+        data-name="{{ project.name|lower }}"
+        data-language="{{ project.language_key }}"
+        data-tags="{{ project.tag_keys|join(' ') }}"
+        data-search="{{ (project.title ~ ' ' ~ project.name ~ ' ' ~ project.description ~ ' ' ~ project.tags|join(' ') ~ ' ' ~ project.language_label)|lower }}"
+        data-reveal
+      >
+        <div class="project-card__top">
+          <span class="project-card__lang"><span class="lang-dot" aria-hidden="true"></span>{{ project.language_label }}</span>
+          {% if project.category %}
+          <span class="badge badge--category">{{ project.category }}</span>
+          {% endif %}
+        </div>
+        <h3 class="project-card__title">
+          <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.title }}</a>
+        </h3>
+        {% if project.title != project.name %}
+        <p class="project-card__repo mono">{{ project.name }}</p>
+        {% endif %}
+        <p class="project-card__desc" title="{{ project.description }}">{{ project.description }}</p>
+        {% if project.tags %}
+        <ul class="tag-list" aria-label="Tags do projeto">
+          {% for tag in project.tags %}
+          <li class="tag">{{ tag }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        <div class="project-card__footer">
+          <div class="project-card__links">
+            <a class="card-link" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">
+              {{ icon("github", 15) }}<span>GitHub</span>{{ icon("external", 12) }}
+            </a>
+            {% if project.deploy %}
+            <a class="card-link card-link--deploy" href="{{ project.deploy }}" target="_blank" rel="noopener noreferrer">
+              {{ icon("external", 15) }}<span>Ver deploy</span>
+            </a>
+            {% endif %}
+          </div>
+          <span class="project-card__meta">
+            {% if project.stars > 0 %}
+            <span class="stars" title="{{ project.stars }} estrelas">{{ icon("star", 14) }} {{ project.stars }}</span>
+            {% endif %}
+            {% if project.pushed_label %}
+            <span class="updated">atualizado {{ project.pushed_label }}</span>
+            {% endif %}
+          </span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="empty-state" data-empty hidden>
+      <h3>Nenhum projeto encontrado</h3>
+      <p>Tente outra busca ou limpe os filtros para ver todos os repositórios.</p>
+      <button class="btn btn--primary btn--sm" type="button" data-filter-clear>Todos os projetos</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

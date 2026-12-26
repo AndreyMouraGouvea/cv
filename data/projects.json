@@ -1,0 +1,1817 @@
+{
+  "schema_version": 1,
+  "username": "AndreyMouraGouvea",
+  "generated_at": "2026-12-26T17:58:45Z",
+  "stats": {
+    "username": "AndreyMouraGouvea",
+    "total_public": 100,
+    "visible_projects": 97,
+    "forks_excluded": 2,
+    "archived_excluded": 0,
+    "hidden_excluded": 0,
+    "excluded_by_name": 1,
+    "stars": 3,
+    "languages": [
+      {
+        "name": "JavaScript",
+        "count": 28,
+        "percent": 30.4
+      },
+      {
+        "name": "HTML",
+        "count": 20,
+        "percent": 21.7
+      },
+      {
+        "name": "C#",
+        "count": 11,
+        "percent": 12.0
+      },
+      {
+        "name": "CSS",
+        "count": 11,
+        "percent": 12.0
+      },
+      {
+        "name": "PHP",
+        "count": 10,
+        "percent": 10.9
+      },
+      {
+        "name": "Python",
+        "count": 3,
+        "percent": 3.3
+      },
+      {
+        "name": "C",
+        "count": 2,
+        "percent": 2.2
+      },
+      {
+        "name": "Java",
+        "count": 2,
+        "percent": 2.2
+      },
+      {
+        "name": "Jupyter Notebook",
+        "count": 2,
+        "percent": 2.2
+      },
+      {
+        "name": "Hack",
+        "count": 1,
+        "percent": 1.1
+      },
+      {
+        "name": "TeX",
+        "count": 1,
+        "percent": 1.1
+      },
+      {
+        "name": "TypeScript",
+        "count": 1,
+        "percent": 1.1
+      }
+    ],
+    "latest_push": "2026-12-04T11:40:41Z",
+    "hidden_repos": []
+  },
+  "projects": [
+    {
+      "name": "london-subway",
+      "full_name": "AndreyMouraGouvea/london-subway",
+      "description": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/london-subway",
+      "homepage": "https://andreymouragouvea.github.io/london-subway/",
+      "topics": [],
+      "tags": [
+        "TypeScript"
+      ],
+      "pushed_at": "2026-12-04T11:40:41Z",
+      "created_at": "2026-11-10T19:50:37Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "streamlit-dashboard-railway",
+      "full_name": "AndreyMouraGouvea/streamlit-dashboard-railway",
+      "description": "Case study of the railway Santos x Cajati based on road bus travelers from moniitrip data.",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/streamlit-dashboard-railway",
+      "homepage": "https://app-study-railway-santos-cajati.streamlit.app/",
+      "topics": [],
+      "tags": [
+        "Python"
+      ],
+      "pushed_at": "2026-07-09T20:37:50Z",
+      "created_at": "2026-04-13T01:21:04Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "streamlit-dashboard-church",
+      "full_name": "AndreyMouraGouvea/streamlit-dashboard-church",
+      "description": "Website for creating the church work schedule",
+      "language": "TeX",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/streamlit-dashboard-church",
+      "homepage": "https://escala-0.streamlit.app/",
+      "topics": [],
+      "tags": [
+        "TeX"
+      ],
+      "pushed_at": "2026-07-08T03:44:14Z",
+      "created_at": "2026-07-06T02:01:00Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "gerador_escala_exercito",
+      "full_name": "AndreyMouraGouvea/gerador_escala_exercito",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/gerador_escala_exercito",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "Jupyter Notebook"
+      ],
+      "pushed_at": "2026-03-22T00:31:41Z",
+      "created_at": "2026-03-22T00:31:10Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "download_classroom_files",
+      "full_name": "AndreyMouraGouvea/download_classroom_files",
+      "description": "Download Google Classroom files with Google Classroom and Google Drive API",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/download_classroom_files",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "Python"
+      ],
+      "pushed_at": "2026-03-08T02:40:40Z",
+      "created_at": "2026-03-08T02:38:00Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "python_data_analysis",
+      "full_name": "AndreyMouraGouvea/python_data_analysis",
+      "description": "python_data_analysis - portal de transparência gov br 2025",
+      "language": "Jupyter Notebook",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/python_data_analysis",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "Jupyter Notebook"
+      ],
+      "pushed_at": "2025-12-01T14:31:04Z",
+      "created_at": "2025-11-26T14:17:55Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "projeto_web",
+      "full_name": "AndreyMouraGouvea/projeto_web",
+      "description": "Getting data from datasheet with pandas and showing in the web with streamlit",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/projeto_web",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "Python"
+      ],
+      "pushed_at": "2025-11-23T13:45:52Z",
+      "created_at": "2025-11-23T13:44:43Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "humidity_web",
+      "full_name": "AndreyMouraGouvea/humidity_web",
+      "description": "humidity_web with blynk_cloud",
+      "language": "C",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/humidity_web",
+      "homepage": "https://wokwi.com/projects/411383966788246529",
+      "topics": [],
+      "tags": [
+        "C"
+      ],
+      "pushed_at": "2024-10-10T23:15:32Z",
+      "created_at": "2024-10-10T23:14:37Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "AcoesBolsa",
+      "full_name": "AndreyMouraGouvea/AcoesBolsa",
+      "description": "AcoesBolsa - struct, array, switch, functions -> all in C.",
+      "language": "C",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/AcoesBolsa",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "C"
+      ],
+      "pushed_at": "2024-06-17T01:34:06Z",
+      "created_at": "2024-06-17T01:32:34Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "ForeverApp",
+      "full_name": "AndreyMouraGouvea/ForeverApp",
+      "description": "Website",
+      "language": "CSS",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/ForeverApp",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "CSS"
+      ],
+      "pushed_at": "2024-06-02T15:50:08Z",
+      "created_at": "2024-06-02T12:30:35Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "SiteResponsivoDev",
+      "full_name": "AndreyMouraGouvea/SiteResponsivoDev",
+      "description": "SiteResponsivoDev foi um site criado baseado num vídeo do Hostinger, onde procurei aprender sobre como aplicar a responsividade no site para mobile, usando media query, além de aprender novas tags e diferentes modos de ordem de criação. Itens que não funcionaram => Sobre (aplicadas propriedades no CSS mas não se aplicaram no site)",
+      "language": "CSS",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/SiteResponsivoDev",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "CSS"
+      ],
+      "pushed_at": "2024-06-02T12:35:18Z",
+      "created_at": "2020-11-10T15:22:04Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "library",
+      "full_name": "AndreyMouraGouvea/library",
+      "description": "Library system for our Academic Center",
+      "language": "CSS",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/library",
+      "homepage": "https://bibliocaart.000webhostapp.com/",
+      "topics": [],
+      "tags": [
+        "CSS"
+      ],
+      "pushed_at": "2023-10-21T16:26:31Z",
+      "created_at": "2023-10-21T06:36:25Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "dsrent",
+      "full_name": "AndreyMouraGouvea/dsrent",
+      "description": "dsrent",
+      "language": "PHP",
+      "stars": 2,
+      "url": "https://github.com/AndreyMouraGouvea/dsrent",
+      "homepage": "https://www.chere.com.br/",
+      "topics": [],
+      "tags": [
+        "PHP"
+      ],
+      "pushed_at": "2022-12-05T01:33:21Z",
+      "created_at": "2022-02-11T23:18:23Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "login-security",
+      "full_name": "AndreyMouraGouvea/login-security",
+      "description": "login-security => the easiest way to be secured from sql injections.",
+      "language": "PHP",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/login-security",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "PHP"
+      ],
+      "pushed_at": "2022-11-25T02:36:10Z",
+      "created_at": "2022-11-25T02:15:29Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "Router",
+      "full_name": "AndreyMouraGouvea/Router",
+      "description": "Router => React Native",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/Router",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2022-10-20T11:52:55Z",
+      "created_at": "2022-10-20T11:51:39Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "tv-app",
+      "full_name": "AndreyMouraGouvea/tv-app",
+      "description": "tv-app",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/tv-app",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2022-09-25T01:46:15Z",
+      "created_at": "2022-09-25T01:45:46Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "CodeIgniterAPI",
+      "full_name": "AndreyMouraGouvea/CodeIgniterAPI",
+      "description": "CodeIgniterAPI",
+      "language": "PHP",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/CodeIgniterAPI",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "PHP"
+      ],
+      "pushed_at": "2022-09-21T12:28:49Z",
+      "created_at": "2022-07-27T16:44:16Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "WeatherApiReact",
+      "full_name": "AndreyMouraGouvea/WeatherApiReact",
+      "description": "WeatherApi",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/WeatherApiReact",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2022-09-08T12:41:59Z",
+      "created_at": "2022-08-04T11:12:53Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "contextApi",
+      "full_name": "AndreyMouraGouvea/contextApi",
+      "description": "contextApi => react native => @sujeitoprogramador aula",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/contextApi",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2022-07-18T14:41:05Z",
+      "created_at": "2022-07-18T14:10:57Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "RocketHelp",
+      "full_name": "AndreyMouraGouvea/RocketHelp",
+      "description": "RocketHelp - reactnative with typescript and firebase database",
+      "language": "Java",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/RocketHelp",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "Java"
+      ],
+      "pushed_at": "2022-07-18T03:25:58Z",
+      "created_at": "2022-07-18T03:24:23Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "CodeIgniterTemplate",
+      "full_name": "AndreyMouraGouvea/CodeIgniterTemplate",
+      "description": "CodeIgniterTemplate - php spark serve - wampp server",
+      "language": "PHP",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/CodeIgniterTemplate",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "PHP"
+      ],
+      "pushed_at": "2022-06-22T18:12:03Z",
+      "created_at": "2022-03-09T16:54:35Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "API-COTACAO-MOBILE",
+      "full_name": "AndreyMouraGouvea/API-COTACAO-MOBILE",
+      "description": "api de cotacao de moeda => https://economia.awesomeapi.com.br/",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/API-COTACAO-MOBILE",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2022-06-12T23:05:32Z",
+      "created_at": "2022-06-12T23:04:25Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "API-CEP-MOBILE",
+      "full_name": "AndreyMouraGouvea/API-CEP-MOBILE",
+      "description": "API-CEP-MOBILE - react native - drawer navigation and viacep api",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/API-CEP-MOBILE",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2022-05-21T04:58:37Z",
+      "created_at": "2022-05-21T04:56:37Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "Hackaton",
+      "full_name": "AndreyMouraGouvea/Hackaton",
+      "description": "Hackaton",
+      "language": "Hack",
+      "stars": 1,
+      "url": "https://github.com/AndreyMouraGouvea/Hackaton",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "Hack"
+      ],
+      "pushed_at": "2022-04-29T16:25:37Z",
+      "created_at": "2022-04-27T14:39:21Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "contagem-alimentos",
+      "full_name": "AndreyMouraGouvea/contagem-alimentos",
+      "description": "Contagem de salgadinhos para festa",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/contagem-alimentos",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2022-04-09T22:00:31Z",
+      "created_at": "2022-04-09T22:00:07Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "codeigniter",
+      "full_name": "AndreyMouraGouvea/codeigniter",
+      "description": "codeigniter -> first repo",
+      "language": "PHP",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/codeigniter",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "PHP"
+      ],
+      "pushed_at": "2022-02-23T17:53:10Z",
+      "created_at": "2022-02-09T17:42:51Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "encurtador-link",
+      "full_name": "AndreyMouraGouvea/encurtador-link",
+      "description": "encurtador-link => react",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/encurtador-link",
+      "homepage": "https://amg-link.netlify.app/",
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2022-02-04T19:40:39Z",
+      "created_at": "2022-02-02T16:43:27Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "ToDo-List",
+      "full_name": "AndreyMouraGouvea/ToDo-List",
+      "description": "ToDo-List => React Native",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/ToDo-List",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2022-02-01T04:41:21Z",
+      "created_at": "2022-02-01T04:40:30Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "mobile-imc-calc",
+      "full_name": "AndreyMouraGouvea/mobile-imc-calc",
+      "description": "mobile-imc-calc => react native",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/mobile-imc-calc",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2022-01-31T20:52:38Z",
+      "created_at": "2022-01-31T20:38:59Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "amg-imc-calc",
+      "full_name": "AndreyMouraGouvea/amg-imc-calc",
+      "description": "Imc Calculator => Learning ReactJS",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/amg-imc-calc",
+      "homepage": "https://amg-imc-calc.netlify.app/",
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2022-01-31T18:05:09Z",
+      "created_at": "2022-01-31T16:56:10Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "dsmovie",
+      "full_name": "AndreyMouraGouvea/dsmovie",
+      "description": "TypeScript - Spring Boot - Link to Deploy is Above",
+      "language": "Java",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/dsmovie",
+      "homepage": "https://amgdsmovie.netlify.app/",
+      "topics": [],
+      "tags": [
+        "Java"
+      ],
+      "pushed_at": "2022-01-24T15:24:14Z",
+      "created_at": "2022-01-17T00:56:36Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "QUIZ",
+      "full_name": "AndreyMouraGouvea/QUIZ",
+      "description": "QUIZ - Working with number of right sentences, reload on the final question and this only goes ahead of the question, never back.",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/QUIZ",
+      "homepage": "http://andreyg.profrodolfo.com.br/QUIZ/",
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-12-12T02:21:37Z",
+      "created_at": "2021-12-12T02:17:56Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "CASCADING-QUIZ",
+      "full_name": "AndreyMouraGouvea/CASCADING-QUIZ",
+      "description": "CASCADING-QUIZ",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/CASCADING-QUIZ",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-12-12T01:39:12Z",
+      "created_at": "2021-12-11T21:44:13Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "GET-ANIMAL-API",
+      "full_name": "AndreyMouraGouvea/GET-ANIMAL-API",
+      "description": "GET-ANIMAL-API",
+      "language": "CSS",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/GET-ANIMAL-API",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "CSS"
+      ],
+      "pushed_at": "2021-12-11T15:13:01Z",
+      "created_at": "2021-12-11T15:03:24Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "FINANCIAL-MANAGER",
+      "full_name": "AndreyMouraGouvea/FINANCIAL-MANAGER",
+      "description": "FINANCIAL-MANAGER -  PHP Project",
+      "language": "CSS",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/FINANCIAL-MANAGER",
+      "homepage": "http://andreyg.profrodolfo.com.br/PHPGerenciadorFinanceiro/",
+      "topics": [],
+      "tags": [
+        "CSS"
+      ],
+      "pushed_at": "2021-12-04T03:35:13Z",
+      "created_at": "2021-11-01T17:34:55Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "User-Customer-Generator-SQL",
+      "full_name": "AndreyMouraGouvea/User-Customer-Generator-SQL",
+      "description": "User-Customer-Generator-SQL - You can create new users, customers, employees.",
+      "language": "C#",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/User-Customer-Generator-SQL",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "C#"
+      ],
+      "pushed_at": "2021-12-02T20:21:40Z",
+      "created_at": "2021-10-09T23:01:51Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "Library-CRUD",
+      "full_name": "AndreyMouraGouvea/Library-CRUD",
+      "description": "CRUD - Library - Create, Edit, Update, Delete",
+      "language": "PHP",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/Library-CRUD",
+      "homepage": "https://brenon.profrodolfo.com.br/CRUD/",
+      "topics": [],
+      "tags": [
+        "PHP"
+      ],
+      "pushed_at": "2021-12-02T00:19:57Z",
+      "created_at": "2021-12-02T00:13:37Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "NLW-PortFolio",
+      "full_name": "AndreyMouraGouvea/NLW-PortFolio",
+      "description": "NLW-Portfolio - RocketSeat",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/NLW-PortFolio",
+      "homepage": "https://andreymouragouvea.netlify.app/",
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2021-10-24T21:13:07Z",
+      "created_at": "2021-10-23T21:51:36Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "API-WeatherApp",
+      "full_name": "AndreyMouraGouvea/API-WeatherApp",
+      "description": "API-WeatherApp - Trying to learn more about bootstrap and this facility with cards and in the other side, the using of the A.P.I",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/API-WeatherApp",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-10-24T02:56:02Z",
+      "created_at": "2021-10-19T14:15:45Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "CAR-STORE",
+      "full_name": "AndreyMouraGouvea/CAR-STORE",
+      "description": "Made watching a video from Dev Superior, trying to learn new things about flex-box and grid.",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/CAR-STORE",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2021-10-16T14:51:17Z",
+      "created_at": "2021-10-16T14:50:52Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "CSS-TRICKS",
+      "full_name": "AndreyMouraGouvea/CSS-TRICKS",
+      "description": "CSS-TRICKS",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/CSS-TRICKS",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2021-10-13T01:16:43Z",
+      "created_at": "2021-10-10T17:55:42Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "User-CustomerGenerator",
+      "full_name": "AndreyMouraGouvea/User-CustomerGenerator",
+      "description": "User/CustomerGenerator => You can use to register your officials, it's based on windows form and c#.",
+      "language": "C#",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/User-CustomerGenerator",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "C#"
+      ],
+      "pushed_at": "2021-09-17T15:16:47Z",
+      "created_at": "2021-08-12T19:28:36Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "PHP-Controle-Estoque",
+      "full_name": "AndreyMouraGouvea/PHP-Controle-Estoque",
+      "description": "PHP-Controle-Estoque - PHP, CSS, JS, HTML. Insert User and User Level.",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/PHP-Controle-Estoque",
+      "homepage": "http://andreyg.profrodolfo.com.br/PHP%20-%20Controle%20de%20Estoque/",
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2021-09-13T15:47:56Z",
+      "created_at": "2021-09-11T05:15:19Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "PHP-Controle-Estoque-Mobile",
+      "full_name": "AndreyMouraGouvea/PHP-Controle-Estoque-Mobile",
+      "description": "PHP-Controle-Estoque - PHP, CSS, JS, HTML. Insert User and User Level.",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/PHP-Controle-Estoque-Mobile",
+      "homepage": "http://andreyg.profrodolfo.com.br/PHP%20-%20Controle%20de%20Estoque/",
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-09-13T15:42:40Z",
+      "created_at": "2021-09-13T14:32:15Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "PortfolioBootStrap",
+      "full_name": "AndreyMouraGouvea/PortfolioBootStrap",
+      "description": "SiteBootStrapPortfolio foi um site criado baseado num vídeo da Dev Aprender, onde procurei aprender sobre como aplicar a responsividade no site através de itens disponíveis pelo BootStrap 4, além de aprender novas tags e diferentes modos de ordem de criação.",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/PortfolioBootStrap",
+      "homepage": "http://issoqueenick2.unaux.com",
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2021-09-11T04:01:49Z",
+      "created_at": "2020-12-26T16:05:54Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "BookRegisterSQL",
+      "full_name": "AndreyMouraGouvea/BookRegisterSQL",
+      "description": "BookRegisterSQL - First time using our sql, we can save the data of a book, with its name, year of launch and the quantity, and we can save on our database, delete and see in a table.",
+      "language": "PHP",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/BookRegisterSQL",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "PHP"
+      ],
+      "pushed_at": "2021-08-24T15:46:58Z",
+      "created_at": "2021-08-24T15:45:27Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "API-COURSE-REGISTER-JQUERY",
+      "full_name": "AndreyMouraGouvea/API-COURSE-REGISTER-JQUERY",
+      "description": "API-COURSE-REGISTER-JQUERY, create, alter, delete with jquery.",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/API-COURSE-REGISTER-JQUERY",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-08-24T01:51:36Z",
+      "created_at": "2021-08-24T01:44:08Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "API-COURSE-REGISTER",
+      "full_name": "AndreyMouraGouvea/API-COURSE-REGISTER",
+      "description": "API Course Register, create, alter and delete.",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/API-COURSE-REGISTER",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-08-24T01:05:57Z",
+      "created_at": "2021-08-24T01:05:37Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "FETCH-API",
+      "full_name": "AndreyMouraGouvea/FETCH-API",
+      "description": "FETCH-API",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/FETCH-API",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-08-03T16:21:12Z",
+      "created_at": "2021-08-03T15:15:19Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "API-CEP",
+      "full_name": "AndreyMouraGouvea/API-CEP",
+      "description": "API-CEP, learning how to get an CEP.",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/API-CEP",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-08-03T15:13:22Z",
+      "created_at": "2021-08-03T14:34:58Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "Forme-Palavras",
+      "full_name": "AndreyMouraGouvea/Forme-Palavras",
+      "description": "Forme-Palavras is a little game called \"Create-Words\". It's nice.",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/Forme-Palavras",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-06-18T16:59:59Z",
+      "created_at": "2021-06-18T16:42:37Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "Quiz-Confirm-Beep",
+      "full_name": "AndreyMouraGouvea/Quiz-Confirm-Beep",
+      "description": "Quiz-Confirm-Beep. It's a mobile app.",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/Quiz-Confirm-Beep",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-06-18T16:10:05Z",
+      "created_at": "2021-06-18T16:09:43Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "TicTacToe",
+      "full_name": "AndreyMouraGouvea/TicTacToe",
+      "description": "TicTacToe on Windows Form",
+      "language": "C#",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/TicTacToe",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "C#"
+      ],
+      "pushed_at": "2021-06-17T23:30:10Z",
+      "created_at": "2021-06-17T23:29:41Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "Tipo-Triangulo",
+      "full_name": "AndreyMouraGouvea/Tipo-Triangulo",
+      "description": "Tipo-Triangulo - De acordo com os valores, defino se o triângulo é equilátero, isósceles ou escaleno.",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/Tipo-Triangulo",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-06-10T15:36:28Z",
+      "created_at": "2021-06-08T17:55:28Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "Menor-Maior-Idade",
+      "full_name": "AndreyMouraGouvea/Menor-Maior-Idade",
+      "description": "Menor-Maior-Idade, if >18 = uma mensagem else = outra mensagem",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/Menor-Maior-Idade",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-06-08T14:38:59Z",
+      "created_at": "2021-06-08T14:36:31Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "Tabuada-Mobile",
+      "full_name": "AndreyMouraGouvea/Tabuada-Mobile",
+      "description": "Tabuada-Mobile, onde varia de acordo com o valor, caso seja 3, a tabuada será 3*1, 3*2, e 3*3.",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/Tabuada-Mobile",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-06-07T16:46:44Z",
+      "created_at": "2021-06-07T16:46:22Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "FormWindowsFormCadastro",
+      "full_name": "AndreyMouraGouvea/FormWindowsFormCadastro",
+      "description": "FormWindowsFormCadastro - em C#, foram usados PictureBox, CheckBox, RadioButton, GroupBox, ComboBox.",
+      "language": "C#",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/FormWindowsFormCadastro",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "C#"
+      ],
+      "pushed_at": "2021-06-04T02:57:11Z",
+      "created_at": "2021-06-04T01:05:44Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "WindowsFormFormulario",
+      "full_name": "AndreyMouraGouvea/WindowsFormFormulario",
+      "description": "Formulário em c# - Windows Form",
+      "language": "C#",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/WindowsFormFormulario",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "C#"
+      ],
+      "pushed_at": "2021-06-04T00:17:25Z",
+      "created_at": "2021-06-03T22:40:26Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "Curriculo-Generator",
+      "full_name": "AndreyMouraGouvea/Curriculo-Generator",
+      "description": "Curriculo-Generator is a project in PHP where we have to capture the inputs with the data of the person, and then we will generate a curriculum, you will just have to click on the button to download it.",
+      "language": "PHP",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/Curriculo-Generator",
+      "homepage": "http://andreyg.profrodolfo.com.br/PHP%20-%20Curriculo/",
+      "topics": [],
+      "tags": [
+        "PHP"
+      ],
+      "pushed_at": "2021-06-01T15:42:40Z",
+      "created_at": "2021-05-27T20:58:56Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "PluginsCordova2",
+      "full_name": "AndreyMouraGouvea/PluginsCordova2",
+      "description": "Plugins de Câmera, Código de Barras e Verificação de Conexão",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/PluginsCordova2",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-05-28T15:39:44Z",
+      "created_at": "2021-05-17T16:06:35Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "ConsultasSQL",
+      "full_name": "AndreyMouraGouvea/ConsultasSQL",
+      "description": "ConsultasSQL - Trying to learn Sql",
+      "language": null,
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/ConsultasSQL",
+      "homepage": null,
+      "topics": [],
+      "tags": [],
+      "pushed_at": "2021-05-26T13:41:16Z",
+      "created_at": "2021-05-26T13:06:56Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "GridLayout",
+      "full_name": "AndreyMouraGouvea/GridLayout",
+      "description": "GridLayout - Studying the basic of the css grid with a \"class\" of @hmartiins",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/GridLayout",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2021-05-26T01:24:42Z",
+      "created_at": "2021-05-26T01:24:29Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "ConvertToTemp",
+      "full_name": "AndreyMouraGouvea/ConvertToTemp",
+      "description": "ConvertToTemp - Celsius to Kelvin / Celsius to Fahrenheit. / Fahrenheit to Celsius / Fahrenheit to Kelvin.                            C# Form",
+      "language": "C#",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/ConvertToTemp",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "C#"
+      ],
+      "pushed_at": "2021-05-06T18:53:29Z",
+      "created_at": "2021-04-30T14:53:50Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "PluginsCordova",
+      "full_name": "AndreyMouraGouvea/PluginsCordova",
+      "description": "PluginsCordova, com notificação, beep, vibração, mapa com marcador.",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/PluginsCordova",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-05-03T16:05:17Z",
+      "created_at": "2021-04-05T15:39:56Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "CSharpDesignCalc",
+      "full_name": "AndreyMouraGouvea/CSharpDesignCalc",
+      "description": "Calculadora Simples com  C# Design",
+      "language": "C#",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/CSharpDesignCalc",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "C#"
+      ],
+      "pushed_at": "2021-04-29T19:58:07Z",
+      "created_at": "2021-04-29T19:57:55Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "ButtonLoadingPage",
+      "full_name": "AndreyMouraGouvea/ButtonLoadingPage",
+      "description": "ButtonLoadingPage com keyframes, sendo 3 botões demonstrando o carregamento da aplicação.",
+      "language": "CSS",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/ButtonLoadingPage",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "CSS"
+      ],
+      "pushed_at": "2021-04-28T02:55:24Z",
+      "created_at": "2021-04-28T02:05:09Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "PHPDATA",
+      "full_name": "AndreyMouraGouvea/PHPDATA",
+      "description": "PHPDATA com @Chow0828 e @Johnny5191",
+      "language": "PHP",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/PHPDATA",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "PHP"
+      ],
+      "pushed_at": "2021-04-17T00:23:27Z",
+      "created_at": "2021-04-13T00:58:07Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "CalculadoraCompletaMobile",
+      "full_name": "AndreyMouraGouvea/CalculadoraCompletaMobile",
+      "description": "CalculadoraCompleta utilizando MonacaIDE",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/CalculadoraCompletaMobile",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-04-05T15:03:17Z",
+      "created_at": "2021-03-22T15:39:23Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "SistemaCarros",
+      "full_name": "AndreyMouraGouvea/SistemaCarros",
+      "description": "SistemaCarros com c#, classe veiculo, classe carro e classe caminhão. Feito em conjunto do meu amigo cristhofer @chow0828",
+      "language": "C#",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/SistemaCarros",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "C#"
+      ],
+      "pushed_at": "2021-04-05T02:54:01Z",
+      "created_at": "2021-03-30T15:28:01Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "ClassPessoa",
+      "full_name": "AndreyMouraGouvea/ClassPessoa",
+      "description": "ClassPessoa, nome, idade, altura e sexo",
+      "language": "C#",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/ClassPessoa",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "C#"
+      ],
+      "pushed_at": "2021-03-27T16:01:01Z",
+      "created_at": "2021-03-27T15:47:24Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "FormPHPPractice",
+      "full_name": "AndreyMouraGouvea/FormPHPPractice",
+      "description": "FormPHPPractice - Different kinds of input, and showing this informations to the user to confirm if it's right.",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/FormPHPPractice",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2021-03-27T15:40:35Z",
+      "created_at": "2021-03-27T15:36:40Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "FormularioPHP",
+      "full_name": "AndreyMouraGouvea/FormularioPHP",
+      "description": "FormularioPHP com Método Post, mostrando nome, email e data.",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/FormularioPHP",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2021-03-26T18:44:08Z",
+      "created_at": "2021-03-26T18:43:56Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "FormPHPPost",
+      "full_name": "AndreyMouraGouvea/FormPHPPost",
+      "description": "FormPHPPostNomeSenha",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/FormPHPPost",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2021-03-26T18:07:39Z",
+      "created_at": "2021-03-26T18:07:21Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "PHPHelloWorld",
+      "full_name": "AndreyMouraGouvea/PHPHelloWorld",
+      "description": "PHPHelloWorld",
+      "language": "PHP",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/PHPHelloWorld",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "PHP"
+      ],
+      "pushed_at": "2021-03-15T17:08:13Z",
+      "created_at": "2021-03-14T02:09:11Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "ListaExercicio",
+      "full_name": "AndreyMouraGouvea/ListaExercicio",
+      "description": "Lista de Exercícios C#.",
+      "language": "C#",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/ListaExercicio",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "C#"
+      ],
+      "pushed_at": "2021-03-09T20:02:02Z",
+      "created_at": "2021-03-09T20:01:36Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "CalculadoraMobile",
+      "full_name": "AndreyMouraGouvea/CalculadoraMobile",
+      "description": "Primeiro aplicativo utilizando cordova na IDE Monaca.",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/CalculadoraMobile",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "pushed_at": "2021-03-08T15:51:39Z",
+      "created_at": "2021-03-08T15:09:46Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "FormularioCadastroRevisao",
+      "full_name": "AndreyMouraGouvea/FormularioCadastroRevisao",
+      "description": "FormularioCadastroRevisao",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/FormularioCadastroRevisao",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2021-03-04T21:19:12Z",
+      "created_at": "2021-03-03T20:07:38Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "Mobile",
+      "full_name": "AndreyMouraGouvea/Mobile",
+      "description": "Reviewing some tags and info's from the last year... Including a js for calculing the account.",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/Mobile",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2021-02-26T18:04:55Z",
+      "created_at": "2021-02-15T18:20:19Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "FormPHP",
+      "full_name": "AndreyMouraGouvea/FormPHP",
+      "description": "FormPHP. Here we have, 'Name', 'Email', and 'Message'... after that, it's send to your email all of this information.",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/FormPHP",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2021-01-27T15:40:01Z",
+      "created_at": "2021-01-27T15:39:28Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "WindowUI",
+      "full_name": "AndreyMouraGouvea/WindowUI",
+      "description": "WindowUI, for posting some code in your website.",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/WindowUI",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2021-01-24T23:56:08Z",
+      "created_at": "2021-01-24T23:49:09Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "SlideShow",
+      "full_name": "AndreyMouraGouvea/SlideShow",
+      "description": "Based on a video from DarkCode, where it's done without any JS... It's simple, but works.",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/SlideShow",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2021-01-24T15:17:25Z",
+      "created_at": "2021-01-24T15:17:09Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "ProfileCard",
+      "full_name": "AndreyMouraGouvea/ProfileCard",
+      "description": "ProfileCard,, based on a video of \"Dark Code\"... It's interesting for upcoming projects. I focused on learn how to use keyframes for animated colors and then a little bit more of flex-box.",
+      "language": "CSS",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/ProfileCard",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "CSS"
+      ],
+      "pushed_at": "2021-01-23T18:29:56Z",
+      "created_at": "2021-01-23T18:28:35Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "AnimatedLoginPage",
+      "full_name": "AndreyMouraGouvea/AnimatedLoginPage",
+      "description": "AnimatedLoginPage, based on a video of \"Dark Code\"... It's interesting for upcoming projects.",
+      "language": "CSS",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/AnimatedLoginPage",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "CSS"
+      ],
+      "pushed_at": "2021-01-23T17:00:26Z",
+      "created_at": "2021-01-23T16:53:32Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "Responsividade-FlexBox-Grid",
+      "full_name": "AndreyMouraGouvea/Responsividade-FlexBox-Grid",
+      "description": "Responsividade - FlexBox e Grid foi um site criado baseado num vídeo do Brian Designer, onde procurei aprender sobre como aplicar a responsividade no site através do FlexBox, Grid e Media Query, além de aprender novas tags e diferentes modos de ordem de criação, como a vasta criação de containers com seus devidos nomes para auxiliar a criação de menos comentários de descrições. Faltam itens como a troca dos nomes para português e descrições mais robustas.",
+      "language": "CSS",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/Responsividade-FlexBox-Grid",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "CSS"
+      ],
+      "pushed_at": "2020-12-27T21:55:15Z",
+      "created_at": "2020-12-27T21:45:40Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "FlexBox",
+      "full_name": "AndreyMouraGouvea/FlexBox",
+      "description": "FlexBox => Baseado num estudo sobre FlexBox, onde tento agrupar algumas informações que irão me auxiliar em futuros projetos.",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/FlexBox",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2020-12-22T15:52:26Z",
+      "created_at": "2020-12-22T15:20:46Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "FormularioDev",
+      "full_name": "AndreyMouraGouvea/FormularioDev",
+      "description": "FormularioDev - Baseado numa vídeo-aula de um formulário básico.",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/FormularioDev",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2020-12-21T02:02:52Z",
+      "created_at": "2020-12-20T01:54:22Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "ExercicioGitRefeito",
+      "full_name": "AndreyMouraGouvea/ExercicioGitRefeito",
+      "description": "teste",
+      "language": null,
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/ExercicioGitRefeito",
+      "homepage": null,
+      "topics": [],
+      "tags": [],
+      "pushed_at": "2020-12-11T16:07:59Z",
+      "created_at": "2020-12-11T15:59:56Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "ExercicioGit",
+      "full_name": "AndreyMouraGouvea/ExercicioGit",
+      "description": "ExercicioGit",
+      "language": null,
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/ExercicioGit",
+      "homepage": null,
+      "topics": [],
+      "tags": [],
+      "pushed_at": "2020-11-27T14:47:29Z",
+      "created_at": "2020-11-27T14:22:48Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "1DS2020Desenvolvimento",
+      "full_name": "AndreyMouraGouvea/1DS2020Desenvolvimento",
+      "description": "1DS2020Desenvolvimento - Junção de dois sites - Beta",
+      "language": "CSS",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/1DS2020Desenvolvimento",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "CSS"
+      ],
+      "pushed_at": "2020-11-20T21:55:07Z",
+      "created_at": "2020-11-20T20:34:26Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "1DS2020-v2",
+      "full_name": "AndreyMouraGouvea/1DS2020-v2",
+      "description": "1DS2020-v2.",
+      "language": "CSS",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/1DS2020-v2",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "CSS"
+      ],
+      "pushed_at": "2020-11-20T20:30:13Z",
+      "created_at": "2020-11-17T01:05:01Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "LocalStorage",
+      "full_name": "AndreyMouraGouvea/LocalStorage",
+      "description": "TAREFAJQUERY",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/LocalStorage",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2020-11-18T18:24:22Z",
+      "created_at": "2020-11-18T18:21:54Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "NavBarEasy",
+      "full_name": "AndreyMouraGouvea/NavBarEasy",
+      "description": "NavBarEasy",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/NavBarEasy",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2020-11-16T23:17:56Z",
+      "created_at": "2020-11-16T15:24:31Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "Lista05",
+      "full_name": "AndreyMouraGouvea/Lista05",
+      "description": "Lista de exercícios 05",
+      "language": "C#",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/Lista05",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "C#"
+      ],
+      "pushed_at": "2020-11-13T15:21:43Z",
+      "created_at": "2020-11-13T15:20:07Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "HelloWord-Git",
+      "full_name": "AndreyMouraGouvea/HelloWord-Git",
+      "description": "HelloWord-Git",
+      "language": null,
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/HelloWord-Git",
+      "homepage": null,
+      "topics": [],
+      "tags": [],
+      "pushed_at": "2020-11-13T15:17:29Z",
+      "created_at": "2020-11-13T15:09:20Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "CalculadoraBasica",
+      "full_name": "AndreyMouraGouvea/CalculadoraBasica",
+      "description": "Calculadora Básica com Números Inseridos via Teclado, sem botões para valores.",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/CalculadoraBasica",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2020-11-10T13:34:36Z",
+      "created_at": "2020-11-10T13:32:51Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "EditordeTexto",
+      "full_name": "AndreyMouraGouvea/EditordeTexto",
+      "description": "Editor de Texto Básico",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/EditordeTexto",
+      "homepage": null,
+      "topics": [],
+      "tags": [
+        "HTML"
+      ],
+      "pushed_at": "2020-11-10T13:26:55Z",
+      "created_at": "2020-11-10T13:24:22Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    },
+    {
+      "name": "PrimeiroGit",
+      "full_name": "AndreyMouraGouvea/PrimeiroGit",
+      "description": "Teste de uso do Git",
+      "language": null,
+      "stars": 0,
+      "url": "https://github.com/AndreyMouraGouvea/PrimeiroGit",
+      "homepage": null,
+      "topics": [],
+      "tags": [],
+      "pushed_at": "2020-11-06T17:14:56Z",
+      "created_at": "2020-11-06T17:00:30Z",
+      "is_fork": false,
+      "is_archived": false,
+      "category": null
+    }
+  ]
+}

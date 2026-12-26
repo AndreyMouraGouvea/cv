@@ -1,0 +1,191 @@
+{
+  "name": "Andrey Moura Gouvêa",
+  "headline": "Operações de Transportes | Análise de Dados e Automação",
+  "headline_parts": [
+    "Operações de Transportes",
+    "Análise de Dados e Automação"
+  ],
+  "location": {
+    "full": "Limeira, SP, Brasil",
+    "city": "Limeira",
+    "state": "SP",
+    "country": "Brasil",
+    "short": "Limeira, SP"
+  },
+  "contact": {
+    "email": "a270072@dac.unicamp.br",
+    "phone": "+55 14 9818-34795",
+    "phone_href": "tel:+5514981834795",
+    "linkedin": "https://www.linkedin.com/in/andrey-gouv%C3%AAa-192b65336/",
+    "linkedin_display": "linkedin.com/in/andrey-gouvêa-192b65336",
+    "github": "https://github.com/AndreyMouraGouvea",
+    "github_display": "github.com/AndreyMouraGouvea"
+  },
+  "summary": "Graduando em Engenharia de Transportes na Unicamp, com experiência no Centro de Controle Operacional (CCO) de uma concessionária rodoviária. Atuação em análise de ocorrências, relatórios operacionais e regulatórios, Power BI e automação de processos com Python e Excel/VBA. Interesse em operações rodoviárias, aeroportuárias e logísticas e em projetos freelance de automação, extração de dados e desenvolvimento de ferramentas internas.",
+  "experience": [
+    {
+      "role": "Analista Operacional",
+      "company": "Arteris Intervias",
+      "bullets": [
+        "Automatizou um processo que levava 5 horas, reduzindo o tempo de execução para 3 minutos.",
+        "Reduziu outro processo, que exigia um mês inteiro de trabalho de duas pessoas, a uma execução automatizada de 3 horas.",
+        "Automatizou a análise diária de dados de geração solar para sinalizar potenciais falhas com antecedência. A rotina passou a executar em 1 hora o trabalho que exigia 10 horas diárias de um analista.",
+        "Automatizou planilhas, extração de relatórios e tarefas em sistemas com Python, Playwright, PyAutoGUI, SAP GUI Scripting e Excel/VBA.",
+        "Criou formulários em Microsoft Power Apps para a equipe operacional e automações para Arrecadação, Manutenção e Facilities. Usou pandas, NumPy, DuckDB e Streamlit no tratamento e na análise de dados.",
+        "Elaborou relatórios periódicos sobre as operações da concessão para a agência reguladora."
+      ],
+      "period": "08/2026–10/2026",
+      "start": "08/2026",
+      "end": "10/2026",
+      "current": false,
+      "note": "",
+      "id": "analista-operacional-arteris-intervias-08-2026"
+    },
+    {
+      "role": "Estagiário do Centro de Controle Operacional (CCO)",
+      "company": "Arteris Intervias",
+      "bullets": [
+        "Analisou ocorrências e dados da operação rodoviária, elaborou relatórios diários, semanais e mensais e apoiou melhorias de processos com Power BI e Excel/VBA."
+      ],
+      "period": "02/2026–08/2026",
+      "start": "02/2026",
+      "end": "08/2026",
+      "current": false,
+      "note": "",
+      "id": "estagiario-do-centro-de-controle-operacional-cco-arteris-intervias-02-2026"
+    }
+  ],
+  "projects": [
+    {
+      "id": "1-projeto-web-de-dados-github",
+      "title": "Projeto web de dados (GitHub)",
+      "description": "extrai dados de planilha com pandas e os apresenta em uma aplicação web com Streamlit.",
+      "link": "https://github.com/AndreyMouraGouvea/projeto_web",
+      "links": [
+        "https://github.com/AndreyMouraGouvea/projeto_web"
+      ],
+      "kind": "github"
+    },
+    {
+      "id": "2-iniciacao-cientifica-pibic-cnpq",
+      "title": "Iniciação científica PIBIC/CNPq",
+      "description": "redes complexas aplicadas à infraestrutura de transportes, com foco na resiliência da rede e na redistribuição de fluxos após o colapso da Ponte Juscelino Kubitschek de Oliveira.",
+      "link": null,
+      "links": [],
+      "kind": "research"
+    },
+    {
+      "id": "3-tecnologia-em-foco-unicamp-2025",
+      "title": "Tecnologia em Foco (Unicamp, 2025)",
+      "description": "responsável pelo credenciamento e pelo gerenciamento de dados do evento.",
+      "link": null,
+      "links": [],
+      "kind": "event"
+    },
+    {
+      "id": "4-caart-2024-2025",
+      "title": "CAART (2024–2025)",
+      "description": "presidente do Centro Acadêmico de Engenharia de Transportes.",
+      "link": null,
+      "links": [],
+      "kind": "leadership"
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bacharelado em Engenharia de Transportes",
+      "institution": "Unicamp, Faculdade de Tecnologia",
+      "period": "2023–2029 (previsão)",
+      "start": "2023",
+      "end": "2029",
+      "note": "previsão",
+      "current": true
+    },
+    {
+      "degree": "Técnico em Desenvolvimento de Sistemas",
+      "institution": "Etec de Peruíbe",
+      "period": "2020–2022",
+      "start": "2020",
+      "end": "2022",
+      "note": "",
+      "current": false
+    },
+    {
+      "degree": "Intercâmbio em Finanças e Contabilidade e Inglês Corporativo",
+      "institution": "University of La Verne, Califórnia, EUA",
+      "period": "julho de 2025",
+      "start": "julho de 2025",
+      "end": "",
+      "note": "",
+      "current": false
+    }
+  ],
+  "skills": [
+    {
+      "group": "Operações e dados",
+      "items": [
+        "análise de ocorrências",
+        "relatórios operacionais e regulatórios",
+        "análise de dados",
+        "dashboards",
+        "melhoria de processos"
+      ]
+    },
+    {
+      "group": "Tecnologias",
+      "items": [
+        "Python",
+        "pandas",
+        "NumPy",
+        "DuckDB",
+        "Streamlit",
+        "Playwright",
+        "PyAutoGUI",
+        "SAP GUI Scripting",
+        "Microsoft Excel",
+        "VBA",
+        "Power BI",
+        "Power Apps"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "institution": "Hashtag Treinamentos",
+      "year": "2026",
+      "topics": [
+        "Python",
+        "Excel",
+        "Power BI",
+        "Dashboards com Python (Streamlit e Dash)"
+      ]
+    },
+    {
+      "institution": "Sapiência",
+      "year": "2026",
+      "topics": [
+        "Modelagem de Dados"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Português",
+      "level": "nativo"
+    },
+    {
+      "language": "Inglês",
+      "level": "B2 (TOEFL, 2024)"
+    },
+    {
+      "language": "Espanhol",
+      "level": "intermediário"
+    }
+  ],
+  "source": {
+    "kind": "pdf",
+    "pdf": "assets/cv/Andrey_Moura_Gouvea_CV_PT-BR.pdf",
+    "pages": 1,
+    "extracted_at": "2026-12-26T17:44:01Z"
+  }
+}

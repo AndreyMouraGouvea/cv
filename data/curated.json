@@ -1,0 +1,137 @@
+{
+  "site_url": "",
+  "github_username": "AndreyMouraGouvea",
+  "cv_pdf": "assets/cv/Andrey_Moura_Gouvea_CV_PT-BR.pdf",
+  "recent_limit": 2,
+  "featured": [
+    "streamlit-dashboard-railway",
+    "london-subway",
+    "projeto_web",
+    "streamlit-dashboard-church"
+  ],
+  "hidden_repos": [],
+  "deploy_links": {
+    "streamlit-dashboard-railway": "https://app-study-railway-santos-cajati.streamlit.app/",
+    "london-subway": "https://andreymouragouvea.github.io/london-subway/",
+    "streamlit-dashboard-church": "https://escala-0.streamlit.app/"
+  },
+  "project_overrides": {
+    "streamlit-dashboard-railway": {
+      "title": "Dashboard ferroviário Santos × Cajati",
+      "description": "Estudo de caso da ferrovia Santos–Cajati a partir de dados de viagens rodoviárias, com dashboard interativo em Streamlit.",
+      "tags": ["Python", "Streamlit", "Transporte", "Dados"],
+      "category": "Transporte & dados"
+    },
+    "london-subway": {
+      "title": "London Digital Twin",
+      "description": "Gêmeo digital operacional do sistema metroferroviário de Londres com dados abertos da Transport for London: mapa, alertas e análise em uma interface inspirada em CCO.",
+      "tags": ["TypeScript", "React", "MapLibre", "Transporte", "Dados abertos"],
+      "category": "Transporte & dados"
+    },
+    "projeto_web": {
+      "title": "Projeto web de dados",
+      "description": "Extração de dados de planilha com pandas e apresentação em uma aplicação web com Streamlit.",
+      "tags": ["Python", "pandas", "Streamlit"],
+      "category": "Dados & automação"
+    },
+    "streamlit-dashboard-church": {
+      "title": "Escala de trabalho da igreja",
+      "description": "Aplicação web em Streamlit para montar e organizar a escala de trabalho da igreja.",
+      "tags": ["Python", "Streamlit", "Web app"],
+      "category": "Web app"
+    },
+    "gerador_escala_exercito": {
+      "title": "Gerador de escala",
+      "description": "Gerador de escala em Python, em formato de notebook Jupyter.",
+      "tags": ["Python", "Jupyter Notebook", "Automação"],
+      "category": "Automação"
+    },
+    "download_classroom_files": {
+      "title": "Download de arquivos do Classroom",
+      "description": "Script em Python para baixar arquivos do Google Classroom usando as APIs do Classroom e do Google Drive.",
+      "tags": ["Python", "Google Classroom", "Automação"],
+      "category": "Automação"
+    },
+    "python_data_analysis": {
+      "title": "Análise de dados públicos",
+      "description": "Análise de dados abertos do Portal da Transparência do Governo Federal (2025) em notebook Jupyter.",
+      "tags": ["Python", "Jupyter Notebook", "Dados abertos"],
+      "category": "Dados"
+    },
+    "humidity_web": {
+      "title": "Monitor de umidade",
+      "description": "Projeto de monitoramento de umidade com placa Wokwi e integração Blynk Cloud.",
+      "tags": ["C", "IoT", "Wokwi"],
+      "category": "IoT"
+    },
+    "library": {
+      "title": "Sistema de biblioteca do CAART",
+      "description": "Sistema de biblioteca para o centro acadêmico, com deploy web.",
+      "tags": ["Web", "Sistema", "CAART"],
+      "category": "Sistema web"
+    },
+    "dsrent": {
+      "title": "dsrent",
+      "description": "Aplicação web em PHP (dsrent).",
+      "tags": ["PHP", "Web"],
+      "category": "Sistema web"
+    },
+    "dsmovie": {
+      "title": "dsmovie",
+      "description": "Aplicação web de filmes com Spring Boot e TypeScript.",
+      "tags": ["Java", "TypeScript", "Spring Boot"],
+      "category": "Web app"
+    },
+    "encurtador-link": {
+      "title": "Encurtador de links",
+      "description": "Encurtador de links em React com deploy no Netlify.",
+      "tags": ["JavaScript", "React", "Web"],
+      "category": "Web app"
+    },
+    "amg-imc-calc": {
+      "title": "Calculadora de IMC",
+      "description": "Calculadora de IMC em React para prática de front-end.",
+      "tags": ["JavaScript", "React"],
+      "category": "Web app"
+    },
+    "NLW-PortFolio": {
+      "title": "Portfólio NLW",
+      "description": "Portfólio pessoal desenvolvido durante a Next Level Week da Rocketseat.",
+      "tags": ["HTML", "Front-end"],
+      "category": "Front-end"
+    }
+  },
+  "hero_metrics": [
+    {
+      "value": "5h → 3min",
+      "label": "Automação de processo",
+      "detail": "Tempo de execução reduzido",
+      "tone": "python"
+    },
+    {
+      "value": "1 mês → 3h",
+      "label": "Processo automatizado",
+      "detail": "Antes: mês inteiro de duas pessoas",
+      "tone": "excel"
+    },
+    {
+      "value": "10h/dia → 1h",
+      "label": "Análise diária de geração solar",
+      "detail": "Sinalização de falhas com antecedência",
+      "tone": "powerbi"
+    }
+  ],
+  "stack": [
+    "Python",
+    "Power BI",
+    "Excel/VBA",
+    "pandas",
+    "NumPy",
+    "DuckDB",
+    "Streamlit",
+    "Playwright",
+    "PyAutoGUI",
+    "SAP GUI Scripting",
+    "Power Apps"
+  ]
+}

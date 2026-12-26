@@ -39,7 +39,7 @@ jobs:
       - name: Instalar dependências
         run: pip install -r requirements.txt
 
-      - name: Sincronizar CV (PDF para data/cv.json)
+      - name: Sincronizar CVs (PDFs PT-BR e EN para data/cv.json e data/cv_en.json)
         run: python scripts/sync_cv.py
 
       - name: Sincronizar projetos públicos do GitHub
@@ -47,8 +47,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/sync_projects.py
 
-      - name: Gerar site estático
+      - name: Gerar site estático (PT-BR e EN)
         run: python scripts/build_site.py
+
+      - name: Verificar PDFs do CV e páginas EN geradas
+        run: |
+          test -f assets/cv/Andrey_Moura_Gouvea_CV_PT-BR.pdf
+          test -f assets/cv/Andrey_Moura_Gouvea_CV_EN.pdf
+          test -f index.html
+          test -f projetos.html
+          test -f en/index.html
+          test -f en/projetos.html
 
       - name: Rodar testes
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
@@ -85,6 +94,10 @@ jobs:
         run: |
           rm -rf .venv .git
           touch .nojekyll
+          test -f assets/cv/Andrey_Moura_Gouvea_CV_PT-BR.pdf
+          test -f assets/cv/Andrey_Moura_Gouvea_CV_EN.pdf
+          test -f en/index.html
+          test -f en/projetos.html
 
       - name: Enviar artefato do GitHub Pages
         uses: actions/upload-pages-artifact@v3

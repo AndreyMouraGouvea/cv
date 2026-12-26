@@ -390,16 +390,16 @@ main:focus {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
 
 .brand__mark--sm {
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  font-size: 0.72rem;
+  font-size: 0.66rem;
 }
 
 .brand__text {

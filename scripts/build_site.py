@@ -815,6 +815,8 @@ def derive_monogram(name: str) -> str:
         return "CV"
     if len(words) == 1:
         return words[0][:2].upper()
+    if len(words) >= 3:
+        return "".join(word[0] for word in words[:3]).upper()
     return (words[0][0] + words[-1][0]).upper()
 
 

@@ -19,7 +19,7 @@ Os scripts em `scripts/` transformam essas fontes em `data/cv.json` e `data/proj
 ├── assets/
 │   ├── cv/Andrey_Moura_Gouvea_CV_PT-BR.pdf   # fonte do CV (não alterada pelos scripts)
 │   ├── img/andrey-avatar.jpg                 # retrato usado no hero e em og:image
-│   ├── img/favicon.svg                       # favicon próprio (monograma AG)
+│   ├── img/favicon.svg                       # favicon próprio (monograma AMG)
 │   ├── css/site.css                          # identidade visual (CSS puro)
 │   └── js/site.js                            # menu mobile, reveal, filtros progressivos
 ├── data/
@@ -180,7 +180,7 @@ O site fica em **https://andreymouragouvea.github.io/cv/**. O repositório preci
 
 - Tema escuro editorial "painel/notebook de dados", com paleta das stacks prediletas: Python (`#3776AB` / `#FFD43B`), Power BI (`#F2C811`) e Excel (`#217346`), com variações de alto contraste para texto (WCAG AA).
 - Tipografia Google Fonts: **Space Grotesk** (títulos e texto) e **IBM Plex Mono** (rótulos, números e tags), com fallback de sistema; no máximo duas famílias.
-- Motivos originais de dados/transporte: grid de planilha, gráfico de barras no retrato, linha de rota pontilhada, marquee de chips de stack, cantos técnicos, cards de publicações com detalhes expansíveis nativos (`<details>`) e monograma AG próprio no favicon.
+- Motivos originais de dados/transporte: grid de planilha, gráfico de barras no retrato, linha de rota pontilhada, marquee de chips de stack, cantos técnicos, cards de publicações com detalhes expansíveis nativos (`<details>`) e monograma AMG próprio no favicon.
 - HTML semântico, `lang="pt-BR"`, skip link, foco visível, menu mobile com `aria-expanded`/Escape, `prefers-reduced-motion` respeitado (desliga reveal, marquee e transições), SEO com title/description/Open Graph/Twitter usando `assets/img/andrey-avatar.jpg`, favicon SVG e `theme-color`.
 - Layout responsivo de 320px a telas largas; `projetos.html` mostra a lista completa sem JavaScript e ativa busca por texto + filtros de linguagem/tag quando o JS está disponível.
 

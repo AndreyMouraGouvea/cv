@@ -139,7 +139,7 @@ class TestRealBuild(unittest.TestCase):
         self.assertIn("Baixar CV", html_text)
         self.assertIn('name="theme-color"', html_text)
         self.assertIn('property="og:image"', html_text)
-        self.assertIn("assets/img/andrey-avatar.jpg", html_text)
+        self.assertIn("assets/img/andrey-linkedin.jpg", html_text)
         self.assertIn('name="twitter:image"', html_text)
         self.assertIn('rel="icon"', html_text)
         self.assertIn("assets/img/favicon.svg", html_text)

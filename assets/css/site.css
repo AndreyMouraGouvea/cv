@@ -735,9 +735,11 @@ main:focus {
 }
 
 .portrait__media img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 30%;
   filter: saturate(1.02) contrast(1.02);
 }
 

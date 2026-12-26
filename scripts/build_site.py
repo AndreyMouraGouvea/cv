@@ -847,7 +847,7 @@ def resolve_cv_pdf(curated: dict[str, Any]) -> Path:
 def validate_required_assets(cv_pdf: Path) -> None:
     required = [
         cv_pdf,
-        ASSETS_DIR / "img" / "andrey-avatar.jpg",
+        ASSETS_DIR / "img" / "andrey-linkedin.jpg",
         ASSETS_DIR / "img" / "favicon.svg",
         ASSETS_DIR / "css" / "site.css",
         ASSETS_DIR / "js" / "site.js",
@@ -1153,7 +1153,7 @@ def build_view_model(
     location_short = str(location.get("short") or location_full)
 
     site_url = str(curated.get("site_url") or "").strip().rstrip("/")
-    avatar_url = "assets/img/andrey-avatar.jpg"
+    avatar_url = "assets/img/andrey-linkedin.jpg"
     og_image = f"{site_url}/{avatar_url}" if site_url else avatar_url
 
     stats = projects_data["stats"]

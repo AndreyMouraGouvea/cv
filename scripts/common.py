@@ -19,6 +19,7 @@ DEFAULT_CV_PDF = ASSETS_DIR / "cv" / "Andrey_Moura_Gouvea_CV_PT-BR.pdf"
 DEFAULT_CV_JSON = DATA_DIR / "cv.json"
 DEFAULT_PROJECTS_JSON = DATA_DIR / "projects.json"
 DEFAULT_CURATED_JSON = DATA_DIR / "curated.json"
+DEFAULT_LINKEDIN_JSON = DATA_DIR / "linkedin.json"
 
 
 class DataError(ValueError):

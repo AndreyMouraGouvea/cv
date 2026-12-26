@@ -1,0 +1,131 @@
+{
+  "source": "LinkedIn (perfil pessoal, sessão logada do dono, capturado em 26/12/2026)",
+  "profile_url": "https://www.linkedin.com/in/andrey-gouv%C3%AAa-192b65336/",
+  "captured_at": "2026-12-26",
+  "name": "Andrey Gouvêa",
+  "headline": "Monitor at Amaze Travel",
+  "location": "Limeira, São Paulo, Brazil",
+  "about": "Graduando em Engenharia de Transportes na Unicamp, com experiência no Centro de Controle Operacional (CCO) de uma concessionária rodoviária e desenvolvimento web/mobile freelance. Atuação em análise de ocorrências, relatórios operacionais e regulatórios, Power BI e automação de processos com Python e Excel/VBA. Interesse em operações rodoviárias, aeroportuárias e logísticas e em projetos freelance de automação, extração de dados e desenvolvimento de ferramentas internas.",
+  "followers": 191,
+  "experience": [
+    {
+      "role": "Monitor",
+      "org": "Amaze Travel · Freelance",
+      "period": "Oct 2026 e Dec 2026 (dois períodos de 1 mês)",
+      "location": "Florianópolis, Santa Catarina, Brazil · On-site",
+      "description": "Monitor de viagem de formatura de ensino médio."
+    },
+    {
+      "role": "Operations Analyst",
+      "org": "Arteris S.A.",
+      "period": "Aug 2026 – Oct 2026 · 3 mos",
+      "location": "Araras, São Paulo, Brazil · On-site",
+      "description": "Automações com Python (Playwright, PyAutoGUI, SAP Scripting), VBA de planilhas, processos, extração de relatórios/análise (Numpy, Pandas, DuckDB, Streamlit). Formulários para a equipe operacional por meio do PowerApps, além de relatórios diários, semanais, mensais para a agência reguladora a respeito das Operações da Concessão. Por fim, desenvolvimento de ferramentas de automação para outros setores como Arrecadação, Manutenção."
+    },
+    {
+      "role": "Engineering Intern",
+      "org": "Arteris S.A.",
+      "period": "Feb 2026 – Jul 2026 · 6 mos",
+      "location": "Araras, São Paulo, Brazil · On-site",
+      "description": "Estagiário do Centro de Controle Operacional (CCO) da Arteris Intervias. Análise e manipulação de dados, elaboração de relatórios diários, semanais e mensais, análise de ocorrências e melhoria de processos por meio de Power BI e VBA."
+    },
+    {
+      "role": "President",
+      "org": "Student Union André Rebouças de Transportes · Indirect Contract",
+      "period": "Jul 2023 – Oct 2026 · 3 yrs 4 mos",
+      "location": "On-site",
+      "description": "Promoção de eventos, visitas técnicas, discussão entre alunos, criação e venda de produtos."
+    },
+    {
+      "role": "Scientific Iniciation Research",
+      "org": "CNPq - Conselho Nacional de Desenvolvimento Científico e Tecnológico · Part-time",
+      "period": "Aug 2025 – Jul 2026 · 1 yr",
+      "location": "Limeira, São Paulo, Brazil · Remote",
+      "description": "Bolsista CNPq de Iniciação Científica com o tema: Redes Complexas Aplicadas à Infraestrutura de Transportes: Resiliência e Redistribuição de Fluxos Após o Colapso da Ponte Juscelino Kubistchek de Oliveira."
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universidade Estadual de Campinas",
+      "degree": "Bacharelado em Engenharia de Transportes",
+      "period": "Mar 2023 – Dec 2028"
+    },
+    {
+      "institution": "ELS Language Centers",
+      "degree": "Business English - Summer Program",
+      "period": "Jul 2025 – Jul 2025",
+      "description": "We could learn English skills that aren't taught in brazilian schools, not only this but we had discussions in business, trades, deals, all using business English and our new knowledge. It was amazing having different perspectives from other Brazilians, Peruvians, Colombians, Paraguayans and Africans..."
+    },
+    {
+      "institution": "University of La Verne",
+      "degree": "Finance & Accounting - Summer Program, Accounting and Finance",
+      "period": "Jul 2025 – Jul 2025",
+      "description": "Classes and intercultural experiences. Students from more than 5 countries contributing each other to improve in this field knowledge."
+    },
+    {
+      "institution": "Amaze Travel",
+      "degree": "Curso Top Guide, Monitoria",
+      "period": "Apr 2025 – Apr 2025"
+    },
+    {
+      "institution": "ETEC - Escola Técnica Estadual de São Paulo",
+      "degree": "Curso Técnico em Desenvolvimento de Sistemas Integrado ao Ensino Médio",
+      "period": "Feb 2020 – Dec 2022"
+    }
+  ],
+  "certifications": [
+    {"name": "Congresso Iniciação Científica Unicamp", "issuer": "Universidade Estadual de Campinas", "date": "Oct 2026", "detail": "REDES COMPLEXAS APLICADAS À INFRAESTRUTURA DE TRANSPORTES: RESILIÊNCIA E REDISTRIBUIÇÃO DE FLUXOS APÓS O COLAPSO DA PONTE JUSCELINO KUBITSCHEK DE OLIVEIRA"},
+    {"name": "Python para Machine Learning", "issuer": "DIO", "date": "Aug 2026", "skills": "Machine Learning, Python"},
+    {"name": "Fundamentos de Modelos de Linguagem de Grande Escala", "issuer": "DIO", "date": "Aug 2026", "skills": "Large Language Models (LLM)"},
+    {"name": "Introdução ao Machine Learning", "issuer": "DIO", "date": "Aug 2026", "skills": "Machine Learning"},
+    {"name": "Power Bi", "issuer": "Santander Open Academy", "date": "Dec 2025", "skills": "Microsoft Power BI, Data Analysis"},
+    {"name": "Propósito e autenticidade", "issuer": "UOL EdTech", "date": "Jul 2026", "skills": "Engaging People"},
+    {"name": "Se quiser fazer uma coisa bem feita... Delegue", "issuer": "UOL EdTech", "date": "Jul 2026", "skills": "Project Management, Leadership"},
+    {"name": "Mediação de conflitos em times distribuídos", "issuer": "UOL EdTech", "date": "Jul 2026", "skills": "Team Motivation, Teamwork"},
+    {"name": "Minicurso Pandas - Python", "issuer": "w3schools.com", "date": "Jul 2026", "skills": "Python, Data Analysis"},
+    {"name": "Certificação Supabase Impressionador da Hashtag Treinamentos", "issuer": "Hashtag Treinamentos", "date": "May 2026", "skills": "supabase, PostgreSQL"}
+  ],
+  "languages": [
+    {"language": "Portuguese", "level": "Native"},
+    {"language": "English", "level": "Full professional proficiency"},
+    {"language": "Spanish", "level": "Elementary proficiency (Duolingo Score 31)"}
+  ],
+  "top_skills": ["Microsoft Power Apps", "Streamlit", "Python", "Power BI", "Excel/VBA", "pandas", "DuckDB"],
+  "posts": [
+    {
+      "id": "workshop-esalq-log",
+      "title": "Workshop de Logística, Frete e Armazenagem de Milho",
+      "date_label": "há ~2 meses",
+      "tags": ["Logística", "Agronegócio", "ESALQ-LOG"],
+      "text": "Dia de participar do Workshop de Logística, Frete e Armazenagem de Milho para a Produção de Etanol de Milho no Estado de São Paulo na ESALQ-LOG."
+    },
+    {
+      "id": "pibic-redes-complexas",
+      "title": "PIBIC/CNPq: Redes Complexas Aplicadas à Infraestrutura de Transportes",
+      "date_label": "há ~2 meses",
+      "tags": ["PIBIC", "CNPq", "Redes Complexas", "Transportes"],
+      "text": "Ontem foi dia de apresentar a minha pesquisa financiada pelo PIBIC/CNPq intitulada de Redes Complexas Aplicadas à Infraestrutura de Transportes: Resiliência e Redistribuição de Fluxos Após o Colapso da Ponte Juscelino Kubitschek de Oliveira.\n\nManifesto meu agradecimento a todos os colaboradores da pesquisa/artigo."
+    },
+    {
+      "id": "sistema-agendamento-ft",
+      "title": "Sistema de agendamento para a Faculdade de Tecnologia",
+      "date_label": "há ~2 meses",
+      "tags": ["Node.js", "TypeScript", "Supabase", "Google APIs"],
+      "text": "Nas últimas três semanas eu e meu amigo Vitor Nogueira de Toledo trabalhamos em um sistema de agendamento para os alunos da Faculdade de Tecnologia poderem resolver assuntos relacionados a secretaria/coordenação. Basicamente o que surgiu como ideia de um formulário do google se tornou um sistema completo, com autenticação via domínio da Unicamp, painel exclusivo para administradores (secretaria) poder criar diferentes horários para cada curso e aceitar/recusar agendamentos.\n\nTodo o fluxo dispara e-mails automáticos de acompanhamento tanto para a secretaria quanto para os alunos. Por fim, caso um agendamento seja on-line, a partir do momento que a secretaria atribui o chamado para um professor, automaticamente o sistema gera o e-mail avisando-o e já insere no Google Agenda juntamente do link do meet e informações básicas do atendimento.\n\nTrabalhamos com Node.js, TypeScript, Supabase, Google Auth API e Google Agenda API.\n\nSimples, prático, responsivo e eficiente."
+    },
+    {
+      "id": "simulado-sp147",
+      "title": "Simulado de acidente com produto perigoso na SP-147",
+      "date_label": "há ~2 meses",
+      "tags": ["Operações Rodoviárias", "Segurança Viária", "SP-147"],
+      "text": "Dia 23 de Setembro ocorreu um Simulado de Acidente com Produto Perigoso na SP-147 próximo a Piracicaba. Foi uma grande experiência vivenciar como os diferentes agentes envolvidos trabalham para conter uma situação dessas."
+    }
+  ],
+  "repost_themes": [
+    "Gêmeos digitais e dados de tráfego em tempo real",
+    "Mobilidade urbana e segurança viária",
+    "Python, ciência de dados e machine learning",
+    "Revisão sistemática e pesquisa acadêmica aberta",
+    "Infraestrutura de transportes e operações rodoviárias"
+  ]
+}

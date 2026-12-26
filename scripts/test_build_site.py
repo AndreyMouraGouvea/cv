@@ -73,7 +73,8 @@ def load_real_data():
     cv = json.loads((DATA_DIR / "cv.json").read_text(encoding="utf-8"))
     projects = json.loads((DATA_DIR / "projects.json").read_text(encoding="utf-8"))
     curated = json.loads((DATA_DIR / "curated.json").read_text(encoding="utf-8"))
-    return cv, projects, curated
+    linkedin = json.loads((DATA_DIR / "linkedin.json").read_text(encoding="utf-8"))
+    return cv, projects, curated, linkedin
 
 
 def make_project(name: str, pushed_at: str, **overrides):
@@ -122,9 +123,9 @@ def make_projects_data(projects, *, total_public=10, stars=0):
 class TestRealBuild(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.cv, cls.projects_data, cls.curated = load_real_data()
+        cls.cv, cls.projects_data, cls.curated, cls.linkedin = load_real_data()
         cls.model = build_site.build_view_model(
-            cls.cv, cls.projects_data, cls.curated
+            cls.cv, cls.projects_data, cls.curated, cls.linkedin
         )
         cls.rendered = build_site.render_html(cls.model)
         cls.index = cls.rendered["index.html"]
@@ -133,7 +134,7 @@ class TestRealBuild(unittest.TestCase):
     def test_required_sections_and_metadata_index(self) -> None:
         html_text = self.index
         self.assertIn('<html lang="pt-BR">', html_text)
-        for element_id in ("inicio", "projetos", "sobre", "contato", "conteudo"):
+        for element_id in ("inicio", "projetos", "sobre", "linkedin", "contato", "conteudo"):
             self.assertIn(f'id="{element_id}"', html_text)
         self.assertIn("Baixar CV", html_text)
         self.assertIn('name="theme-color"', html_text)
@@ -154,7 +155,8 @@ class TestRealBuild(unittest.TestCase):
         self.assertIn(html.escape(cv["name"]), html_text)
         for part in cv["headline_parts"]:
             self.assertIn(html.escape(part), html_text)
-        self.assertIn(html.escape(cv["summary"]), html_text)
+        self.assertIn(html.escape(self.linkedin["about"]), html_text)
+        self.assertIn("desenvolvimento web/mobile freelance", html_text)
         self.assertIn(html.escape(cv["contact"]["email"]), html_text)
         self.assertIn(html.escape(cv["contact"]["linkedin"], quote=True), html_text)
         self.assertIn(html.escape(cv["contact"]["github"], quote=True), html_text)
@@ -202,6 +204,76 @@ class TestRealBuild(unittest.TestCase):
         self.assertTrue(
             (REPO_ROOT / "assets/cv/Andrey_Moura_Gouvea_CV_PT-BR.pdf").is_file()
         )
+
+    def test_linkedin_section_posts_and_cv_enrichment(self) -> None:
+        html_text = self.index
+        linkedin = self.linkedin
+        self.assertIn('id="linkedin"', html_text)
+        self.assertIn('href="' + html.escape(linkedin["profile_url"], quote=True) + '"', html_text)
+        for post in linkedin["posts"]:
+            self.assertIn(html.escape(post["title"]), html_text)
+            self.assertIn(html.escape(post["text"]), html_text)
+            self.assertIn(html.escape(post["date_label"]), html_text)
+            for tag in post["tags"]:
+                self.assertIn(html.escape(tag), html_text)
+        for theme in linkedin["repost_themes"]:
+            self.assertIn(html.escape(theme), html_text)
+        for skill in linkedin["top_skills"]:
+            self.assertIn(html.escape(skill), html_text)
+        for cert in linkedin["certifications"]:
+            self.assertIn(html.escape(cert["name"]), html_text)
+            self.assertIn(html.escape(cert["issuer"]), html_text)
+
+        # Experiência extra do LinkedIn entra na timeline sem duplicar Arteris.
+        self.assertIn("Monitor", html_text)
+        self.assertIn("Amaze Travel", html_text)
+        self.assertIn("Florianópolis, SC", html_text)
+        self.assertEqual(
+            sum(1 for job in self.model["timeline"] if job["source"] == "LinkedIn"), 1
+        )
+        self.assertEqual(
+            sum(1 for job in self.model["timeline"] if "Arteris" in job["company"]), 2
+        )
+        for job in self.model["timeline"]:
+            if job["source"] == "LinkedIn":
+                self.assertIn("também no LinkedIn", html_text)
+
+        # Formação complementar do LinkedIn + formação principal do CV.
+        self.assertIn("ELS Language Centers", html_text)
+        self.assertIn("Curso Top Guide", html_text)
+        self.assertIn("2023–2029 (previsão)", html_text)
+        self.assertIn("Etec de Peruíbe", html_text)
+
+        # Projetos e liderança do CV enriquecidos com datas/descrições do LinkedIn.
+        self.assertIn("Student Union André Rebouças", html_text)
+        self.assertIn("jul/2023 – out/2026", html_text)
+        self.assertIn("ago/2025 – jul/2026", html_text)
+        self.assertIn("CAART (2024–2025)", html_text)
+        self.assertIn("Iniciação científica PIBIC/CNPq", html_text)
+
+        # Idiomas do LinkedIn aparecem como complemento aos do CV.
+        self.assertIn("proficiência profissional plena", html_text)
+        self.assertIn("básico (Duolingo 31)", html_text)
+        self.assertIn("Full professional proficiency", html_text)  # title attr
+        self.assertIn("B2 (TOEFL, 2024)", html_text)
+
+    def test_canonical_and_subpath_relative_links(self) -> None:
+        self.assertIn(
+            '<link rel="canonical" href="https://andreymouragouvea.github.io/cv/">',
+            self.index,
+        )
+        self.assertIn(
+            '<link rel="canonical" href="https://andreymouragouvea.github.io/cv/projetos.html">',
+            self.projetos,
+        )
+        for name, html_text in (("index.html", self.index), ("projetos.html", self.projetos)):
+            parser = RefParser()
+            parser.feed(html_text)
+            for ref in parser.refs:
+                self.assertFalse(
+                    ref.startswith("/"),
+                    f"link interno absoluto (quebra no subpath /cv/) em {name}: {ref}",
+                )
 
     def test_metrics_stack_and_featured_projects(self) -> None:
         for metric in self.model["metrics"]:
@@ -279,10 +351,15 @@ class TestRealBuild(unittest.TestCase):
             ]
             self.assertTrue(local_refs, f"sem referências locais em {name}")
             for ref in local_refs:
+                self.assertFalse(ref.startswith("/"), f"link local absoluto em {name}: {ref}")
                 target = (REPO_ROOT / ref).resolve()
                 self.assertTrue(
                     target.is_file(),
                     f"referência local inexistente em {name}: {ref}",
+                )
+                self.assertTrue(
+                    target.is_relative_to(REPO_ROOT.resolve()),
+                    f"referência local saiu do repositório em {name}: {ref}",
                 )
 
     def test_build_writes_both_pages_to_output_dir(self) -> None:
@@ -300,6 +377,7 @@ class TestRealBuild(unittest.TestCase):
 class TestCuratedAndAutomaticCombination(unittest.TestCase):
     def setUp(self) -> None:
         self.cv = json.loads((DATA_DIR / "cv.json").read_text(encoding="utf-8"))
+        self.linkedin = json.loads((DATA_DIR / "linkedin.json").read_text(encoding="utf-8"))
         self.projects = [
             make_project("alpha", "2026-02-01T00:00:00Z", stars=1),
             make_project("beta", "2026-05-01T00:00:00Z", language="Python"),
@@ -328,6 +406,7 @@ class TestCuratedAndAutomaticCombination(unittest.TestCase):
             self.cv,
             self.projects_data,
             self.curated,
+            self.linkedin,
             now=datetime(2026, 12, 26, tzinfo=timezone.utc),
         )
         featured = [p["name"] for p in model["github_featured"]]
@@ -366,7 +445,7 @@ class TestCuratedAndAutomaticCombination(unittest.TestCase):
             {"value": "42", "label": "Métrica curada", "detail": "detalhe", "tone": "excel"}
         ]
         model = build_site.build_view_model(
-            self.cv, self.projects_data, curated
+            self.cv, self.projects_data, curated, self.linkedin
         )
         self.assertEqual(model["metrics"][0]["value"], "42")
         self.assertEqual(model["metrics"][0]["tone"], "excel")
@@ -379,7 +458,9 @@ class TestCuratedAndAutomaticCombination(unittest.TestCase):
             "Automatizou um processo que levava 2 horas para 10 minutos.",
             "Novo bullet exclusivo de teste.",
         ]
-        model = build_site.build_view_model(cv, self.projects_data, self.curated)
+        model = build_site.build_view_model(
+            cv, self.projects_data, self.curated, self.linkedin
+        )
         values = [m["value"] for m in model["metrics"]]
         self.assertIn("2h → 10min", values)
         self.assertNotIn("5h → 3min", values)
@@ -393,7 +474,9 @@ class TestCuratedAndAutomaticCombination(unittest.TestCase):
             make_project("recem-criado", "2026-12-20T00:00:00Z", language="Python", topics=["novo"])
         ]
         projects_data = make_projects_data(projects, total_public=13, stars=4)
-        model = build_site.build_view_model(self.cv, projects_data, self.curated)
+        model = build_site.build_view_model(
+            self.cv, projects_data, self.curated, self.linkedin
+        )
         featured = [p["name"] for p in model["github_featured"]]
         self.assertEqual(featured[0], "beta")
         self.assertEqual(featured[1], "recem-criado")
@@ -405,21 +488,22 @@ class TestCuratedAndAutomaticCombination(unittest.TestCase):
 
 
 class TestBuildValidationAndFailures(unittest.TestCase):
-    def _write_data(self, tmp_path: Path, cv, projects, curated) -> Path:
+    def _write_data(self, tmp_path: Path, cv, projects, curated, linkedin) -> Path:
         data_dir = tmp_path / "data"
         data_dir.mkdir()
         (data_dir / "cv.json").write_text(json.dumps(cv), encoding="utf-8")
         (data_dir / "projects.json").write_text(json.dumps(projects), encoding="utf-8")
         (data_dir / "curated.json").write_text(json.dumps(curated), encoding="utf-8")
+        (data_dir / "linkedin.json").write_text(json.dumps(linkedin), encoding="utf-8")
         return data_dir
 
     def test_invalid_cv_fails_build_and_preserves_existing_html(self) -> None:
-        cv, projects, curated = load_real_data()
+        cv, projects, curated, linkedin = load_real_data()
         broken_cv = copy.deepcopy(cv)
         broken_cv["name"] = ""
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            data_dir = self._write_data(tmp_path, broken_cv, projects, curated)
+            data_dir = self._write_data(tmp_path, broken_cv, projects, curated, linkedin)
             output_dir = tmp_path / "out"
             output_dir.mkdir()
             (output_dir / "index.html").write_text("HTML ANTIGO", encoding="utf-8")
@@ -441,27 +525,61 @@ class TestBuildValidationAndFailures(unittest.TestCase):
             self.assertIn("cv.json inválido", stderr.getvalue())
 
     def test_invalid_projects_data_fails(self) -> None:
-        cv, projects, curated = load_real_data()
+        cv, projects, curated, linkedin = load_real_data()
         broken = copy.deepcopy(projects)
         broken["projects"][0]["url"] = "ftp://invalido"
         with self.assertRaises(build_site.BuildError) as ctx:
-            build_site.build_view_model(cv, broken, curated)
+            build_site.build_view_model(cv, broken, curated, linkedin)
         self.assertIn("projects.json inválido", str(ctx.exception))
 
     def test_invalid_curated_data_fails(self) -> None:
-        cv, projects, curated = load_real_data()
+        cv, projects, curated, linkedin = load_real_data()
         broken = copy.deepcopy(curated)
         broken["hero_metrics"] = [{"value": "1", "label": ""}]
         with self.assertRaises(build_site.BuildError) as ctx:
-            build_site.build_view_model(cv, projects, broken)
+            build_site.build_view_model(cv, projects, broken, linkedin)
         self.assertIn("curated.json inválido", str(ctx.exception))
 
+    def test_invalid_linkedin_data_fails(self) -> None:
+        cv, projects, curated, linkedin = load_real_data()
+        broken = copy.deepcopy(linkedin)
+        broken["about"] = ""
+        with self.assertRaises(build_site.BuildError) as ctx:
+            build_site.build_view_model(cv, projects, curated, broken)
+        self.assertIn("linkedin.json inválido", str(ctx.exception))
+
+    def test_missing_linkedin_file_fails_and_preserves_html(self) -> None:
+        cv, projects, curated, linkedin = load_real_data()
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            data_dir = self._write_data(tmp_path, cv, projects, curated, linkedin)
+            (data_dir / "linkedin.json").unlink()
+            output_dir = tmp_path / "out"
+            output_dir.mkdir()
+            (output_dir / "index.html").write_text("HTML ANTIGO", encoding="utf-8")
+            stderr = io.StringIO()
+            with redirect_stderr(stderr):
+                rc = build_site.main(
+                    [
+                        "--data-dir",
+                        str(data_dir),
+                        "--output-dir",
+                        str(output_dir),
+                    ]
+                )
+            self.assertEqual(rc, 1)
+            self.assertEqual(
+                (output_dir / "index.html").read_text(encoding="utf-8"),
+                "HTML ANTIGO",
+            )
+            self.assertIn("linkedin.json", stderr.getvalue())
+
     def test_missing_cv_pdf_fails(self) -> None:
-        cv, projects, curated = load_real_data()
+        cv, projects, curated, linkedin = load_real_data()
         broken = copy.deepcopy(curated)
         broken["cv_pdf"] = "assets/cv/nao-existe.pdf"
         with self.assertRaises(build_site.BuildError) as ctx:
-            build_site.build_view_model(cv, projects, broken)
+            build_site.build_view_model(cv, projects, broken, linkedin)
         self.assertIn("PDF do CV não encontrado", str(ctx.exception))
 
     def test_missing_data_file_fails_clearly(self) -> None:

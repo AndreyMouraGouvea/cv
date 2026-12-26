@@ -22,6 +22,7 @@ try:  # execução como `python scripts/build_site.py`
         BASE_DIR,
         DEFAULT_CURATED_JSON,
         DEFAULT_CV_JSON,
+        DEFAULT_LINKEDIN_JSON,
         DEFAULT_PROJECTS_JSON,
         DEFAULT_TEMPLATES_DIR,
         DataError,
@@ -40,6 +41,7 @@ except ImportError:  # pragma: no cover - import como pacote em testes externos
         BASE_DIR,
         DEFAULT_CURATED_JSON,
         DEFAULT_CV_JSON,
+        DEFAULT_LINKEDIN_JSON,
         DEFAULT_PROJECTS_JSON,
         DEFAULT_TEMPLATES_DIR,
         DataError,
@@ -333,6 +335,91 @@ def validate_curated(curated: Any) -> None:
         raise BuildError("data/curated.json inválido: " + "; ".join(errors) + ".")
 
 
+def validate_linkedin(data: Any) -> None:
+    errors: list[str] = []
+    if not isinstance(data, dict):
+        raise BuildError("data/linkedin.json inválido: esperado um objeto JSON.")
+    if not _is_nonempty_str(data.get("profile_url")):
+        errors.append("'profile_url' ausente ou vazio")
+    if not _is_nonempty_str(data.get("about")):
+        errors.append("'about' ausente ou vazio")
+    for key in ("experience", "education", "certifications", "languages", "posts"):
+        if not isinstance(data.get(key), list):
+            errors.append(f"'{key}' deve ser uma lista")
+    for key in ("repost_themes", "top_skills"):
+        if key in data:
+            value = data[key]
+            if not isinstance(value, list) or any(
+                not _is_nonempty_str(item) for item in value
+            ):
+                errors.append(f"'{key}' deve ser uma lista de strings não vazias")
+
+    if "followers" in data and (
+        not _is_int(data["followers"]) or data["followers"] < 0
+    ):
+        errors.append("'followers' deve ser inteiro >= 0")
+
+    if isinstance(data.get("experience"), list):
+        for idx, item in enumerate(data["experience"], start=1):
+            if not isinstance(item, dict):
+                errors.append(f"experience[{idx}] não é um objeto")
+                continue
+            for key in ("role", "org", "period"):
+                if not _is_nonempty_str(item.get(key)):
+                    errors.append(f"experience[{idx}].{key} ausente")
+            if "description" in item and not isinstance(item["description"], str):
+                errors.append(f"experience[{idx}].description deve ser string")
+            if "location" in item and not isinstance(item["location"], str):
+                errors.append(f"experience[{idx}].location deve ser string")
+
+    if isinstance(data.get("education"), list):
+        for idx, item in enumerate(data["education"], start=1):
+            if not isinstance(item, dict):
+                errors.append(f"education[{idx}] não é um objeto")
+                continue
+            for key in ("institution", "degree", "period"):
+                if not _is_nonempty_str(item.get(key)):
+                    errors.append(f"education[{idx}].{key} ausente")
+
+    if isinstance(data.get("certifications"), list):
+        for idx, item in enumerate(data["certifications"], start=1):
+            if not isinstance(item, dict):
+                errors.append(f"certifications[{idx}] não é um objeto")
+                continue
+            for key in ("name", "issuer", "date"):
+                if not _is_nonempty_str(item.get(key)):
+                    errors.append(f"certifications[{idx}].{key} ausente")
+            for key in ("skills", "detail"):
+                if key in item and not isinstance(item[key], str):
+                    errors.append(f"certifications[{idx}].{key} deve ser string")
+
+    if isinstance(data.get("languages"), list):
+        for idx, item in enumerate(data["languages"], start=1):
+            if (
+                not isinstance(item, dict)
+                or not _is_nonempty_str(item.get("language"))
+                or not _is_nonempty_str(item.get("level"))
+            ):
+                errors.append(f"languages[{idx}] precisa de language e level")
+
+    if isinstance(data.get("posts"), list):
+        if not data["posts"]:
+            errors.append("'posts' deve ser uma lista não vazia")
+        for idx, item in enumerate(data["posts"], start=1):
+            if not isinstance(item, dict):
+                errors.append(f"posts[{idx}] não é um objeto")
+                continue
+            for key in ("id", "title", "text", "date_label"):
+                if not _is_nonempty_str(item.get(key)):
+                    errors.append(f"posts[{idx}].{key} ausente")
+            tags = item.get("tags", [])
+            if not isinstance(tags, list) or any(not _is_nonempty_str(t) for t in tags):
+                errors.append(f"posts[{idx}].tags deve ser uma lista de strings")
+
+    if errors:
+        raise BuildError("data/linkedin.json inválido: " + "; ".join(errors) + ".")
+
+
 # ---------------------------------------------------------------------------
 # Helpers de apresentação
 # ---------------------------------------------------------------------------
@@ -403,6 +490,303 @@ def excerpt(text: str, limit: int = 160) -> str:
         return text
     cut = text[: limit - 1].rsplit(" ", 1)[0].rstrip(" ,.;:")
     return (cut or text[: limit - 1]) + "…"
+
+
+# ---------------------------------------------------------------------------
+# LinkedIn: tradução/formatção dos dados capturados
+# ---------------------------------------------------------------------------
+
+LINKEDIN_MONTHS_PT = {
+    "jan": "jan",
+    "feb": "fev",
+    "mar": "mar",
+    "apr": "abr",
+    "may": "mai",
+    "jun": "jun",
+    "jul": "jul",
+    "aug": "ago",
+    "sep": "set",
+    "oct": "out",
+    "nov": "nov",
+    "dec": "dez",
+}
+LINKEDIN_LANGUAGES_PT = {
+    "Portuguese": "Português",
+    "English": "Inglês",
+    "Spanish": "Espanhol",
+    "French": "Francês",
+    "German": "Alemão",
+    "Italian": "Italiano",
+}
+
+
+def format_linkedin_date(value: Any) -> str:
+    """Converte datas do LinkedIn em inglês (ex.: 'Oct 2026') para pt-BR."""
+    text = str(value or "").strip()
+    if not text:
+        return ""
+
+    def repl(match: re.Match[str]) -> str:
+        month = LINKEDIN_MONTHS_PT[match.group(1).lower()[:3]]
+        return f"{month}/{match.group(2)}"
+
+    return re.sub(
+        r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{4})\b",
+        repl,
+        text,
+        flags=re.IGNORECASE,
+    )
+
+
+def format_linkedin_period(value: Any) -> str:
+    """Formata períodos do LinkedIn: remove duração após '·' e converte meses."""
+    text = str(value or "").strip()
+    if "·" in text:
+        text = text.split("·", 1)[0].strip()
+    text = format_linkedin_date(text)
+    match = re.match(r"^(?P<a>.+?)\s*[–-]\s*(?P<b>.+)$", text)
+    if match:
+        left, right = match.group("a").strip(), match.group("b").strip()
+        if left == right:
+            return left
+    return text
+
+
+def simplify_linkedin_location(value: Any) -> str:
+    text = str(value or "").strip()
+    if not text:
+        return ""
+    if "·" in text:
+        text = text.split("·", 1)[0].strip()
+    text = text.replace(", Brazil", "").replace(", Brasil", "")
+    text = text.replace("Santa Catarina", "SC").replace("São Paulo", "SP")
+    return collapse_ws(text)
+
+
+def translate_linkedin_language(name: Any) -> str:
+    raw = str(name or "").strip()
+    return LINKEDIN_LANGUAGES_PT.get(raw, raw)
+
+
+def translate_linkedin_level(level: Any) -> str:
+    raw = str(level or "").strip()
+    lowered = raw.lower()
+    if lowered == "native":
+        return "nativo"
+    if lowered.startswith("full professional"):
+        return "proficiência profissional plena"
+    if lowered.startswith("professional working"):
+        return "proficiência profissional"
+    if lowered.startswith("limited working"):
+        return "proficiência limitada"
+    if lowered.startswith("elementary proficiency"):
+        suffix = ""
+        paren = re.search(r"\(([^)]+)\)", raw)
+        if paren:
+            detail = paren.group(1).replace("Duolingo Score", "Duolingo")
+            suffix = f" ({detail})"
+        return "básico" + suffix
+    return raw
+
+
+def build_linkedin_view(linkedin: dict[str, Any]) -> dict[str, Any]:
+    posts: list[dict[str, Any]] = []
+    for post in linkedin.get("posts", []):
+        raw_text = str(post.get("text") or "").replace("\r\n", "\n").strip()
+        collapsed = collapse_ws(raw_text)
+        has_more = len(collapsed) > 220
+        posts.append(
+            {
+                "id": str(post.get("id") or ""),
+                "title": str(post.get("title") or "").strip(),
+                "date_label": str(post.get("date_label") or "").strip(),
+                "tags": [str(tag).strip() for tag in post.get("tags", []) if str(tag).strip()],
+                "text": raw_text,
+                "excerpt": excerpt(collapsed, 220) if has_more else raw_text,
+                "has_more": has_more,
+            }
+        )
+
+    certifications: list[dict[str, Any]] = []
+    for cert in linkedin.get("certifications", []):
+        skills_raw = str(cert.get("skills") or "")
+        skills = [collapse_ws(part) for part in skills_raw.split(",") if collapse_ws(part)]
+        certifications.append(
+            {
+                "name": str(cert.get("name") or "").strip(),
+                "issuer": str(cert.get("issuer") or "").strip(),
+                "date_raw": str(cert.get("date") or "").strip(),
+                "date_label": format_linkedin_date(cert.get("date")),
+                "skills": skills,
+                "detail": collapse_ws(str(cert.get("detail") or "")),
+            }
+        )
+
+    languages: list[dict[str, Any]] = []
+    for lang in linkedin.get("languages", []):
+        languages.append(
+            {
+                "language": translate_linkedin_language(lang.get("language")),
+                "language_raw": str(lang.get("language") or "").strip(),
+                "level_raw": str(lang.get("level") or "").strip(),
+                "level_label": translate_linkedin_level(lang.get("level")),
+            }
+        )
+
+    return {
+        "posts": posts,
+        "certifications": certifications,
+        "languages": languages,
+        "top_skills": [
+            str(item).strip() for item in linkedin.get("top_skills", []) if str(item).strip()
+        ],
+        "repost_themes": [
+            str(item).strip()
+            for item in linkedin.get("repost_themes", [])
+            if str(item).strip()
+        ],
+        "captured_label": format_date_pt(linkedin.get("captured_at")),
+        "location_label": simplify_linkedin_location(linkedin.get("location")),
+    }
+
+
+def _linkedin_experience_item(exp: dict[str, Any]) -> dict[str, Any]:
+    description = str(exp.get("description") or "").strip()
+    bullets = [collapse_ws(line) for line in description.split("\n") if collapse_ws(line)]
+    org = str(exp.get("org") or "").strip()
+    period = format_linkedin_period(exp.get("period"))
+    return {
+        "role": str(exp.get("role") or "").strip(),
+        "company": org,
+        "period": period,
+        "location": simplify_linkedin_location(exp.get("location")),
+        "bullets": bullets,
+        "source": "LinkedIn",
+        "source_label": "também no LinkedIn",
+    }
+
+
+def build_timeline(cv: dict[str, Any], linkedin: dict[str, Any]) -> list[dict[str, Any]]:
+    """Merge da experiência: CV é primário; extras do LinkedIn entram marcados."""
+    timeline: list[dict[str, Any]] = []
+    for job in cv.get("experience", []):
+        timeline.append(
+            {
+                "role": job["role"],
+                "company": job["company"],
+                "period": job["period"],
+                "location": "",
+                "bullets": list(job.get("bullets", [])),
+                "source": "CV",
+                "source_label": "",
+            }
+        )
+
+    cv_projects = cv.get("projects", [])
+    has_leadership_cv = any(
+        str(p.get("kind")) == "leadership" or "caart" in str(p.get("title", "")).lower()
+        for p in cv_projects
+    )
+    has_research_cv = any(
+        str(p.get("kind")) == "research" or "pibic" in str(p.get("title", "")).lower()
+        for p in cv_projects
+    )
+
+    for exp in linkedin.get("experience", []):
+        role = str(exp.get("role") or "").strip()
+        org = str(exp.get("org") or "").strip()
+        role_l = strip_accents(role).lower()
+        org_l = strip_accents(org).lower()
+        if "arteris" in org_l:
+            continue  # CV é a fonte primária das experiências na Arteris
+        if ("student union" in org_l or role_l == "president") and has_leadership_cv:
+            continue  # enriquece o card do CAART vindo do CV
+        if ("cnpq" in org_l or "iniciation" in role_l or "iniciação" in role_l) and has_research_cv:
+            continue  # enriquece o card do PIBIC vindo do CV
+        timeline.append(_linkedin_experience_item(exp))
+
+    return timeline
+
+
+def build_education_view(
+    cv: dict[str, Any], linkedin: dict[str, Any]
+) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = []
+    for edu in cv.get("education", []):
+        items.append(
+            {
+                "degree": edu["degree"],
+                "institution": edu["institution"],
+                "period": edu["period"],
+                "source": "CV",
+                "note": edu.get("note", ""),
+            }
+        )
+    existing = {
+        (collapse_ws(str(e.get("institution", ""))) + " " + collapse_ws(str(e.get("degree", "")))).lower()
+        for e in cv.get("education", [])
+    }
+    for edu in linkedin.get("education", []):
+        institution = collapse_ws(str(edu.get("institution") or ""))
+        degree = collapse_ws(str(edu.get("degree") or ""))
+        key = f"{institution} {degree}".lower()
+        inst_l = strip_accents(institution).lower()
+        # Unicamp, Etec e University of La Verne já estão no CV (fonte primária).
+        if key in existing or any(
+            marker in inst_l
+            for marker in ("unicamp", "estadual de campinas", "etec", "técnica estadual", "tecnica estadual", "la verne")
+        ):
+            continue
+        items.append(
+            {
+                "degree": degree,
+                "institution": institution,
+                "period": format_linkedin_period(edu.get("period")),
+                "source": "LinkedIn",
+                "note": "",
+            }
+        )
+    return items
+
+
+def build_linkedin_project_notes(
+    cv: dict[str, Any], linkedin: dict[str, Any]
+) -> dict[str, str]:
+    """Notas complementares do LinkedIn para projetos/liderança já presentes no CV."""
+    notes: dict[str, str] = {}
+    president = None
+    pibic = None
+    for exp in linkedin.get("experience", []):
+        role_l = strip_accents(str(exp.get("role") or "")).lower()
+        org_l = strip_accents(str(exp.get("org") or "")).lower()
+        if "student union" in org_l or role_l == "president":
+            president = exp
+        if "cnpq" in org_l or "iniciation" in role_l:
+            pibic = exp
+
+    for project in cv.get("projects", []):
+        title_l = strip_accents(str(project.get("title") or "")).lower()
+        kind = str(project.get("kind") or "")
+        note_parts: list[str] = []
+        if (kind == "leadership" or "caart" in title_l) and president:
+            org = str(president.get("org") or "").split("·", 1)[0].strip()
+            period = format_linkedin_period(president.get("period"))
+            desc = collapse_ws(str(president.get("description") or ""))
+            detail = f"Centro Acadêmico / {org} · também no LinkedIn: {period}"
+            if desc:
+                detail += f" — {desc}"
+            note_parts.append(detail)
+        if (kind == "research" or "pibic" in title_l) and pibic:
+            period = format_linkedin_period(pibic.get("period"))
+            org = str(pibic.get("org") or "").split("·", 1)[0].strip()
+            detail = f"Bolsista CNPq · {period}"
+            if org:
+                detail += f" ({org})"
+            detail += " — também no LinkedIn"
+            note_parts.append(detail)
+        if note_parts:
+            notes[str(project.get("id") or project.get("title"))] = " ".join(note_parts)
+    return notes
 
 
 def build_contact(contact: dict[str, Any]) -> dict[str, Any]:
@@ -714,7 +1098,10 @@ def build_projects_view(
     }
 
 
-def build_cv_projects(cv: dict[str, Any]) -> list[dict[str, Any]]:
+def build_cv_projects(
+    cv: dict[str, Any], linkedin_notes: dict[str, str] | None = None
+) -> list[dict[str, Any]]:
+    notes = linkedin_notes or {}
     projects: list[dict[str, Any]] = []
     for item in cv.get("projects", []):
         kind = str(item.get("kind") or "project")
@@ -726,6 +1113,7 @@ def build_cv_projects(cv: dict[str, Any]) -> list[dict[str, Any]]:
                 "link": item.get("link") or (links[0] if links else None),
                 "kind_label": CV_KIND_LABELS.get(kind, "Projeto"),
                 "tone": tone,
+                "note": notes.get(str(item.get("id") or item.get("title")), ""),
             }
         )
     return projects
@@ -735,12 +1123,14 @@ def build_view_model(
     cv: dict[str, Any],
     projects_data: dict[str, Any],
     curated: dict[str, Any],
+    linkedin: dict[str, Any],
     *,
     now: datetime | None = None,
 ) -> dict[str, Any]:
     validate_cv(cv)
     validate_projects_data(projects_data)
     validate_curated(curated)
+    validate_linkedin(linkedin)
     now = now or datetime.now(timezone.utc)
 
     cv_pdf_path = resolve_cv_pdf(curated)
@@ -767,7 +1157,13 @@ def build_view_model(
     stats = projects_data["stats"]
     metrics = build_metrics(cv, stats, curated)
     stack = build_stack(cv, curated)
-    cv_projects = build_cv_projects(cv)
+    linkedin_view = build_linkedin_view(linkedin)
+    linkedin_project_notes = build_linkedin_project_notes(cv, linkedin)
+    cv_projects = build_cv_projects(cv, linkedin_project_notes)
+    timeline = build_timeline(cv, linkedin)
+    education_view = build_education_view(cv, linkedin)
+    hero_lede = str(linkedin.get("about") or cv["summary"]).strip()
+    about_text = str(linkedin.get("about") or cv["summary"]).strip()
 
     updated_candidates = [
         (cv.get("source") or {}).get("extracted_at"),
@@ -791,7 +1187,7 @@ def build_view_model(
         "monogram": derive_monogram(cv["name"]),
         "headline": headline_display,
         "headline_parts": headline_parts,
-        "meta_description": excerpt(f"{cv['name']}: {headline_display}. {cv['summary']}", 160),
+        "meta_description": excerpt(f"{cv['name']}: {headline_display}. {hero_lede}", 160),
         "og_image": og_image,
         "avatar_url": avatar_url,
         "favicon_url": "assets/img/favicon.svg",
@@ -808,7 +1204,7 @@ def build_view_model(
         "@type": "Person",
         "name": cv["name"],
         "jobTitle": headline_display,
-        "description": cv["summary"],
+        "description": hero_lede,
         "image": og_image,
         "email": contact.get("email"),
         "address": {"@type": "PostalAddress", "addressLocality": location_full},
@@ -829,6 +1225,19 @@ def build_view_model(
         "headline": headline_display,
         "headline_parts": headline_parts,
         "summary": cv["summary"],
+        "hero_lede": hero_lede,
+        "about_text": about_text,
+        "linkedin": linkedin,
+        "linkedin_view": linkedin_view,
+        "linkedin_posts": linkedin_view["posts"],
+        "linkedin_certifications": linkedin_view["certifications"],
+        "linkedin_languages": linkedin_view["languages"],
+        "linkedin_top_skills": linkedin_view["top_skills"],
+        "linkedin_repost_themes": linkedin_view["repost_themes"],
+        "linkedin_captured_label": linkedin_view["captured_label"],
+        "linkedin_location_label": linkedin_view["location_label"],
+        "timeline": timeline,
+        "education_view": education_view,
         "contact": contact,
         "location": location,
         "location_full": location_full,
@@ -958,18 +1367,12 @@ def build_site(
     quiet: bool = False,
 ) -> dict[str, str]:
     data_dir = Path(data_dir)
-    cv_path = data_dir / "cv.json" if data_dir != DEFAULT_CV_JSON.parent else DEFAULT_CV_JSON
-    projects_path = (
-        data_dir / "projects.json" if data_dir != DEFAULT_PROJECTS_JSON.parent else DEFAULT_PROJECTS_JSON
-    )
-    curated_path = (
-        data_dir / "curated.json" if data_dir != DEFAULT_CURATED_JSON.parent else DEFAULT_CURATED_JSON
-    )
-    cv = read_json(cv_path, label="cv.json")
-    projects_data = read_json(projects_path, label="projects.json")
-    curated = read_json(curated_path, label="curated.json")
+    cv = read_json(data_dir / "cv.json", label="cv.json")
+    projects_data = read_json(data_dir / "projects.json", label="projects.json")
+    curated = read_json(data_dir / "curated.json", label="curated.json")
+    linkedin = read_json(data_dir / "linkedin.json", label="linkedin.json")
 
-    model = build_view_model(cv, projects_data, curated, now=now)
+    model = build_view_model(cv, projects_data, curated, linkedin, now=now)
     rendered = render_html(model, templates_dir=templates_dir)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
